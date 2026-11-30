@@ -12,44 +12,44 @@ var RT = (function () {
   // Tournament lists (riftbound.gg, Radiance, Oct-Nov 2026), made legal for the Nov 23 2026 bans ('post-ban':
   // banned cards swapped for the most-played legal cards of that legend; see quant/results/decklists_2026-11.md).
   var DECKS = [
-    { id: "kennen", name: "Kennen", label: "LA Regional 27th · post-ban", legend: "Heart of the Tempest", champion: "Kennen, Storm of Shuriken", runes: { Chaos: 9, Order: 3 },
-      bfs: ["Zaun Warrens", "Minefield", "Shadow Temple"],
-      list: L("1 Kennen, Storm of Shuriken; 3 Lightning Rush; 3 Seal of Discord; 3 Shadow Order Disciple; 3 Tail-Cloaked Matriarch; 3 Traveling Merchant; 2 Fizz - Trickster; 2 Last Rites; 2 Star-Crossed; 2 Switcheroo; 2 Tornado Warrior; 1 Baron Nashor; 1 Existential Dread; 1 Ezreal, Prodigy; 1 Flash; 1 Gust; 1 Ride The Wind; 1 Salvage; 1 Shadows of the Past; 1 The Harrowing; 1 Tideturner; 1 Treasure Hunter; 3 Trifarian Captain") },
-    { id: "leblanc", name: "LeBlanc", label: "LDXP Sacramento 12th of 755 · post-ban", legend: "LeBlanc - Deceiver", champion: "LeBlanc - Fragmented", runes: { Order: 8, Mind: 4 },
-      bfs: ["Trifarian War Camp", "Windswept Hillock", "Seat of Power"],
-      list: L("2 Watchful Sentry; 1 Thousand-Tailed Watcher; 1 Hidden Blade; 3 Soaring Scout; 3 Harnessed Dragon; 3 Karthus - Eternal; 3 Honest Broker; 1 Deathgrip; 3 Glasc Mixologist; 3 Ruined Rex; 3 Black Rose Dignitary; 1 LeBlanc - Fragmented; 3 Sacrifice; 3 Vi - Peacekeeper; 3 Rift Herald; 1 Mirror Image; 3 Stupefy") },
+    { id: "kennen", name: "Kennen", label: "Budapest Showdown 12th of 545 · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 9, Order: 3 },
+      bfs: ["Minefield", "Ruined Monastery", "Zaun Warrens"],
+      list: L("1 Kennen - Storm of Shuriken; 2 Bedeviling Stranger; 1 Edge of Night; 2 Fizz - Trickster; 2 Gust; 1 Hard Bargain; 2 Last Rites; 3 Lightning Rush; 2 Reckless Innovator; 2 Ride the Wind; 1 Salvage; 3 Seal of Discord; 2 Star-Crossed; 2 Switcheroo; 3 Tail-Cloaked Matriarch; 1 The Good Stuff; 1 Tideturner; 3 Tornado Warrior; 3 Traveling Merchant; 3 Trifarian Captain") },
+    { id: "leblanc", name: "LeBlanc", label: "Budapest Showdown 25th of 545 · post-ban", legend: "LeBlanc - Deceiver", champion: "LeBlanc - Fragmented", runes: { Mind: 4, Order: 8 },
+      bfs: ["Dusk Rose Lab", "Forbidding Waste", "Windswept Hillock"],
+      list: L("1 LeBlanc - Fragmented; 2 Black Rose Dignitary; 1 Clocktower Guardian; 2 Deathgrip; 3 Glasc Mixologist; 2 Harnessed Dragon; 3 Hidden Blade; 3 Honest Broker; 3 Karthus - Eternal; 1 Kennen - Keeper of Balance; 2 Mirror Image; 2 Rift Herald; 3 Ruined Rex; 3 Sacrifice; 3 Soaring Scout; 2 Thousand-Tailed Watcher; 2 Vi - Peacekeeper; 2 Watchful Sentry") },
     { id: "rengar", name: "Rengar", label: "LDXP Sacramento 8th of 755 · post-ban", legend: "Rengar - Pridestalker", champion: "Rengar - Trophy Hunter", runes: { Body: 8, Fury: 4 },
       bfs: ["Rockfall Path", "Seat of Power", "Sigil of the Storm"],
       list: L("3 Noxus Hopeful; 3 Kai'Sa - Survivor; 2 First Mate; 3 Pit Rookie; 2 Sabotage; 2 Elnuk Herd; 1 Ferrous Forerunner; 3 Punch First; 3 Inferna; 2 Grim Apothecary; 2 Pyke - Dockside Butcher; 3 Kinkou Initiate; 3 Irresistible Faefolk; 2 Nidalee - Cat Form; 3 Thrill of the Hunt; 2 Rampage; 1 Rengar - Trophy Hunter") },
-    { id: "irelia", name: "Irelia", label: "Convergence IV 2nd of 272 · post-ban", legend: "Irelia - Blade Dancer", champion: "Irelia - Fervent", runes: { Calm: 6, Chaos: 6 },
-      bfs: ["Targon's Peak", "Sunken Temple", "Abandoned Hall"],
-      list: L("2 Charm; 3 Defy; 1 En Garde; 3 Discipline; 1 Rebuke; 2 Ride The Wind; 3 Tideturner; 1 Battle Preparations; 1 Hunker Down; 3 Orianna - Exquisite; 1 Lonely Poro; 1 Not So Fast; 2 Guardian Angel; 1 Irelia - Fervent; 2 Boots of Swiftness; 2 Edge of Night; 3 Defiant Dance; 3 Scuttle Crab; 1 Star-Crossed; 2 Vex - Apathetic; 1 Twilight Shroud; 1 Gust Monk") },
-    { id: "akali", name: "Akali", label: "Earlier tournament list · post-ban", legend: "Akali - Rogue Assassin", champion: "Akali, Silent", runes: { Calm: 6, Fury: 6 },
-      bfs: ["Back-Alley Bar", "Sigil of the Storm", "Void Gate"],
-      list: L("1 Akali, Silent; 2 Charm; 3 Defy; 3 Shuriken Flip; 2 Twilight Shroud; 3 Discipline; 3 Inferna; 3 Lonely Poro; 3 Mask of Foresight; 3 Mournful Witness; 2 Scuttle Crab; 2 Back Off; 3 Pendulum Blade; 1 Irelia - Fervent; 3 Kai'Sa - Survivor; 3 Falling Star") },
+    { id: "irelia", name: "Irelia", label: "Budapest Showdown 2nd of 545 · post-ban", legend: "Irelia - Blade Dancer", champion: "Irelia - Fervent", runes: { Calm: 6, Chaos: 6 },
+      bfs: ["Abandoned Hall", "Sunken Temple", "Targon's Peak"],
+      list: L("1 Irelia - Fervent; 1 Battle Preparations; 3 Boots of Swiftness; 2 Charm; 3 Defiant Dance; 3 Defy; 3 Discipline; 2 Edge of Night; 1 Evelynn - Entrancing; 3 Find Your Center; 1 Flash; 3 Guardian Angel; 2 Hunker Down; 1 Orianna - Exquisite; 1 Ride the Wind; 3 Scuttle Crab; 2 The Good Stuff; 2 Tideturner; 1 Twilight Shroud; 2 Vex - Apathetic") },
+    { id: "akali", name: "Akali", label: "Budapest Showdown 9th of 545 · post-ban", legend: "Akali - Rogue Assassin", champion: "Akali - Deadly Weapon", runes: { Calm: 5, Fury: 7 },
+      bfs: ["Abandoned Hall", "Packed Amphitheater", "Void Gate"],
+      list: L("1 Akali - Deadly Weapon; 1 Back Off; 2 Blitzcrank - Impassive; 1 Blood Rush; 2 Charm; 1 Darius - Trifarian; 3 Defy; 3 Discipline; 1 En Garde; 2 Falling Star; 1 Ferrous Forerunner; 2 Guardian Angel; 1 Hunker Down; 3 Irelia - Fervent; 3 Kai'Sa - Survivor; 3 Lonely Poro; 3 Long Sword; 3 Scuttle Crab; 3 Shuriken Flip; 1 Twilight Shroud") },
     { id: "jayce", name: "Jayce", label: "LDXP Sacramento 191st of 755 · post-ban", legend: "Jayce - Defender of Tomorrow", champion: "Jayce, Brilliant Inventor", runes: { Body: 7, Mind: 5 },
       bfs: ["Sigil of the Storm", "Forgotten Monument", "The Papertree"],
       list: L("3 Garbage Grabber; 1 Progress Day; 3 Promising Future; 2 Flurry of Blades; 3 Mobilize; 3 Catalyst of Aeons; 1 Sabotage; 1 Avalanche; 2 Rocket Barrage; 3 Bellows Breath; 2 Gutter Palace; 3 Elder Dragon; 3 Dredge Up; 3 Clairvoyance; 1 Jayce, Brilliant Inventor; 3 Platewyrm Egg; 3 Stupefy") },
-    { id: "masteryi", name: "Master Yi", label: "Convergence IV 24th of 272 · post-ban", legend: "Master Yi - Wuju Bladesman", champion: "Master Yi - Tempered", runes: { Calm: 5, Body: 7 },
-      bfs: ["Rockfall Path", "Seat of Power", "Sigil of the Storm"],
-      list: L("3 Charm; 3 Defy; 3 En Garde; 3 Discipline; 3 First Mate; 3 Pit Rookie; 2 Sabotage; 3 Lonely Poro; 2 Irelia - Fervent; 3 Punch First; 3 Scuttle Crab; 1 Master Yi - Tempered; 1 Alpha Strike; 1 Twilight Shroud; 3 Rampage; 3 Rengar - Trophy Hunter") },
+    { id: "masteryi", name: "Master Yi", label: "Budapest Showdown 3rd of 545 · post-ban", legend: "Master Yi - Wuju Bladesman", champion: "Master Yi - Tempered", runes: { Body: 7, Calm: 5 },
+      bfs: ["Grove of the God-Willow", "Power Nexus", "Seat of Power"],
+      list: L("1 Master Yi - Tempered; 1 Alpha Strike; 3 Charm; 3 Defy; 3 Discipline; 3 Elnuk Herd; 2 En Garde; 3 First Mate; 3 Lonely Poro; 1 Not So Fast; 1 Onslaught; 3 Pit Rookie; 3 Punch First; 1 Rampage; 3 Rengar - Trophy Hunter; 2 Ruin Runner; 3 Scuttle Crab; 1 Sterak's Gage") },
     // MFG's Riftbound $2k (22 Nov 2026) Top 8, "Greedy"; counts from riftbound.zone's listing. Measured +3.6 points vs the
     // field over the LDXP Sacramento 38th list (880 games each, same seeds).
     { id: "azir", name: "Azir", label: "MFG's $2k Top 8 (Nov 22)", legend: "Azir - Emperor of the Sands", champion: "Azir - Sovereign", runes: { Calm: 7, Order: 5 },
       bfs: ["Hall of Legends", "Seat of Power", "Trifarian War Camp"],
       list: L("1 Azir - Sovereign; 1 Orianna - Exquisite; 1 Trifarian Captain; 1 Vi - Peacekeeper; 3 Arise!; 2 Back Off; 2 Charm; 2 Deathgrip; 2 Defy; 3 Discipline; 2 Guards!; 3 Hidden Blade; 3 B.F. Sword; 3 Brutalizer; 3 Doran's Shield; 3 Eye of the Herald; 2 Hand Hammer; 3 Soul Sword") },
-    { id: "vex", name: "Vex", label: "Convergence IV 9th of 272 · post-ban", legend: "Vex - Gloomist", champion: "Vex - Apathetic", runes: { Calm: 6, Chaos: 6 },
-      bfs: ["Bandle Tree", "Startipped Peak", "Bandle Scouts' Academy"],
-      list: L("1 Clockwork Keeper; 3 Defy; 3 Discipline; 1 Blitzcrank - Impassive; 1 Ember Monk; 1 Rebuke; 1 Seal of Discord; 1 Life from Stone; 1 Hunting Blind; 2 Gutter Guardian; 1 Bedeviling Stranger; 1 Sterak's Gage; 3 Boots of Swiftness; 1 Edge of Night; 3 Switcheroo; 1 Mutated Mouser; 1 Back Off; 2 Evelynn - Entrancing; 1 Kha'Zix - Mutating Horror; 1 Vex - Apathetic; 3 Steel Paws; 3 Astral Heron; 3 Tornado Warrior; 1 Gust Monk") },
+    { id: "vex", name: "Vex", label: "Budapest Showdown 24th of 545 · post-ban", legend: "Vex - Gloomist", champion: "Vex - Apathetic", runes: { Calm: 5, Chaos: 7 },
+      bfs: ["Bandle Scouts' Academy", "Hunters' Circle", "Startipped Peak"],
+      list: L("1 Vex - Apathetic; 1 Abandon; 3 Astral Heron; 2 Back Off; 1 Baron Nashor; 3 Bedeviling Stranger; 1 Boots of Swiftness; 3 Defy; 2 Discipline; 1 Edge of Night; 2 Ember Monk; 2 Evelynn - Entrancing; 1 Fizz - Trickster; 2 Gust; 2 Kha'Zix - Mutating Horror; 1 Pyke - Returned; 1 Rebuke; 1 Ride the Wind; 3 Sneaky Deckhand; 1 Star-Crossed; 2 Switcheroo; 2 Tideturner; 2 Vex - Apathetic") },
     { id: "reksai", name: "Rek'Sai", label: "Singapore RQ 30th", legend: "Rek'sai - Void Burrower", champion: "Rek'Sai - Breacher", runes: { Fury: 7, Order: 5 },
       bfs: ["The Candlelit Sanctum", "Forbidding Waste", "Mystic Vortex"],
       list: L("1 Rek'Sai - Breacher; 3 Blood Rush; 3 Carrion Dredger; 3 Cull the Weak; 3 Faithful Manufactor; 3 Falling Star; 3 Honest Broker; 3 Imperial Decree; 3 Inferna; 3 Noxus Hopeful; 2 Cleave; 2 Escaped Grayback; 2 Legion Rearguard; 2 Noxian Emissary; 2 Void Rush; 1 Forge of the Future; 1 Salvage") },
-    { id: "riven", name: "Riven", label: "LDXP Sacramento 1st of 755 · post-ban", legend: "Riven - The Exile", champion: "Riven - Deserter", runes: { Calm: 5, Chaos: 7 },
-      bfs: ["Rakelstake", "Seat of Power", "Rockfall Path"],
-      list: L("3 Defy; 3 Discipline; 2 Blitzcrank - Impassive; 3 Gust; 1 Rebuke; 3 Tideturner; 3 Battle Preparations; 1 Riven - Deserter; 2 Reckless Innovator; 3 Bedeviling Stranger; 3 Blade of the Exile; 1 Not So Fast; 2 Switcheroo; 3 Scuttle Crab; 1 Star-Crossed; 3 Astral Heron; 3 Vex - Apathetic") },
-    { id: "evelynn", name: "Evelynn", label: "LDXP Sacramento 21st of 755", legend: "Evelynn - Agony's Embrace", champion: "Evelynn - Entrancing", runes: { Body: 4, Chaos: 8 },
-      bfs: ["Startipped Peak", "Bandle Scouts' Academy", "Rakelstake"],
-      list: L("2 Hold 'Em; 2 K'Sante - Courageous; 3 Gutter Guardian; 2 Boots of Swiftness; 2 Edge of Night; 2 Fizz - Trickster; 1 Switcheroo; 2 Ezreal, Prodigy; 3 Kinkou Initiate; 2 Star-Crossed; 1 Evelynn - Entrancing; 3 Pyke - Returned; 1 Baron Nashor; 2 Vex - Apathetic; 1 Onslaught; 2 Rampage; 3 Tornado Warrior; 3 Tail-Cloaked Matriarch; 1 Kharox; 2 Rengar - Trophy Hunter") },
+    { id: "riven", name: "Riven", label: "Budapest Showdown 13th of 545 · post-ban", legend: "Riven - The Exile", champion: "Riven - Deserter", runes: { Calm: 6, Chaos: 6 },
+      bfs: ["Bandle Scouts' Academy", "Hunters' Circle", "Rakelstake"],
+      list: L("1 Riven - Deserter; 3 Astral Heron; 2 Back Off; 2 Battle Preparations; 3 Bedeviling Stranger; 3 Blade of the Exile; 2 Defy; 3 Discipline; 2 Rebuke; 3 Reckless Innovator; 1 Switcheroo; 3 The Good Stuff; 3 Tideturner; 3 Traveling Merchant; 3 Vex - Apathetic; 3 Ziggs - Explosive") },
+    { id: "evelynn", name: "Evelynn", label: "Budapest Showdown 19th of 545 · post-ban", legend: "Evelynn - Agony's Embrace", champion: "Evelynn - Entrancing", runes: { Body: 6, Chaos: 6 },
+      bfs: ["Bandle Scouts' Academy", "Packed Amphitheater", "Startipped Peak"],
+      list: L("1 Evelynn - Entrancing; 2 Bedeviling Stranger; 2 Boots of Swiftness; 3 Edge of Night; 2 Gust; 3 Gutter Guardian; 2 Hold 'Em; 2 K'Sante - Courageous; 2 Momentary Companion; 2 Punch First; 2 Pyke - Returned; 2 Rampage; 1 Rebuke; 2 Reckless Innovator; 3 Rengar - Trophy Hunter; 1 Stalwart Goatherd; 1 Star-Crossed; 2 Switcheroo; 2 The Good Stuff; 3 Vex - Apathetic") },
     { id: "mordekaiser", name: "Mordekaiser", label: "LDXP Sacramento 89th of 755", legend: "Mordekaiser - Iron Revenant", champion: "Mordekaiser - Dominating", runes: { Order: 6, Fury: 6 },
       bfs: ["Zaun Warrens", "Ruined Monastery", "Minefield"],
       list: L("3 Noxus Hopeful; 3 Kai'Sa - Survivor; 2 Hidden Blade; 3 Vanguard Captain; 2 Imperial Decree; 3 Spectral Matron; 2 Shen - Kinkou; 2 Bilgewater Tracker; 3 Trifarian Captain; 1 Mordekaiser - Dominating; 3 Realm of Death; 3 Long Sword; 3 Honest Broker; 2 Xin Zhao - Vigilant; 3 Carrion Dredger; 2 Vi - Peacekeeper") },
@@ -59,30 +59,30 @@ var RT = (function () {
     { id: "seraphine", name: "Seraphine", label: "LDXP Sacramento 106th of 755", legend: "Seraphine - Starry-Eyed Songstress", champion: "Seraphine - Inspiring", runes: { Order: 7, Mind: 5 },
       bfs: ["Vilemaw's Lair", "Void Gate", "Forbidding Waste"],
       list: L("3 Stupefy; 2 Thousand-Tailed Watcher; 3 Cull the Weak; 2 Faithful Manufactor; 2 Hidden Blade; 3 Vanguard Captain; 2 Imperial Decree; 2 Seal of Unity; 1 Seraphine - Inspiring; 3 Concert Poster; 3 Trifarian Captain; 1 Mordekaiser - Dominating; 3 Encore; 3 Bellows Breath; 2 Carrion Dredger; 2 Shadow's Call; 2 Vi - Peacekeeper; 1 Kennen, Keeper of Balance") },
-    { id: "sett", name: "Sett", label: "Convergence IV 42nd of 272", legend: "Sett - The Boss", champion: "Sett - Brawler", runes: { Body: 8, Order: 4 },
-      bfs: ["Grove of the God-Willow", "Monastery of Hirana", "Sunken Temple"],
-      list: L("3 First Mate; 3 Pit Rookie; 1 Sett - Brawler; 3 Call to Glory; 1 Hidden Blade; 3 Fiora - Victorious; 3 Showstopper; 3 Pillaged Armory; 3 Graves - Blasting Through; 2 One-Two Punch; 3 Trifarian Captain; 3 Punch First; 2 Repulse; 3 Irresistible Faefolk; 3 Rampage; 1 Kennen, Keeper of Balance") },
+    { id: "sett", name: "Sett", label: "Budapest Showdown 23rd of 545 · post-ban", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
+      bfs: ["Monastery of Hirana", "Sunken Temple", "Valley of Idols"],
+      list: L("1 Sett - Kingpin; 3 Call to Glory; 1 Elnuk Herd; 3 Fiora - Victorious; 3 First Mate; 1 Hidden Blade; 3 Irresistible Faefolk; 1 Kennen - Keeper of Balance; 3 Kinkou Initiate; 3 Pillaged Armory; 3 Pit Rookie; 1 Portable Portal; 3 Punch First; 2 Rampage; 3 Showstopper; 3 Trifarian Captain; 3 Vi - Peacekeeper") },
     { id: "fiora", name: "Fiora", label: "Convergence IV 115th of 272", legend: "Fiora - Grand Duelist", champion: "Fiora - Worthy", runes: { Body: 7, Order: 5 },
       bfs: ["Packed Amphitheater", "Sunken Temple", "Risen Altar"],
       list: L("3 Pit Rookie; 2 Sett - Brawler; 1 Skystrike Squadron; 2 Portable Portal; 3 Trifarian Captain; 2 Mordekaiser - Dominating; 3 Punch First; 1 Fiora - Worthy; 3 Riposte; 3 Kinkou Initiate; 1 Repulse; 2 Poppy - Paragon; 3 Shepherd's Heirloom; 2 Sacrifice; 3 Rampage; 3 Kayle, Justified; 3 Rengar - Trophy Hunter") },
     { id: "volibear", name: "Volibear", label: "Convergence IV 116th of 272 · post-ban", legend: "Volibear - Relentless Storm", champion: "Volibear - Furious", runes: { Body: 7, Fury: 5 },
       bfs: ["Sigil of the Storm", "Sunken Temple", "The Papertree"],
       list: L("3 Sky Splitter; 2 Kadregrin the Infernal; 1 Volibear - Furious; 3 Mobilize; 2 Deadbloom Predator; 3 Stormbringer; 1 Avalanche; 1 Portable Portal; 2 Seraphic Wyvern; 3 Minotaur Reckoner; 1 Ferrous Forerunner; 3 Punch First; 1 Trinity Force; 3 Elder Dragon; 3 Platewyrm Egg; 3 Jayce, Hammer in Hand; 3 Rengar - Trophy Hunter; 2 Noxus Hopeful") },
-    { id: "kaisa", name: "Kai'Sa", label: "Convergence IV 3rd of 272 · post-ban", legend: "Kai'Sa - Daughter of the Void", champion: "Kai'Sa - Survivor", runes: { Fury: 7, Mind: 5 },
-      bfs: ["Void Gate", "Rockfall Path", "Frozen Fortress"],
-      list: L("3 Hextech Ray; 3 Noxus Hopeful; 2 Void Seeker; 3 Falling Star; 3 Kai'Sa - Survivor; 1 Lecturing Yordle; 2 Smoke Screen; 3 Stupefy; 3 Watchful Sentry; 2 Singularity; 3 Thousand-Tailed Watcher; 3 Bilgewater Tracker; 2 The Empyrean; 3 Plundering Poro; 1 Perfect Execution; 3 Temporal Breach") },
+    { id: "kaisa", name: "Kai'Sa", label: "Budapest Showdown 10th of 545 · post-ban", legend: "Kai'Sa - Daughter of the Void", champion: "Kai'Sa - Survivor", runes: { Fury: 7, Mind: 5 },
+      bfs: ["Frozen Fortress", "Rockfall Path", "Void Gate"],
+      list: L("1 Kai'Sa - Survivor; 2 Bellows Breath; 3 Bilgewater Tracker; 1 Brittle Steel; 3 Falling Star; 2 Ferrous Forerunner; 1 Get Excited!; 3 Hextech Ray; 3 Lecturing Yordle; 3 Noxus Hopeful; 3 Plundering Poro; 1 Singularity; 1 Sky Splitter; 2 Smoke Screen; 3 Stupefy; 1 Temporal Breach; 2 The Empyrean; 3 Thousand-Tailed Watcher; 2 Time Warp") },
     { id: "ezreal", name: "Ezreal", label: "Convergence IV 6th of 272", legend: "Ezreal - Prodigal Explorer", champion: "Ezreal - Prodigy", runes: { Chaos: 6, Mind: 6 },
       bfs: ["Sigil of the Storm", "Void Gate", "Frozen Fortress"],
       list: L("3 Stupefy; 1 Singularity; 2 Thousand-Tailed Watcher; 3 Gust; 3 Pack of Wonders; 2 Treasure Trove; 2 An Offer You Can't Refuse; 3 Wages of Pain; 3 Bellows Breath; 1 Hard Bargain; 3 Fizz - Trickster; 1 Ezreal - Prodigy; 3 Deadly Flourish; 2 Bewitching Spirit; 2 Star-Crossed; 3 The List; 3 Vex - Apathetic") },
     { id: "settkingpin", name: "Sett (Kingpin)", label: "Stuttgart Regional 23rd of 315", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
       bfs: ["Monastery of Hirana", "Packed Amphitheater", "Valley of Idols"],
       list: L("1 Sett, Kingpin; 3 Irresistible Faefolk; 3 Pit Rookie; 3 Trifarian Captain; 3 First Mate; 3 Kinkou Initiate; 3 Fiora, Victorious; 3 Rengar, Trophy Hunter; 1 Vi, Peacekeeper; 2 Ruin Runner; 3 Punch First; 3 Showstopper; 3 Call to Glory; 3 Rampage; 3 Pillaged Armory") },
-    { id: "ornn", name: "Ornn", label: "LDXP Sacramento 88th of 755", legend: "Ornn - Fire Below the Mountain", champion: "Ornn - Blacksmith", runes: { Calm: 9, Mind: 3 },
+    { id: "ornn", name: "Ornn", label: "Budapest Showdown 1st of 545 · post-ban", legend: "Ornn - Fire Below the Mountain", champion: "Ornn - Blacksmith", runes: { Calm: 9, Mind: 3 },
       bfs: ["Ornn's Forge", "Seat of Power", "Veiled Temple"],
-      list: L("2 Charm; 3 Clockwork Keeper; 3 Defy; 1 Mask of Foresight; 3 Seal of Focus; 3 Pit Crew; 3 Brutalizer; 3 Poro Snax; 1 Guardian Angel; 3 Sterak's Gage; 1 Ornn - Blacksmith; 1 Aspiring Engineer; 2 Cloth Armor; 3 Scuttle Crab; 3 Sprite Fountain; 3 Patched Porobot; 1 Plaza Guardian; 1 Temporal Breach") },
-    { id: "nasus", name: "Nasus", label: "LDXP Sacramento 41st of 755", legend: "Nasus - Curator of the Sands", champion: "Nasus, Guardian of Knowledge", runes: { Calm: 5, Mind: 7 },
-      bfs: ["Ruined Monastery", "Rockfall Path", "Frozen Fortress"],
-      list: L("3 Defy; 2 Find Your Center; 3 Discipline; 3 Stupefy; 3 Ravenbloom Student; 3 Thousand-Tailed Watcher; 1 Time Warp; 1 Unchecked Power; 3 Life from Stone; 1 Hush; 3 The Empyrean; 3 Lonely Poro; 3 Bellows Breath; 3 Scuttle Crab; 1 Sprite Burst; 1 Tomb-Raider Barbara; 1 Nasus, Guardian of Knowledge; 2 Temporal Breach") }
+      list: L("1 Ornn - Blacksmith; 2 Aspiring Engineer; 3 Brutalizer; 2 Charm; 3 Clockwork Keeper; 1 Cloth Armor; 3 Defy; 2 Guardian Angel; 1 Mask of Foresight; 3 Patched Porobot; 3 Pit Crew; 3 Poro Snax; 3 Scuttle Crab; 3 Seal of Focus; 3 Sprite Fountain; 3 Sterak's Gage; 1 Twilight Shroud") },
+    { id: "nasus", name: "Nasus", label: "Budapest Showdown 6th of 545 · post-ban", legend: "Nasus - Curator of the Sands", champion: "Nasus - Ascended", runes: { Calm: 4, Mind: 8 },
+      bfs: ["Forgotten Monument", "Rockfall Path", "Sigil of the Storm"],
+      list: L("1 Nasus - Ascended; 1 Back Off; 3 Bellows Breath; 1 Charm; 3 Defy; 3 Discipline; 3 Find Your Center; 3 Life from Stone; 3 Lonely Poro; 3 Retreat; 3 Scuttle Crab; 3 Steel Paws; 3 Temporal Breach; 3 The Empyrean; 3 Thousand-Tailed Watcher; 1 Time Warp") }
   ];
 
   // Real tournament results from riftbound.gg's meta snapshot (2026-11-15, 18526 matches over 14 days of Radiance):
@@ -679,6 +679,9 @@ var RT = (function () {
       recycleRune(p, cand[0]);
     }
   }
+  // Baron Pit: battlefield token added by Baron Nashor. "Units can move here from anywhere." It stays if Baron dies.
+  var BARON_PIT = { name: 'Baron Pit', type: 'Battlefield', supertype: 'Token', domain: ['Colorless'], energy: 0, power: 0, rich: '', plain: 'Units can move here from anywhere.', tags: [],
+    P: { lines: [{ text: 'Units can move here from anywhere.', sim: true }], kw: {}, trig: {}, spell: [], legendActs: [], legendTrig: {} } };
   var GOLD = { name: 'Gold', type: 'Gear', supertype: 'Token', domain: ['Colorless'], energy: 0, power: 0, rich: '', plain: '', tags: [],
     P: { lines: [{ text: 'Kill this, exhaust: add 1 power of any domain (used automatically when you pay).', sim: true }], kw: {}, trig: {}, spell: [], legendActs: [], legendTrig: {}, addPower: 'any', consumed: true } };
   // Energy cost after Legion and similar reductions. from === 'hidden' means played from face down (0 energy).
@@ -726,7 +729,7 @@ var RT = (function () {
     p.scored[bi] = true;
     if (how === 'conquer' && p.points === WIN - 1) {
       var all = G.bfs.every(function (b, i) { return i === bi || p.scored[i]; });
-      if (!all) { log(G, '★ ' + p.name + ' can\'t take the final point by conquering (the other battlefield isn\'t scored this turn): draw 1 instead.', pi); drawOne(G, pi); return; }
+      if (!all) { log(G, '★ ' + p.name + ' can\'t take the final point by conquering (not every battlefield is scored this turn): draw 1 instead.', pi); drawOne(G, pi); return; }
     }
     addPoints(G, pi, 1, (how === 'conquer' ? 'conquered ' : 'held ') + bfName(G, bi));
   }
@@ -1304,7 +1307,7 @@ var RT = (function () {
     noxushopeful: { sim: [0], costMod: function (G, pi) { return G.playedBy[pi] > 0 ? -2 : 0; } },
     fizztrickster: { sim: [0], play: [{ op: 'fizz' }] },
     tornadowarrior: { sim: [1], hiddenFx: [{ op: 'empowerTemp', t: T('friendly', 'here'), opt: true }] },
-    baronnashor: { sim: [1, 2], untargetable: 'always', auraOthers: 2 },
+    baronnashor: { sim: 'all', untargetable: 'always', auraOthers: 2, baronPit: true },
     tideturner: { sim: [1], play: [{ op: 'swapLoc', t: T('friendly', null, { other: true }), opt: true }] },
     treasurehunter: { sim: [0] },
     leblancfragmented: { sim: [1], deathknell: [{ op: 'draw', n: 1 }, { op: 'beginningDraw' }] },
@@ -1366,7 +1369,7 @@ var RT = (function () {
     if (sc.empoweredMight) c.P.empoweredMight = sc.empoweredMight;
     if (sc.combatEnd) c.P.combatEnd = sc.combatEnd;
     if (sc.play) (c.P.trig.play = c.P.trig.play || []).push({ effs: sc.play });
-    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
+    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
     if (sc.defendFx) (c.P.trig.defend = c.P.trig.defend || []).push({ effs: sc.defendFx });
     if (sc.bfhold) (c.P.trig.bfhold = c.P.trig.bfhold || []).push({ effs: sc.bfhold });
     if (sc.deathknell) c.P.trig.deathknell = [{ effs: sc.deathknell }];
@@ -1628,7 +1631,11 @@ var RT = (function () {
         var labels = opts.map(function (o) { return o.kind === 'legend' ? 'Legend: ' + o.label : (o.kind === 'hidden' ? 'Hidden: ' : o.kind === 'ambush' ? 'Ambush: ' : '') + o.card.c.name + ' (' + cardCost(o.card.c, false, G, side, o.kind === 'hidden' ? 'hidden' : 'hand').energy + ' energy)'; });
         G.cardsHint = opts.map(function (o) { return o.card; });
         var aiPick = nonCombat && side === attacker ? null : aiShowdownPick(G, side, bi, opts, winning);
-        if ((aiLvl(G, side) >= 5 || (G.recordHuman && G.human === side)) && !G.isClone && (G.human !== side || G.recordHuman) && !(nonCombat && side === attacker)) aiPick = await aiShowdownLookahead(G, side, attacker, bi, nonCombat, opts, passes, aiPick);
+        if ((aiLvl(G, side) >= 5 || (G.recordHuman && G.human === side)) && !G.isClone && (G.human !== side || G.recordHuman) && !(nonCombat && side === attacker)) {
+          var lsSave = G.lookSeed;
+          aiPick = await aiShowdownLookahead(G, side, attacker, bi, nonCombat, opts, passes, aiPick);
+          if (G.human === side) G.lookSeed = lsSave;   // a suggestion for the human must not change how the AI plays later
+        }
         pick = await choose(G, side, 'Showdown at ' + bfName(G, bi), nonCombat ? (side === attacker ? 'You moved in here. Play something before you take it?' : 'The opponent moved onto ' + bfName(G, bi) + '. Respond before they take it?')
           : (side === attacker ? 'You are attacking' : 'You are defending') + ' — play something before damage?', labels, true, aiPick);
       }
@@ -2434,6 +2441,7 @@ var RT = (function () {
       var op = G.players[opp(pi)];
       op.gear.filter(function (g) { return g.loc === bi; }).forEach(function (g) { op.gear.splice(op.gear.indexOf(g), 1); op.trash.push(g); log(G, g.c.name + ' (Deploy) is killed: ' + p.name + ' holds ' + bfName(G, bi) + '.', opp(pi)); });
       scoreBf(G, pi, bi, 'hold');
+      p.gear.filter(function (g) { return g.loc === bi && g.c.P.holdReturn; }).forEach(function (g) { p.gear.splice(p.gear.indexOf(g), 1); p.hand.push({ iid: g.iid, c: g.c }); log(G, g.c.name + ' returns to ' + p.name + "'s hand (hold).", pi); });
       var here = unitsAt(G, bi, pi);
       for (var i = 0; i < here.length; i++) {
         var u = here[i];
@@ -2881,7 +2889,8 @@ var RT = (function () {
     if (G.silence && G.silence.pi === pi && G.silence.turn === G.turnNo) return { ok: false, why: "Brynhir Thundersong: you can't play cards this turn." };
     var tloc = opts.loc != null ? opts.loc : opts.roost != null ? opts.roost : f.from === 'hidden' ? f.loc : opts.showdown;
     if (c.type === 'Unit' && tloc != null && tloc !== 'base' && bfNorm(G, tloc) === 'rockfallpath') return { ok: false, why: "Units can't be played to Rockfall Path." };
-    if (c.type === 'Unit' && opts.loc != null && opts.loc !== 'base' && !opts.reaction && opts.roost == null && f.from !== 'hidden' && G.bfs[opts.loc].ctrl !== pi)
+    if (c.type === 'Unit' && opts.loc != null && opts.loc !== 'base' && !opts.reaction && opts.roost == null && f.from !== 'hidden' && G.bfs[opts.loc].ctrl !== pi &&
+        !(c.P.playOpen && !unitsAt(G, opts.loc).length))
       return { ok: false, why: 'Units are played to your base or to a battlefield you control.' };
     if (c.P.kw.deploy && !deploySpots(G, pi).length) return { ok: false, why: 'Deploy: play this only to a battlefield (you need one to play it to).' };
     if (opts.seraphine && !seraphineReady(G, pi)) return { ok: false, why: 'Seraphine needs to be ready and you need three ready friendly units.' };
@@ -2989,6 +2998,12 @@ var RT = (function () {
     await secondCardTriggers(G, pi);
     if (c.type === 'Unit') {
       var loc = opts.roost != null ? opts.roost : opts.loc != null ? opts.loc : hereLoc != null ? hereLoc : 'base';
+      // Baron Nashor: as you play him, add the Baron Pit battlefield if it isn't there; if you do, he enters there (and contests it).
+      var pitNew = false;
+      if (c.P.baronPit && !G.bfs.some(function (b) { return norm(b.c.name) === 'baronpit'; })) {
+        G.bfs.push({ c: BARON_PIT, ctrl: null }); loc = G.bfs.length - 1; pitNew = true;
+        log(G, 'Baron Nashor adds the Baron Pit battlefield.', pi);
+      }
       if (opts.roost != null) log(G, 'Dragon Roost: ' + c.name + ' is played to ' + bfName(G, loc) + '.', pi);
       var readyNow = !!opts.accel || !!c.P.kw.entersready || (c.P.entersReadyIf && c.P.entersReadyIf(G, pi)) ||
         (loc !== 'base' && G.bfs[loc].ctrl === pi && p.legend.c && p.legend.c.P.readyAtControlled);
@@ -3003,6 +3018,7 @@ var RT = (function () {
       if (loc !== 'base' && c.P.playToBf && !u.dead) await resolveEffects(G, pi, c.P.playToBf, { src: u, loc: loc, srcName: c.name });
       // Played onto a battlefield with enemies outside a showdown (Rengar, Trophy Hunter): it attacks.
       if (loc !== 'base' && opts.showdown == null && !u.dead && G.winner == null && unitsAt(G, loc, opp(pi)).length) await combat(G, pi, loc, [u], unitsAt(G, loc, opp(pi)));
+      else if (pitNew && !u.dead && G.winner == null) await contest(G, pi, loc);
       else if (loc !== 'base' && !u.dead && G.bfs[loc].ctrl == null && !unitsAt(G, loc, opp(pi)).length) { G.bfs[loc].ctrl = pi; log(G, p.name + ' take' + (pi === 0 ? '' : 's') + ' control of ' + bfName(G, loc) + ' (played there, not a conquer).', pi); }
     } else if (c.type === 'Spell') {
       log(G, p.name + ' cast' + (pi === 0 ? '' : 's') + ' ' + c.name + '.', pi);
@@ -3096,6 +3112,7 @@ var RT = (function () {
     if (G.winner != null || u.ctrl !== G.active || u.ex || u.dead || dest === u.loc || u.noMove) return false;
     if (dest === 'base' && G.units.some(function (v) { return v.c.P.noMoveToBase && !v.dead; })) return false;   // Minotaur Reckoner
     if (u.loc === 'base' || dest === 'base') return true;
+    if (G.bfs[dest] && bfNorm(G, dest) === 'baronpit') return true;   // Baron Pit: units can move here from anywhere
     return !!kwOf(u).ganking || bfNorm(G, u.loc) === 'windswepthillock';
   }
   async function moveUnits(G, pi, uids, dest) {
@@ -3601,6 +3618,66 @@ var RT = (function () {
       return 0.8 * (theirs.reduce(function (s2, u) { return s2 + unitValue(u); }, 0) - mine.reduce(function (s2, u) { return s2 + unitValue(u); }, 0));
     }
   });
+  Object.assign(OPS, {
+    // Elnuk Herd: give another friendly unit +3 Might this turn (the one in the current fight, else the strongest)
+    herd: async function (G, pi, e, tg, ctx) {
+      var us = unitsOf(G, pi).filter(function (u) { return u !== ctx.src; }); if (!us.length) return;
+      var inSd = us.filter(function (u) { return G.showdownAt != null && u.loc === G.showdownAt; });
+      var w = (inSd.length ? inSd : us).slice().sort(function (a, b) { return might(b) - might(a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Give another friendly unit +3 Might this turn', cands: us.map(function (u) { return u.uid; }), optional: false, auto: w.uid });
+      var u = us.filter(function (x) { return x.uid === id; })[0] || w; u.temp += 3; log(G, ctx.srcName + ' gives ' + u.c.name + ' +3 Might this turn.', pi);
+    },
+    recycleSelf: async function (G, pi, e, tg, ctx) {   // ... then recycle me if I was played from face down
+      var u = ctx.src; if (!u || u.dead) return;
+      removeUnit(G, u); u.dead = true; updateControl(G); G.players[u.owner].deck.push({ iid: u.iid, c: u.c }); log(G, u.c.name + ' is recycled (played from face down).', pi);
+    },
+    nexus: async function (G, pi, e, tg, ctx) {   // Power Nexus: when you hold here, may pay 4 power to score 1
+      var p = G.players[pi]; if (anyPowerAvail(p) < 4) return;
+      if (!(await confirm(G, pi, ctx.srcName, 'Pay 4 power (any domain) to score 1 point?', p.points >= 5 || p.runes.length >= 9))) return;
+      payAnyPower(G, pi, 4, ctx.srcName); addPoints(G, pi, 1, ctx.srcName);
+    },
+    scoreIfEmpowered: async function (G, pi, e, tg, ctx) { if (ctx.src && ctx.src.empowered) addPoints(G, pi, 1, ctx.src.c.name + ' (empowered, conquer)'); },
+    getExcited: async function (G, pi, e, tg, ctx) {   // Get Excited!: discard 1, deal its Energy cost to a unit at a battlefield
+      var p = G.players[pi]; if (!p.hand.length) return;
+      var foes = G.units.filter(function (u) { return u.ctrl !== pi && u.loc !== 'base' && !u.shrouded && !u.c.P.untargetable; });
+      var bestD = p.hand.slice().sort(function (a, b) { return (a.c.energy || 0) - (b.c.energy || 0); })[0], bestT = null;
+      p.hand.forEach(function (x) { foes.forEach(function (u) { var n = x.c.energy || 0; if (n >= might(u) - u.damage && (!bestT || unitValue(u) - 0.3 * n > unitValue(bestT) - 0.3 * (bestD.c.energy || 0))) { bestT = u; bestD = x; } }); });
+      G.cardsHint = p.hand; var di = await choose(G, pi, ctx.srcName, 'Discard a card (its Energy cost is dealt as damage)', p.hand.map(function (x) { return x.c.name + ' (' + (x.c.energy || 0) + ')'; }), false, p.hand.indexOf(bestD));
+      var d = p.hand[di != null ? di : p.hand.indexOf(bestD)] || bestD; p.hand.splice(p.hand.indexOf(d), 1); p.trash.push(d);
+      var n = d.c.energy || 0; log(G, p.name + ' discard' + (pi === 0 ? '' : 's') + ' ' + d.c.name + ' (' + n + ').', pi);
+      var all = G.units.filter(function (u) { return u.loc !== 'base' && !(u.ctrl !== pi && (u.shrouded || u.c.P.untargetable)); }); if (!all.length || !n) return;
+      var auto = bestT && all.indexOf(bestT) >= 0 ? bestT : all.filter(function (u) { return u.ctrl !== pi; }).sort(function (a, b) { return unitValue(b) - unitValue(a); })[0] || all[0];
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Deal ' + n + ' to a unit at a battlefield', cands: all.map(function (u) { return u.uid; }), optional: false, auto: auto.uid });
+      var t = all.filter(function (u) { return u.uid === id; })[0] || auto; t.damage += n + voidBonus(G, t); log(G, ctx.srcName + ' deals ' + n + ' to ' + t.c.name + '.', pi); await checkDeaths(G);
+    },
+    akaliPing: async function (G, pi, e, tg, ctx) {   // Akali, Deadly Weapon: when I move, may deal 1 (2 if empowered) to a unit at the battlefield I moved to
+      var me = ctx.src; if (!me || me.loc === 'base') return;
+      var n = me.empowered ? 2 : 1, foes = unitsAt(G, me.loc, opp(pi)).filter(function (u) { return !u.shrouded && !u.c.P.untargetable; }); if (!foes.length) return;
+      var kill = foes.filter(function (u) { return might(u) - u.damage <= n; }), w = (kill.length ? kill : foes).slice().sort(function (a, b) { return unitValue(b) - unitValue(a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: me.c.name, text: 'Deal ' + n + ' to a unit here?', cands: foes.map(function (u) { return u.uid; }), optional: true, auto: w.uid });
+      var t = foes.filter(function (u) { return u.uid === id; })[0]; if (!t) return;
+      t.damage += n + voidBonus(G, t); log(G, me.c.name + ' deals ' + n + ' to ' + t.c.name + '.', pi); await checkDeaths(G);
+    },
+    tempIfNotTurn: async function (G, pi, e, tg, ctx) { if (ctx.src && G.active !== pi) { ctx.src.kwx = Object.assign({}, ctx.src.kwx || {}, { temporary: true }); log(G, ctx.src.c.name + ' has Temporary (played on the opponent\'s turn).', pi); } },
+    banishPlayTop: async function (G, pi, e, tg, ctx) {   // Clocktower Guardian: banish the top card; you may play it ignoring its Energy cost
+      var p = G.players[pi]; if (!p.deck.length) return;
+      var top = p.deck.shift(); log(G, ctx.srcName + ' banishes ' + top.c.name + ' from the top of the deck.', pi);
+      if (top.c.type === 'Unit') { await playFree(G, pi, top, 'base', ctx.srcName); return; }
+      if (top.c.type === 'Gear') { p.gear.push({ iid: top.iid, c: top.c, ex: !!top.c.P.entersExhausted, loc: 'base' }); log(G, ctx.srcName + ': ' + p.name + ' play' + (pi === 0 ? '' : 's') + ' ' + top.c.name + ' for free.', pi); return; }
+      if (top.c.type === 'Spell') { var ev = evalEffects(G, pi, top.c.P.spell || [], { src: null, loc: null }); if (ev.good && ev.value > 0) { log(G, ctx.srcName + ': ' + p.name + ' cast' + (pi === 0 ? '' : 's') + ' ' + top.c.name + ' for free.', pi); await resolveEffects(G, pi, top.c.P.spell, { src: null, loc: null, targets: ev.targets, srcName: top.c.name }); } }
+    }
+  });
+  Object.assign(OPS_VALUE, {
+    herd: function (G, pi) { return unitsOf(G, pi).length > 1 ? (G.showdownAt != null ? 2.5 : 0.6) : 0; },
+    recycleSelf: function () { return 0; },
+    scoreIfEmpowered: function () { return 0; },
+    getExcited: function (G, pi) {
+      var p = G.players[pi], best = 0;
+      G.units.forEach(function (u) { if (u.ctrl === pi || u.loc === 'base') return; p.hand.forEach(function (x) { var n = x.c.energy || 0; if (n >= might(u) - u.damage) best = Math.max(best, unitValue(u) + 1 - 0.3 * n); }); });
+      return best - 0.8;
+    },
+    akaliPing: function () { return 0.8; }, tempIfNotTurn: function () { return 0; }, banishPlayTop: function () { return 2; }, nexus: function () { return 0; }
+  });
   Object.assign(CARD_SCRIPTS, {
     // Sett
     settbrawler: { sim: 'all', play: [{ op: 'buff', t: { sel: 'self' } }], conquerFx: [{ op: 'buff', t: { sel: 'self' } }],
@@ -3630,6 +3707,22 @@ var RT = (function () {
     lifefromstone: { sim: 'all', requires: function (G, pi) { return unitsOf(G, pi).some(function (u) { return !u.ex; }) ? null : 'You need a ready friendly unit to exhaust.'; }, effs: [{ op: 'exhaustCost' }, { op: 'draw', n: 1 }, { op: 'channel', n: 1 }] },
     khazixmutatinghorror: { sim: 'all', attackFx: [{ op: 'khazix' }], defendFx: [{ op: 'khazix' }] },
     bandletree: { sim: 'all' },
+    // Budapest / Manila 2026 lists
+    thegoodstuff: { sim: 'all', play: [{ op: 'discard', n: 1 }, { op: 'draw', n: 3 }], holdReturn: true },
+    elnukherd: { sim: 'all', play: [{ op: 'herd' }], hiddenFx: [{ op: 'recycleSelf' }] },
+    powernexus: { sim: 'all', bfhold: [{ op: 'nexus' }] },
+    nasusascended: { sim: 'all', unitAct: { label: 'Empower (8 energy)', energy: 8, power: 0, domain: 'Calm', exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] },
+      conquerFx: [{ op: 'scoreIfEmpowered' }] },
+    retreat: { sim: 'all', effs: [{ op: 'tohand', t: T('friendly') }, { op: 'channel', n: 1 }] },
+    brittlesteel: { sim: [0], effs: [{ op: 'killGear' }] },
+    getexcited: { sim: 'all', effs: [{ op: 'getExcited' }] },
+    akalideadlyweapon: { sim: 'all', empoweredMight: 1, moveBfFx: [{ op: 'akaliPing' }],
+      unitAct: { label: 'Empower (2 energy + 1 Fury power)', energy: 2, power: 1, domain: 'Fury', exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] } },
+    momentarycompanion: { sim: 'all', play: [{ op: 'tempIfNotTurn' }] },
+    stalwartgoatherd: { sim: 'all', play: [{ op: 'killGear' }] },
+    sneakydeckhand: { sim: 'all', playOpen: true },
+    hunterscircle: { sim: 'all' },   // cost discount for the first unit/gear played there: rarely matters (the AI plays units to base)
+    clocktowerguardian: { sim: 'all', play: [{ op: 'predictN', n: 3 }], holdFx: [{ op: 'predictN', n: 3 }], deathknell: [{ op: 'banishPlayTop' }] },
     // Nasus
     findyourcenter: { sim: 'all', costMod: function (G, pi) { return G.players[opp(pi)].points >= 5 ? -2 : 0; }, effs: [{ op: 'draw', n: 1 }, { op: 'channel', n: 1 }] },
     ravenbloomstudent: { sim: 'all', spellMight: 1 },
@@ -3960,6 +4053,10 @@ var RT = (function () {
       var ev = evalEffects(G, pi, playEffects(c), ctx);
       var v = (c.energy || 0) + (c.might || 0) + (c.power || 0) * 0.5 + (ev.good ? Math.max(0, ev.value) : 0) + bonus;
       var accel = !!c.P.kw.accelerate && canPlay(G, pi, card.iid, true).ok;
+      if (c.P.playOpen) {   // Sneaky Deckhand: grab an open battlefield we don't hold
+        var open = G.bfs.map(function (b, i) { return i; }).filter(function (i) { return G.bfs[i].ctrl !== pi && !unitsAt(G, i).length && canPlay(G, pi, card.iid, false, { loc: i }).ok; })[0];
+        if (open != null) return { value: v + 2, opts: { accel: accel, targets: ev.targets, loc: open } };
+      }
       return { value: v, opts: { accel: accel, targets: ev.targets } };
     }
     if (c.type === 'Spell') {

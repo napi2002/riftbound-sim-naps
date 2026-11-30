@@ -1,0 +1,11 @@
+{"source": "riftbound.gg/manila-budapest-showdown (updated 2026-11-29): win rate and matches per legend at Budapest Showdown (545 players, 28 Nov 2026) and Riftbound Showdown Manila 2026 (513 players). Sample definition (Swiss/top cut) not stated by the source.",
+ "legends": {
+  "akali": [[0.55, 99], [0.47, 94]], "azir": [[0.58, 86], [0.60, 43]], "evelynn": [[0.47, 243], [0.59, 158]], "ezreal": [[0.40, 30], [0.52, 21]],
+  "fiora": [[0.38, 16], null], "irelia": [[0.68, 80], [0.54, 100]], "jayce": [[0.42, 52], [0.40, 62]], "kaisa": [[0.58, 185], [0.59, 80]],
+  "kennen": [[0.63, 123], [0.53, 99]], "leblanc": [[0.51, 164], [0.51, 153]], "masteryi": [[0.64, 83], [0.55, 29]], "mordekaiser": [[0.45, 148], [0.52, 107]],
+  "nasus": [[0.58, 220], [0.44, 125]], "orianna": [[0.47, 140], [0.41, 133]], "ornn": [[0.77, 35], [0.50, 52]], "reksai": [[0.42, 53], [0.53, 51]],
+  "rengar": [[0.51, 172], [0.58, 193]], "riven": [[0.55, 82], [0.52, 180]], "seraphine": [[0.31, 74], [0.30, 93]], "sett": [[0.62, 63], [0.57, 30]],
+  "settkingpin": [[0.62, 63], [0.57, 30]], "vex": [[0.55, 203], [0.59, 225]]
+ },
+ "not_in_sim": {"lillia": [[0.54, 140], [0.62, 172]], "diana": [[0.53, 147], [0.52, 144]], "khazix": [[0.52, 107], [0.51, 63]], "draven_note": "Draven not in the riftbound.gg table"}
+}

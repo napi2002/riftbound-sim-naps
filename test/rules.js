@@ -101,6 +101,16 @@ async function fresh(opts) {
     const again = G.units.some(x => x.ctrl === 1 && x.c.name === 'Stellacorn Herder' && x.loc === 0), cast = G.log.some(l => /banishes Stellacorn Herder/.test(l.t));
     check(`Temporal Breach at ${bf}: the unit ${back ? 'is played again there' : 'stays banished'}`, cast && again === back, G);
   }
+  // Baron Nashor: adds the Baron Pit battlefield, enters there and conquers it; units can move to the Pit from anywhere
+  G = await fresh(); p = G.players[0]; G.players[1].hand = [];
+  p.runes = []; for (let i = 0; i < 14; i++) p.runes.push({ d: i % 2 ? 'Chaos' : 'Calm', ex: false });
+  const bn = { iid: ++iid, c: card('Baron Nashor') }; p.hand = [bn]; const pts0 = p.points;
+  await RT.playCard(G, 0, bn.iid, {});
+  const pit = G.bfs.findIndex(b => b.c.name === 'Baron Pit'), baron = G.units.find(x => x.c.name === 'Baron Nashor');
+  check('Baron Nashor adds the Baron Pit and enters there', pit === 2 && baron && baron.loc === pit, G);
+  check('Baron Nashor conquers the Baron Pit (1 point)', G.bfs[pit] && G.bfs[pit].ctrl === 0 && p.points === pts0 + 1, G);
+  const runner = unit(G, 0, 'Scuttle Crab', 0); runner.ex = false;
+  check('Units can move to the Baron Pit from another battlefield', RT.canMove(G, runner, pit), G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();

@@ -19,6 +19,8 @@
     });
   } catch (e) { IMG = {}; }
   function imgOf(c) { return c && c.supertype !== 'Token' ? IMG[RT.norm(c.name)] || c.img || null : null; }
+  // Image for a card name: the embedded copy if there is one, otherwise the card's online image.
+  function imgOfName(n) { if (!n) return null; if (IMG[RT.norm(n)]) return IMG[RT.norm(n)]; var c = null; try { c = RT.findCard(n); } catch (e) { c = null; } return c ? imgOf(c) : null; }
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var store = {
@@ -271,11 +273,11 @@
   }
   function promptSheet(req) {
     if (req.type === 'combat') { combatSheet(req.report); return; }
-    if (req.type === 'choice' && req.cards && req.cards.some(function (n) { return n && IMG[RT.norm(n)]; })) {
+    if (req.type === 'choice' && req.cards && req.cards.some(function (n) { return imgOfName(n); })) {
       // Choosing between cards: show the cards themselves, tap one to pick it.
       openSheet('<h2>' + esc(req.title) + '</h2><p style="font-size:15px;line-height:1.35">' + esc(req.text) + '</p><div class="picks">' +
         req.options.map(function (o, i) {
-          var n = req.cards[i], url = n ? IMG[RT.norm(n)] : null;
+          var n = req.cards[i], url = imgOfName(n);
           var off = req.disabled && req.disabled[i];
           return '<button class="pick' + (i === req.auto ? ' sug' : '') + (off ? ' off' : '') + '"' + (off ? ' disabled' : ' data-ans="opt' + i + '"') + '>' + (url ? '<img src="' + url + '" alt="' + esc(n) + '">' : '<span class="noimg">' + esc(n || o) + '</span>') +
             '<span class="pl">' + esc(o) + '</span>' + (i === req.auto ? '<span class="pt">Suggested</span>' : '') + (off ? '<span class="pt no">' + esc(off) + '</span>' : '') + '</button>';
@@ -440,7 +442,7 @@
     h += stripHtml(ai, 1, G);
     h += '<div class="runes">' + runesHtml(ai, 'AI runes') + '</div>';
     h += '<div class="zone base ai"><div class="zl"><span>AI base</span></div><div class="row">' + RT.unitsAt(G, 'base', 1).map(function (u) { return unitHtml(u, G); }).join('') + ai.gear.filter(function (g) { return (g.loc || 'base') === 'base'; }).map(gearHtml).join('') + '</div></div>';
-    h += '<div class="bfs">' + G.bfs.map(function (b, i) {
+    h += '<div class="bfs' + (G.bfs.length > 2 ? ' n3' : '') + '">' + G.bfs.map(function (b, i) {
       var cls = 'bf' + (b.ctrl === 0 ? ' c0' : b.ctrl === 1 ? ' c1' : '') + (dests.indexOf(i) >= 0 ? ' dest' : ''), bimg = imgOf(b.c);
       // the battlefield's own card art fills its zone, like the card lying on the playmat
       return '<div class="' + cls + (bimg ? ' hasart' : '') + '" data-bf="' + i + '"' + (bimg ? ' style="--bfimg:url(&quot;' + bimg + '&quot;)"' : '') + '><div class="bh"><span class="art">' + art(b.c, 22, 22) + '</span><span class="t">' + esc(b.c.name) + '</span>' +
