@@ -215,6 +215,7 @@
     var b = ev.target.closest('.deck');
     if (b) { S[b.dataset.side] = b.dataset.deck; store.set(b.dataset.side, b.dataset.deck); renderMenu(); }
   });
+  $('tutorial').onclick = function () { startTutorial(); };
   $('start').onclick = function () {
     var bad = [deckById(S.mine), deckById(S.ai)].filter(function (d) { return d.custom && !d.check.ok; })[0];
     if (bad) { $('matchup').innerHTML = '<b>' + esc(bad.name) + '</b> isn\'t a legal deck yet: ' + esc(bad.check.errors[0]) + ' Tap Edit to finish it.'; return; }
@@ -233,6 +234,7 @@
 
   /* ---------- game flow ---------- */
   async function startGame() {
+    S.tut = null; $('tut').classList.add('hidden');
     closeSheet(); $('end').classList.add('hidden');
     S.sel = []; S.targeting = null; S.prompt = null; S.busy = true;
     $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
@@ -322,8 +324,120 @@
     if (S.busy || S.G.active !== 0 || S.G.winner != null) return;
     S.targeting = null;
     await run(function () { return RT.endTurn(S.G); });
-    if (S.G.winner == null && S.G.active === 1) runAI();
+    if (S.G.winner == null && S.G.active === 1) { if (S.tut && !S.tut.free) await tutAITurn(); else runAI(); }
   }
+
+
+  /* ---------- tutorial: a scripted game that teaches the basics step by step ---------- */
+  // The opponent follows a script during the lessons (so every step plays out the same way); after the last lesson the
+  // normal AI takes over and you finish the game. Each step: title, text, what to highlight, and when it's done.
+  function tutCards(names) { return names.split(';').map(function (x) { var m = x.trim().match(/^(\d+) (.+)$/); return [+m[1], m[2]]; }); }
+  var TUT_YOU = { id: 'tut-you', name: 'You', legend: 'Riven - The Exile', champion: 'Riven - Deserter', runes: { Calm: 6, Chaos: 6 }, bfs: ['Grove of the God-Willow', 'Seat of Power', 'Startipped Peak'],
+    list: tutCards('1 Riven - Deserter; 3 Discipline; 18 Shipyard Skulker; 18 Vanguard Sergeant') };
+  var TUT_AI = { id: 'tut-ai', name: 'AI', legend: 'Ornn - Fire Below the Mountain', champion: 'Ornn - Blacksmith', runes: { Calm: 6, Mind: 6 }, bfs: ['Grove of the God-Willow', 'Seat of Power', 'Startipped Peak'],
+    list: tutCards('1 Ornn - Blacksmith; 20 Vanguard Sergeant; 19 Shipyard Skulker') };
+  function tutTake(G, pi, name) {   // move a card instance from the deck to the hand
+    var p = G.players[pi], k = p.deck.map(function (c) { return c.c.name; }).indexOf(name);
+    if (k >= 0) p.hand.push(p.deck.splice(k, 1)[0]);
+  }
+  function tutUnits(G, pi, name) { return G.units.filter(function (u) { return u.ctrl === pi && u.c.name === name && !u.dead; }); }
+  var TUT_STEPS = [
+    { title: 'Welcome to Riftbound', body: 'First to <b>8 points</b> wins. At the top is the AI, in the middle the two <b>battlefields</b>, below them your <b>base</b>, and at the bottom your hand. You score by taking battlefields with your units and by holding them.', next: true },
+    { title: 'Runes pay for cards', body: 'Each turn you <b>channel 2 runes</b> (the player going second gets 3 on their first turn: that\'s you). A ready rune pays <b>1 energy</b>, the number on a card. Some cards also cost <b>power</b>, paid by recycling a rune of the card\'s colour. Payment is automatic.', next: true, hl: function () { return ['.runes']; } },
+    { title: 'Play a unit', body: 'Tap <b>Shipyard Skulker</b> in your hand, then <b>Play to base</b> (3 energy, 3 Might). Units arrive in your base <b>exhausted</b>: they can act from your next turn.', hl: function (G) { return G.players[0].hand.filter(function (c) { return c.c.name === 'Shipyard Skulker'; }).slice(0, 1).map(function (c) { return '[data-iid="' + c.iid + '"]'; }); },
+      done: function (G) { return tutUnits(G, 0, 'Shipyard Skulker').length >= 1; } },
+    { title: 'End your turn', body: 'Nothing else to do this turn. Tap <b>End turn</b>. Watch what the AI does on its turn.', hl: function () { return ['[data-act=end]']; }, done: function (G) { return G.turnNo >= 4 && G.active === 0; } },
+    { title: 'Conquer a battlefield', body: 'The AI played a 4-Might Vanguard Sergeant but kept it home. Your Skulker is ready now. Tap it, then tap <b>Move → Grove</b>. Moving onto a battlefield nobody holds <b>conquers</b> it: <b>+1 point</b>. If the game asks whether to play something first, tap <b>Skip</b>: save Discipline for later.', hl: function (G) { return tutUnits(G, 0, 'Shipyard Skulker').map(function (u) { return '[data-uid="' + u.uid + '"]'; }).concat(['[data-bf="0"]']); },
+      done: function (G) { return G.bfs[0].ctrl === 0; } },
+    { title: 'Keep energy for their turn', body: 'Play your second <b>Shipyard Skulker</b> (tap it, then Play to base: 3 energy). That leaves 2 energy, enough for <b>Discipline</b>: a <b>Reaction</b> spell, which you can play on the AI\'s turn too.', hl: function (G) { return G.players[0].hand.filter(function (c) { return c.c.name === 'Shipyard Skulker'; }).slice(0, 1).map(function (c) { return '[data-iid="' + c.iid + '"]'; }); },
+      done: function (G) { return tutUnits(G, 0, 'Shipyard Skulker').length >= 2; } },
+    { title: 'Defend with a trick', body: 'Tap <b>End turn</b>. The AI will attack your Skulker (3 Might) at the Grove with its Sergeant (4 Might). Before damage there is a <b>showdown</b>: when it asks, play <b>Discipline</b> (+2 Might), then tap <b>your Skulker</b> at the Grove (it glows). 5 beats 4: its Sergeant dies and you keep the Grove.',
+      hl: function (G) { return G.active === 0 ? ['[data-act=end]'] : RT.unitsAt(G, 0, 0).map(function (u) { return '[data-uid="' + u.uid + '"]'; }); },
+      done: function (G) { return G.turnNo >= 6 && G.active === 0; } },
+    { title: 'Holding scores too', body: function (G) { return (G.bfs[0].ctrl === 0 ? 'You held the Grove. ' : 'You lost the Grove this time; that\'s fine. ') + 'At the start of your turn you score <b>1 point for each battlefield you hold</b>. The Grove also draws you a card when you hold it. You have <b>' + G.players[0].points + '</b> point' + (G.players[0].points === 1 ? '' : 's') + ' now.'; }, next: true },
+    { title: 'Take the second battlefield', body: 'Seat of Power is still open. Move your other <b>Skulker</b> there (Skip the showdown question) to conquer it (+1, and Seat of Power draws you a card for each other battlefield you control). Combat happens when enemy units are there; the side with more total Might wins.', hl: function (G) { return tutUnits(G, 0, 'Shipyard Skulker').filter(function (u) { return u.loc === 'base' && !u.ex; }).map(function (u) { return '[data-uid="' + u.uid + '"]'; }).concat(['[data-bf="1"]']); },
+      done: function (G) { return G.bfs[1].ctrl === 0; } },
+    { title: 'Trades', body: 'End your turn. The AI will attack your Skulker at Seat of Power with its own Skulker: 3 Might each. Both deal 3, both die, and the battlefield is open again. Equal fights <b>trade</b> units.', hl: function () { return ['[data-act=end]']; },
+      done: function (G) { return G.turnNo >= 8 && G.active === 0; } },
+    { title: 'Your turn: play to win', body: 'That\'s the core of Riftbound: <b>play units, move them to battlefields, fight, hold, and keep tricks for the showdown</b>. Real decks add champions, legends with abilities, Equipment and Hidden cards (see How to play on the menu). From here the normal AI plays; finish the game!', next: true, last: true }
+  ];
+  // The AI's scripted turns (by turn number); anything not listed: the AI just ends its turn.
+  var TUT_AI_TURNS = {
+    1: async function () {},
+    3: async function (G) { var c = G.players[1].hand.filter(function (x) { return x.c.name === 'Vanguard Sergeant'; })[0]; if (c) await RT.playCard(G, 1, c.iid, {}); },
+    5: async function (G) {
+      var sg = tutUnits(G, 1, 'Vanguard Sergeant').filter(function (u) { return !u.ex; })[0];
+      if (sg && G.bfs[0].ctrl === 0 && RT.unitsAt(G, 0, 0).length) await RT.moveUnits(G, 1, [sg.uid], 0);
+      var c = G.players[1].hand.filter(function (x) { return x.c.name === 'Shipyard Skulker'; })[0]; if (c && G.winner == null) await RT.playCard(G, 1, c.iid, {});
+    },
+    7: async function (G) {
+      var sk = tutUnits(G, 1, 'Shipyard Skulker').filter(function (u) { return !u.ex; })[0];
+      if (sk && RT.unitsAt(G, 1, 0).length) await RT.moveUnits(G, 1, [sk.uid], 1);
+      var c = G.players[1].hand.filter(function (x) { return x.c.name === 'Vanguard Sergeant'; })[0]; if (c && G.winner == null) await RT.playCard(G, 1, c.iid, {});
+    }
+  };
+  async function startTutorial() {
+    closeSheet(); $('end').classList.add('hidden');
+    S.sel = []; S.targeting = null; S.prompt = null; S.busy = true;
+    $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
+    var keep = async function (req) { return req.type === 'choice' ? null : req.auto; };
+    var G = await RT.newGame(RT.makeDeck(TUT_YOU), RT.makeDeck(TUT_AI), { human: 0, ask: keep });
+    // Fixed start: the AI goes first, empty board, known hands and battlefields.
+    G.ask = askHuman; G.first = 1; G.active = 1; G.turnNo = 1; G.units.length = 0; G.log.length = 0; G.winner = null;
+    G.bfs = [{ c: RT.findCard('Grove of the God-Willow'), ctrl: null }, { c: RT.findCard('Seat of Power'), ctrl: null }];
+    G.players.forEach(function (p, pi) {
+      p.deck = p.deck.concat(p.hand); p.hand = []; p.points = 0; p.scored = {}; p.gear = []; p.hidden = [];
+      p.runes = []; p.turns = pi === 1 ? 1 : 0;
+    });
+    ['Shipyard Skulker', 'Shipyard Skulker', 'Discipline', 'Vanguard Sergeant'].forEach(function (n) { tutTake(G, 0, n); });
+    ['Vanguard Sergeant', 'Shipyard Skulker', 'Vanguard Sergeant', 'Shipyard Skulker'].forEach(function (n) { tutTake(G, 1, n); });
+    G.players[1].runes = [{ d: 'Calm', ex: false }, { d: 'Mind', ex: false }];
+    // the player's draws: more units first, keep the second Discipline for later
+    var p0 = G.players[0]; p0.deck.sort(function (a, b) { return (a.c.name === 'Discipline') - (b.c.name === 'Discipline'); });
+    G.log.push({ t: 'Tutorial: the AI goes first.', p: -1, turn: 1 });
+    S.G = G; S.tut = { i: 0 };
+    S.busy = false; render();
+    await tutAITurn();
+  }
+  async function tutAITurn() {
+    var G = S.G; if (!G || G.active !== 1 || G.winner != null) return;
+    if (!S.tut || S.tut.free) return runAI();
+    S.busy = true; render(); await sleep(500);
+    var f = TUT_AI_TURNS[G.turnNo]; if (f) await f(G);
+    if (G !== S.G) return;
+    await sleep(400);
+    if (G.winner == null) await RT.endTurn(G);
+    S.busy = false; render();
+  }
+  function tutStep() { return S.tut && !S.tut.done ? TUT_STEPS[S.tut.i] : null; }
+  function tutAdvance() {
+    if (!S.tut) return;
+    var st = TUT_STEPS[S.tut.i];
+    if (st && st.last) { S.tut.done = true; S.tut.free = true; $('tut').classList.add('hidden'); render(); if (S.G.active === 1) runAI(); return; }
+    S.tut.i++; render();
+  }
+  function tutRender() {
+    var box = $('tut'), st = tutStep();
+    document.querySelectorAll('.tut-hl').forEach(function (e) { e.classList.remove('tut-hl'); });
+    if (!st) { box.classList.add('hidden'); return; }
+    if (st.done && !st.next && st.done(S.G)) { S.tut.i++; return tutRender(); }
+    var body = typeof st.body === 'function' ? st.body(S.G) : st.body;
+    box.classList.toggle('min', !!S.tut.min);
+    box.innerHTML = '<div class="tt"><span class="tn">Tutorial ' + (S.tut.i + 1) + '/' + TUT_STEPS.length + '</span><b>' + esc(st.title) + '</b><button class="tmin" data-tut="min" aria-label="' + (S.tut.min ? 'Show' : 'Hide') + ' the instructions">' + (S.tut.min ? '▾ Show' : '▴ Hide') + '</button></div><div class="tb">' + body + '</div>' +
+      '<div class="tf">' + (st.next ? '<button class="btn primary small" data-tut="next">' + (st.last ? 'Play on' : 'Next') + '</button>' : '<span class="tw">Do it on the board to continue</span>') +
+      '<button class="btn small" data-tut="exit">Exit</button></div>';
+    box.classList.remove('hidden');
+    // dock just above your hand, so the board (and the AI's side) stays visible
+    var hand = $('hand'), top = hand ? hand.getBoundingClientRect().top : window.innerHeight;
+    box.style.top = 'auto'; box.style.bottom = Math.max(8, window.innerHeight - top + 8) + 'px';
+    (st.hl ? st.hl(S.G) : []).forEach(function (sel) { document.querySelectorAll(sel).forEach(function (e) { e.classList.add('tut-hl'); }); });
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-tut]'); if (!t) return;
+    if (t.dataset.tut === 'next') tutAdvance();
+    else if (t.dataset.tut === 'min') { S.tut.min = !S.tut.min; tutRender(); }
+    else if (t.dataset.tut === 'exit') { S.tut = null; $('tut').classList.add('hidden'); S.G = null; closeSheet(); $('game').classList.add('hidden'); $('menu').classList.remove('hidden'); renderMenu(); }
+  });
 
   /* ---------- rendering ---------- */
   function unitHtml(u, G) {
@@ -474,13 +588,14 @@
     }).join('');
     $('hand').innerHTML = hand || '<div class="empty">No cards in hand</div>';
     renderActions();
+    if (S.tut) tutRender();
     if (G.winner != null) showEnd();
   }
   function destOptions() {
     var G = S.G;
     if (!S.sel.length || S.targeting || S.prompt) return [];
     var units = G.units.filter(function (u) { return S.sel.indexOf(u.uid) >= 0; });
-    return ['base', 0, 1].filter(function (d) { return units.length && units.every(function (u) { return RT.canMove(G, u, d); }); });
+    return ['base'].concat(G.bfs.map(function (b, i) { return i; })).filter(function (d) { return units.length && units.every(function (u) { return RT.canMove(G, u, d); }); });
   }
   // "⚔ 5 vs 🛡 4" on a Move button when the destination has enemy units.
   function fightPreview(G, x) {
@@ -849,7 +964,7 @@
       else if (a === 'info') { var su = G.units.filter(function (u) { return u.uid === S.sel[0]; })[0]; if (su) unitSheet(su); }
       else if (a === 'close' || a === 'legend') closeSheet();
       else if (a === 'again') startGame();
-      else if (a === 'menu') { S.G = null; closeSheet(); $('end').classList.add('hidden'); $('game').classList.add('hidden'); $('menu').classList.remove('hidden'); renderMenu(); }
+      else if (a === 'menu') { S.tut = null; $('tut').classList.add('hidden'); S.G = null; closeSheet(); $('end').classList.add('hidden'); $('game').classList.add('hidden'); $('menu').classList.remove('hidden'); renderMenu(); }
       return;
     }
     var ua = t.closest('[data-unitact]');

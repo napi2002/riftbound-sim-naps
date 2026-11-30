@@ -466,3 +466,20 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
 .runes .float .flbl { font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--gold, #c8aa6e); font-weight: 700; }
 .runes .float .addp { margin-left: 0; }
 #game .gear { background: rgba(4,16,25,.78); color: var(--matink); border-color: var(--matline); font-weight: 600; }
+
+/* tutorial coach panel and highlights */
+#tutorial { display: block; width: 100%; margin-top: 8px; }
+#tut { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: 200px; width: min(520px, calc(100% - 32px)); background: var(--panel); color: var(--ink);
+  border: 2px solid var(--accent, #c9a227); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.35); padding: 10px 12px; font-size: 14px; line-height: 1.4; max-height: 34vh; overflow: auto; }
+#tut.hidden { display: none; }
+#tut .tt { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+#tut .tt b { font-size: 16px; flex: 1; }
+#tut .tmin { background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: inherit; font-size: 12px; padding: 2px 8px; cursor: pointer; }
+#tut.min .tb, #tut.min .tf { display: none; }
+#tut.min { padding: 6px 10px; }
+#tut .tn { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #6b7280); white-space: nowrap; }
+#tut .tf { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 8px; }
+#tut .tw { margin-right: auto; font-size: 12px; color: var(--muted, #6b7280); font-style: italic; }
+.tut-hl { outline: 3px solid var(--accent, #c9a227) !important; outline-offset: 2px; animation: tutpulse 1.2s ease-in-out infinite; position: relative; z-index: 5; }
+@keyframes tutpulse { 0%, 100% { outline-color: var(--accent, #c9a227); } 50% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .tut-hl { animation: none; } }

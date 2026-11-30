@@ -22,6 +22,7 @@
   <div class="decks" id="decks-ai"></div>
   <p class="matchup" id="matchup"></p>
   <button class="btn primary" id="start">Start game</button>
+  <button class="btn" id="tutorial">New to Riftbound? Play the tutorial</button>
   <details class="rules">
     <summary>Deck guides</summary>
     <p style="font-size:13px;color:var(--muted)">How pros play each deck: a turn-by-turn decision tree, mulligan, combat rules and matchups, researched from tournament reports, deck techs and guides. The AI follows the same plan.</p>
@@ -53,6 +54,7 @@
 <div id="sheet" class="hidden" role="dialog" aria-modal="true"></div>
 <div id="end" class="hidden"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="tut" class="hidden" role="dialog" aria-live="polite"></div>
 <script type="application/json" id="rt-cards">/*CARDS*/</script>
 <script type="application/json" id="rt-guides">/*GUIDES*/</script>
 <script type="application/json" id="rt-img">/*IMAGES*/</script>
