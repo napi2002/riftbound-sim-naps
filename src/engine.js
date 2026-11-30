@@ -815,7 +815,8 @@ var RT = (function () {
       var p = G.players[pi], L = p.legend;
       if (L.exhausted || !anyPowerAvail(p) || u.dead || u.ctrl !== pi) return;
       // AI: only worth it on your own turn outside combat, when the readied unit can still move.
-      if (!(await confirm(G, pi, L.c.name, 'Exhaust Irelia and recycle 1 rune to ready ' + u.c.name + '?', u.ex && G.active === pi && G.showdownAt == null))) return;
+      var later = G.showdownAt == null || kwOf(u).ganking || unitsAt(G, 'base', opp(pi)).some(function (x) { return !x.ex; });   // it can still move, or defend
+      if (!(await confirm(G, pi, L.c.name, 'Exhaust Irelia and recycle 1 rune to ready ' + u.c.name + '?', u.ex && G.active === pi && later && G.players[pi].runes.length >= 4))) return;
       L.exhausted = true; payAnyPower(G, pi, 1, L.c.name); u.ex = false;
       log(G, L.c.name + ': recycled a rune to ready ' + u.c.name + '.', pi);
     },
@@ -2611,7 +2612,7 @@ var RT = (function () {
     for (var guard = 0; guard < 50; guard++) {
       var dying = G.units.filter(function (u) { return u.damage > 0 && (u.damage >= might(u) || u.lethal || G.decreeTurn === G.turnNo); });
       if (!dying.length) break;
-      for (var i = 0; i < dying.length; i++) { log(G, dying[i].c.name + ' dies.', dying[i].ctrl); await killUnit(G, dying[i]); }
+      for (var i = 0; i < dying.length; i++) { if (dying[i].dead || G.units.indexOf(dying[i]) < 0) continue; log(G, dying[i].c.name + ' dies.', dying[i].ctrl); await killUnit(G, dying[i]); }
     }
   }
   function updateControl(G) {
@@ -3042,7 +3043,10 @@ var RT = (function () {
       var gobj = { iid: card.iid, c: c, ex: !!c.P.entersExhausted, loc: 'base' };
       if (c.P.kw.deploy) {
         var ds = deploySpots(G, pi);
-        var dk = await choose(G, pi, c.name, 'Deploy to which battlefield?', ds.map(function (i) { return bfName(G, i); }), false, Math.max(0, ds.indexOf(ds.filter(function (i) { return G.bfs[i].ctrl === pi; })[0])));
+        // AI: a battlefield we hold (the gear survives, and The Good Stuff comes back on the hold), else one nobody holds
+        var dsRank = function (i) { return (G.bfs[i].ctrl === pi ? 0 : G.bfs[i].ctrl == null ? 1 : 2) + (unitsAt(G, i, opp(pi)).length ? 0.5 : 0); };
+        var dBest = ds.slice().sort(function (a2, b2) { return dsRank(a2) - dsRank(b2); })[0];
+        var dk = await choose(G, pi, c.name, 'Deploy to which battlefield?', ds.map(function (i) { return bfName(G, i); }), false, Math.max(0, ds.indexOf(dBest)));
         gobj.loc = ds[dk || 0]; log(G, c.name + ' is deployed to ' + bfName(G, gobj.loc) + '.', pi);
         p.toBfTurn = G.turnNo; await rakelstake(G, pi, gobj.loc);
       }
@@ -3238,6 +3242,7 @@ var RT = (function () {
       // Combat cleanup heals every surviving unit (468.1.a.1)
       att.concat(def).forEach(function (u) { if (dead.indexOf(u) < 0) { u.damage = 0; u.lethal = false; } });
       for (i = 0; i < dead.length; i++) {
+        if (dead[i].dead || G.units.indexOf(dead[i]) < 0) continue;   // already killed by an earlier death trigger
         var SLd = G.players[dead[i].ctrl].legend;
         var saved = !dead[i].token && ((dead[i].equips || []).some(function (g) { return g.c.P.hostSave; }) || G.players[dead[i].ctrl].gear.some(function (g) { return g.c.P.saveUnit; }) ||
           (dead[i].buff && SLd.c && SLd.c.P.settSave && !SLd.exhausted));
@@ -3707,8 +3712,9 @@ var RT = (function () {
     lifefromstone: { sim: 'all', requires: function (G, pi) { return unitsOf(G, pi).some(function (u) { return !u.ex; }) ? null : 'You need a ready friendly unit to exhaust.'; }, effs: [{ op: 'exhaustCost' }, { op: 'draw', n: 1 }, { op: 'channel', n: 1 }] },
     khazixmutatinghorror: { sim: 'all', attackFx: [{ op: 'khazix' }], defendFx: [{ op: 'khazix' }] },
     bandletree: { sim: 'all' },
+    bootsofswiftness: { sim: 'all', grantKw: { ganking: true } },   // the card text in our data is cut short: Boots also grant [Ganking]
     // Budapest / Manila 2026 lists
-    thegoodstuff: { sim: 'all', play: [{ op: 'discard', n: 1 }, { op: 'draw', n: 3 }], holdReturn: true },
+    thegoodstuff: { sim: 'all', holdReturn: true },   // "discard 1, then draw 3" is parsed from the card text
     elnukherd: { sim: 'all', play: [{ op: 'herd' }], hiddenFx: [{ op: 'recycleSelf' }] },
     powernexus: { sim: 'all', bfhold: [{ op: 'nexus' }] },
     nasusascended: { sim: 'all', unitAct: { label: 'Empower (8 energy)', energy: 8, power: 0, domain: 'Calm', exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] },
@@ -3935,7 +3941,17 @@ var RT = (function () {
     });
   }
   function planOf(G, pi) { var d = G.players[pi].deckDef; return (d && (PLANS[d.planId] || PLANS[d.id])) || null; }
-  function aiOf(G, pi) { var pl = planOf(G, pi); return (pl && pl.ai) || {}; }
+  // Experiment hook (node only): RT_PLAN="irelia:reserve=0,attack=normal;akali:reserve=1" overrides a deck's AI plan.
+  var PLAN_OVR = {};
+  ((typeof process !== 'undefined' && process.env && process.env.RT_PLAN) || '').split(';').forEach(function (part) {
+    var m = part.split(':'); if (m.length < 2) return; var o = PLAN_OVR[m[0]] = {};
+    m[1].split(',').forEach(function (kv) { var q = kv.split('='); o[q[0]] = isNaN(+q[1]) ? (q[1] === 'true' ? true : q[1] === 'false' ? false : q[1]) : +q[1]; });
+  });
+  function aiOf(G, pi) {
+    var pl = planOf(G, pi), a = (pl && pl.ai) || {}, id = G.players[pi].deckDef && G.players[pi].deckDef.id;
+    if (id && PLAN_OVR[id]) { if (!a.__ovr) { a = Object.assign({}, a, PLAN_OVR[id], { __ovr: true }); if (pl) pl.ai = a; } }
+    return a;
+  }
 
   /* ---------------- AI ---------------- */
   function evalEffects(G, pi, effs, ctx) {
@@ -4467,7 +4483,7 @@ var RT = (function () {
   async function aiAttack(G, pi, wait) {
     for (var bi = 0; bi < G.bfs.length && G.winner == null; bi++) {
       if (G.bfs[bi].ctrl === pi) continue;
-      var avail = unitsAt(G, 'base', pi).filter(function (u) { return !u.ex && !u.stun; });
+      var avail = unitsAt(G, 'base', pi).filter(function (u) { return !u.ex && !u.stun; }).concat(gankers(G, pi, bi));
       if (!avail.length) continue;
       var enemies = unitsAt(G, bi, opp(pi));
       if (!enemies.length) {
@@ -4523,7 +4539,7 @@ var RT = (function () {
   var ENV = (typeof process !== 'undefined' && process.env) || {};
   var ATK_SAMPLES = +ENV.RT_ATK_SAMPLES || 6, ATK_HORIZON = ENV.RT_ATK_HORIZON != null ? +ENV.RT_ATK_HORIZON : 0, ATK_MARGIN = ENV.RT_ATK_MARGIN != null ? +ENV.RT_ATK_MARGIN : 0.5;
   function attackPlans(G, pi) {
-    var avail = function (bi) { return unitsAt(G, 'base', pi).filter(function (u) { return !u.ex && !u.stun && canMove(G, u, bi); }); };
+    var avail = function (bi) { return unitsAt(G, 'base', pi).filter(function (u) { return !u.ex && !u.stun && canMove(G, u, bi); }).concat(gankers(G, pi, bi)); };
     var plans = [{ name: 'rule', rule: true }, { name: 'none', steps: [] }], seen = {};
     var add = function (name, steps) {
       steps = steps.filter(function (st) { return st.uids.length; });
@@ -4559,10 +4575,14 @@ var RT = (function () {
     });
     return plans.slice(0, 9);
   }
+  // Ready units with [Ganking] at another battlefield (one with no enemy units) can move straight to attack bi.
+  function gankers(G, pi, bi) {
+    return G.units.filter(function (u) { return u.ctrl === pi && u.loc !== 'base' && u.loc !== bi && !u.ex && !u.stun && !unitsAt(G, u.loc, opp(pi)).length && canMove(G, u, bi); });
+  }
   async function applyAttackPlan(G, pi, plan, wait) {
     if (plan.rule) return aiAttack(G, pi, wait);
     for (var k = 0; k < plan.steps.length && G.winner == null; k++) {
-      var st = plan.steps[k], uids = st.uids.filter(function (id) { return G.units.some(function (u) { return u.uid === id && u.ctrl === pi && u.loc === 'base' && !u.ex && !u.stun; }); });
+      var st = plan.steps[k], uids = st.uids.filter(function (id) { return G.units.some(function (u) { return u.uid === id && u.ctrl === pi && !u.ex && !u.stun && canMove(G, u, st.dest); }); });
       if (uids.length) { await moveUnits(G, pi, uids, st.dest); await wait(); }
     }
   }
