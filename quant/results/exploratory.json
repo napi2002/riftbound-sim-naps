@@ -1,18 +1,19 @@
 {
  "meta": {
   "mode": "exploratory",
-  "run_at": "2026-11-23T18:20Z",
+  "run_at": "2026-11-30T19:24Z",
   "engine": "e4157fd",
   "freeze_tag": "engine-freeze-v1",
   "freeze_date": "2026-10-27T11:59:47Z",
-  "snapshots_total": 5,
-  "snapshots_holdout": 0,
+  "snapshots_total": 6,
+  "snapshots_holdout": 1,
   "snapshots_used": [
    "2720",
    "3170",
    "3690",
    "4256",
-   "4902"
+   "4902",
+   "5534"
   ]
  },
  "results": {
@@ -81,16 +82,32 @@
    }
   },
   "H2": {
-   "status": "insufficient data",
-   "why": "16 matchup cells with n >= 30 between mapped decks (20 required)"
+   "status": "tested",
+   "cells": 29,
+   "logloss_bt": 0.6681948003354854,
+   "logloss_sim": 0.7212829281459684,
+   "improvement": -0.05308812781048297,
+   "ci95": [
+    -0.10677645793456174,
+    -0.008787983883642471
+   ],
+   "p": 0.9918008199180082,
+   "brier_improvement": -0.019883176455696948,
+   "threshold_met": false
   },
   "H3": {
-   "status": "insufficient data",
-   "why": "5 weekly snapshots (6 needed for the panel, 8+ for the walk-forward test)"
+   "status": "tested",
+   "steps": 5,
+   "beta": -0.000956889871150159,
+   "se_cluster": 0.26757820096713986,
+   "t": -0.003576112955732409,
+   "p": 0.5014014306073835,
+   "walk_forward": "insufficient data (fewer than 7 weekly steps)",
+   "threshold_met": false
   },
   "H4": {
    "status": "insufficient data",
-   "why": "1 non-overlapping snapshots in set RAD (4 needed)",
+   "why": "2 non-overlapping snapshots in set RAD (4 needed)",
    "series": [
     {
      "snapshot": "2720",
@@ -99,6 +116,17 @@
      "filled_cells": 187,
      "nash_support": {
       "kennen": 1.0
+     }
+    },
+    {
+     "snapshot": "5534",
+     "exploitability": 0.05928848633997397,
+     "nash_value": 0.5,
+     "filled_cells": 186,
+     "nash_support": {
+      "kennen": 0.221,
+      "riven": 0.172,
+      "reksai": 0.606
      }
     }
    ]

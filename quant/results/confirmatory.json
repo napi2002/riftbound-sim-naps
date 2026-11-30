@@ -1,34 +1,117 @@
 {
  "meta": {
   "mode": "confirmatory",
-  "run_at": "2026-11-23T18:20Z",
+  "run_at": "2026-11-30T19:24Z",
   "engine": "e4157fd",
   "freeze_tag": "engine-freeze-v1",
   "freeze_date": "2026-10-27T11:59:47Z",
-  "snapshots_total": 5,
-  "snapshots_holdout": 0,
-  "snapshots_used": []
+  "snapshots_total": 6,
+  "snapshots_holdout": 1,
+  "snapshots_used": [
+   "5534"
+  ]
  },
  "results": {
   "H1": {
-   "status": "insufficient data",
-   "why": "no holdout snapshot yet"
+   "status": "tested",
+   "snapshot": "5534",
+   "decks": 9,
+   "rho": -0.1338923854009157,
+   "p": 0.6335183240837958,
+   "ci95": [
+    -0.8348623853211009,
+    0.7368421052631579
+   ],
+   "threshold_met": false,
+   "per_deck": {
+    "riven": [
+     0.5719285714285715,
+     0.58,
+     6814
+    ],
+    "kennen": [
+     0.6663571428571429,
+     0.55,
+     4001
+    ],
+    "masteryi": [
+     0.6888214285714286,
+     0.52,
+     1350
+    ],
+    "rengar": [
+     0.6504285714285715,
+     0.5,
+     1768
+    ],
+    "vex": [
+     0.5561071428571429,
+     0.52,
+     1438
+    ],
+    "reksai": [
+     0.45553571428571427,
+     0.53,
+     1203
+    ],
+    "jayce": [
+     0.4850714285714286,
+     0.54,
+     1132
+    ],
+    "irelia": [
+     0.39207142857142857,
+     0.48,
+     1031
+    ],
+    "leblanc": [
+     0.8066785714285715,
+     0.47,
+     1045
+    ]
+   },
+   "p_holm": 1.0,
+   "pass": false
   },
   "H2": {
    "status": "insufficient data",
-   "why": "0 matchup cells with n >= 30 between mapped decks (20 required)"
+   "why": "13 matchup cells with n >= 30 between mapped decks (20 required)"
   },
   "H3": {
    "status": "insufficient data",
-   "why": "0 weekly snapshots (6 needed for the panel, 8+ for the walk-forward test)"
+   "why": "1 weekly snapshots (6 needed for the panel, 8+ for the walk-forward test)"
   },
   "H4": {
    "status": "insufficient data",
-   "why": "no snapshots"
+   "why": "1 non-overlapping snapshots in set RAD (4 needed)",
+   "series": [
+    {
+     "snapshot": "5534",
+     "exploitability": 0.05928848633997397,
+     "nash_value": 0.5,
+     "filled_cells": 186,
+     "nash_support": {
+      "kennen": 0.221,
+      "riven": 0.172,
+      "reksai": 0.606
+     }
+    }
+   ]
   },
   "H5": {
-   "status": "insufficient data",
-   "why": "no holdout snapshot yet"
+   "status": "tested",
+   "snapshot": "5534",
+   "pairs": 151,
+   "decks": 15,
+   "rho": 0.006059359591674767,
+   "p": 0.47192640367981603,
+   "ci95": [
+    -0.15479662211079362,
+    0.1594981637296919
+   ],
+   "threshold_met": false,
+   "p_holm": 1.0,
+   "pass": false
   }
  }
 }
