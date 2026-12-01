@@ -1479,6 +1479,22 @@ var RT = (function () {
   }
   // Rockfall Path: "Units can't be played here" (cards, tokens, Reflections, free plays).
   function noUnitsPlayedAt(G, loc) { return loc != null && loc !== 'base' && G.bfs[loc] && bfNorm(G, loc) === 'rockfallpath'; }
+  // [Repeat]: after the spell resolves, pay the Repeat cost to resolve it again. Ezreal, Prodigy makes optional additional
+  // costs 1 energy or 1 power cheaper (we take the power off first: paying power recycles a rune).
+  function repeatCost(G, pi, c) {
+    var rp = c.P.repeat; if (!rp) return null;
+    var e = rp.energy != null ? rp.energy : rp, pw = rp.power || 0, d = rp.domain ? [rp.domain] : [];
+    if (hasEzreal(G, pi)) { if (pw > 0) pw--; else e = Math.max(0, e - 1); }
+    return { energy: e, power: pw, domains: pw ? d : [], domain: rp.domain };
+  }
+  async function offerRepeat(G, pi, c) {
+    var p = G.players[pi], rc = repeatCost(G, pi, c);
+    if (!rc || G.winner != null || !canPay(p, rc.energy, rc.power, rc.domains)) return;
+    var want = evalEffects(G, pi, c.P.spell, { src: null, loc: null }).value >= 1.5;
+    if (!(await confirm(G, pi, c.name, 'Pay ' + rc.energy + ' energy' + (rc.power ? ' + ' + rc.power + ' ' + rc.domain + ' power' : '') + (hasEzreal(G, pi) ? ' (Ezreal: 1 cheaper)' : '') + ' to repeat ' + c.name + '?', want))) return;
+    pay(G, pi, rc.energy, rc.power, rc.domains); log(G, p.name + ' repeat' + (pi === 0 ? '' : 's') + ' ' + c.name + '.', pi);
+    await resolveEffects(G, pi, c.P.spell, { src: null, loc: null, srcName: c.name, noReact: true, spell: { c: c } });
+  }
   async function playFree(G, pi, card, loc, title, paid) {
     var c = card.c, p = G.players[pi];
     if (noUnitsPlayedAt(G, loc)) { log(G, title + ": units can't be played to Rockfall Path, so " + c.name + ' is not played.', pi); return null; }
@@ -1570,8 +1586,11 @@ var RT = (function () {
       p.trash.splice(p.trash.indexOf(card), 1);
       log(G, (ctx.srcName || 'Effect') + ': ' + p.name + ' cast' + (pi === 0 ? '' : 's') + ' ' + card.c.name + ' from the trash.', pi);
       var sc = p.legend.c && p.legend.c.P.script; if (sc && sc.onPlayCard) sc.onPlayCard(G, pi, 'trash');
-      await resolveEffects(G, pi, card.c.P.spell, { src: null, loc: null, srcName: card.c.name, spell: card });
-      p.deck.push(card);
+      var fctx = { src: null, loc: null, srcName: card.c.name, spell: card, caster: pi };
+      if (await reactTo(G, opp(pi), fctx, null)) fctx.countered = true;
+      else { await resolveEffects(G, pi, card.c.P.spell, fctx); if (!fctx.countered) await offerRepeat(G, pi, card.c); }
+      if (fctx.countered === 'hand') p.hand.push(card); else p.deck.push(card);   // recycled after it's played
+      if (!fctx.countered) { await fireLegend(G, pi, 'playSpell', {}); await spellPlayedHooks(G, pi); }
     },
     empowerTemp: async function (G, pi, e, tg, ctx) { tg.forEach(function (u) { if (!u.empowered) { u.empowered = true; u.tempEmpowered = true; } }); log(G, '✦ ' + (ctx.srcName || 'Effect') + ' empowers ' + tg[0].c.name + ' until end of turn.', pi); },
     predict: async function (G, pi, e, tg, ctx) {
@@ -1786,7 +1805,7 @@ var RT = (function () {
     listShrink: function (G, pi) { return G.units.some(function (u) { return u.ctrl !== pi && u.loc !== 'base'; }) ? 1.2 : 0; },
     // custom effects of the Nov 2026 cards (without these the AI scored their spells at 0 and never cast them)
     offer: function (G, pi) { return G.players[opp(pi)].gear.some(function (g) { return g.c.supertype !== 'Token'; }) || G.units.some(function (u) { return u.ctrl !== pi && u.equips.length; }) ? 2 : 0; },
-    playerDiscard: function (G, pi) { return G.players[opp(pi)].hand.length ? 1.2 : 0; },
+    playerDiscard: function (G, pi) { var n = G.players[opp(pi)].hand.length; return n ? (n <= 3 ? 2 : 1.6) : 0; },   // card advantage; worth more when their hand is small
     nameTag: function () { return 0.5; },
     blink: function () { return 0.6; },
     empyrean: function () { return 3.2; },
@@ -2360,7 +2379,7 @@ var RT = (function () {
       }
     },
     multiDeal: async function (G, pi, e, tg, ctx) {
-      var locs = ['base', 0, 1].filter(function (l) { return G.units.some(function (u) { return u.loc === l && (u.ctrl === pi || !u.shrouded); }); });
+      var locs = ['base'].concat(G.bfs.map(function (b, i) { return i; })).filter(function (l) { return G.units.some(function (u) { return u.loc === l && (u.ctrl === pi || !u.shrouded); }); });
       if (!locs.length) return;
       var score = function (l) { return G.units.filter(function (u) { return u.loc === l && u.ctrl !== pi && might(u) - u.damage <= e.n; }).length * 3 + G.units.filter(function (u) { return u.loc === l && u.ctrl !== pi; }).length; };
       var sc = locs.map(score), li = await choose(G, pi, ctx.srcName, 'Deal ' + e.n + ' to up to ' + e.count + ' units at the same location. Choose the location:', locs.map(function (l) { return locName(G, l) === 'base' ? 'Bases' : locName(G, l); }), true, sc.indexOf(Math.max.apply(null, sc)));
@@ -2368,6 +2387,7 @@ var RT = (function () {
       var cands = G.units.filter(function (u) { return u.loc === locs[li] && (u.ctrl === pi || (!u.shrouded && u.c.P.untargetable !== 'always')); });
       var picked = await pickUnits(G, pi, ctx.srcName, 'Deal ' + e.n, cands, e.count, function (left) { return left.filter(function (u) { return u.ctrl !== pi; }).sort(function (a, b) { return (might(a) - a.damage) - (might(b) - b.damage); })[0]; });
       picked.forEach(function (u) { var b = voidBonus(G, u); u.damage += e.n + b; if (u.ctrl !== pi && hasLethal(G, pi)) u.lethal = true; });
+      if (picked.some(function (u) { return u.ctrl !== pi; }) && (ctx.spell || (ctx.src && ctx.src.c && ctx.src.c.type === 'Unit'))) markEnemyChoice(G, pi);   // Ezreal's legend counts this
       if (picked.length) log(G, (ctx.srcName || 'Effect') + ' deals ' + e.n + ' to ' + picked.map(function (u) { return u.c.name; }).join(', ') + '.', pi);
     },
     channelOrDraw: async function (G, pi, e, tg, ctx) {
@@ -3202,7 +3222,7 @@ var RT = (function () {
   }
   async function fireBf(G, pi, bi, ev) { await fireTrig(G, pi, G.bfs[bi].c, ev, { src: null, loc: bi, srcName: bfName(G, bi) }); }
 
-  var HARMFUL = { deal: 1, kill: 1, stun: 1, tohand: 1, tobase: 1 };
+  var HARMFUL = { deal: 1, kill: 1, stun: 1, tohand: 1, tobase: 1, mightMin1: 1, shrinkOne: 1 };   // -N Might "to a minimum of 1" is still harmful (Stupefy, Smoke Screen)
   function isHarmful(e) { return !!HARMFUL[e.op] || (e.op === 'might' && e.n < 0); }
   function needsChoice(e) { return e.t && (e.t.sel === 'enemy' || e.t.sel === 'friendly' || e.t.sel === 'any'); }
 
@@ -3574,12 +3594,7 @@ var RT = (function () {
       if (await reactTo(G, opp(pi), sctx, null)) sctx.countered = true;
       else {
         await resolveEffects(G, pi, c.P.spell, sctx);
-        var rp = c.P.repeat, rpE = rp && (rp.energy != null ? rp.energy : rp), rpP = rp && rp.power || 0, rpD = rp && rp.domain ? [rp.domain] : [];
-        if (rp && !sctx.countered && G.winner == null && canPay(p, rpE, rpP, rpD) &&
-            (await confirm(G, pi, c.name, 'Pay ' + rpE + ' energy' + (rpP ? ' + ' + rpP + ' ' + rp.domain + ' power' : '') + ' to repeat ' + c.name + '?', evalEffects(G, pi, c.P.spell, { src: null, loc: null }).value >= 1.5))) {
-          pay(G, pi, rpE, rpP, rpD); log(G, p.name + ' repeat' + (pi === 0 ? '' : 's') + ' ' + c.name + '.', pi);
-          await resolveEffects(G, pi, c.P.spell, { src: null, loc: null, srcName: c.name, noReact: true });
-        }
+        if (!sctx.countered) await offerRepeat(G, pi, c);
       }
       if (sctx.countered === 'hand') p.hand.push(card); else if (c.P.banishSelf && !sctx.countered) log(G, c.name + ' is banished.', pi); else p.trash.push(card);
       if (!sctx.countered) { await fireLegend(G, pi, 'playSpell', {}); await spellPlayedHooks(G, pi); }
@@ -4007,7 +4022,7 @@ var RT = (function () {
       g.namedTag = tags[k || 0]; log(G, ctx.srcName + ' names ' + g.namedTag + '.', pi);
     },
     listShrink: async function (G, pi, e, tg, ctx) {
-      var t = ctx.gear && ctx.gear.namedTag, cands = G.units.filter(function (u) { return !u.dead && (u.c.tags || []).indexOf(t) >= 0; });
+      var t = ctx.gear && ctx.gear.namedTag, cands = G.units.filter(function (u) { return !u.dead && u.ctrl !== pi && (u.c.tags || []).indexOf(t) >= 0; });
       if (!cands.length) return;
       var best = cands.filter(function (u) { return u.ctrl !== pi; }).sort(function (a, b) { return might(b) - might(a); })[0] || cands[0];
       var id = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Give a ' + t + ' unit -2 Might this turn', cands: cands.map(function (u) { return u.uid; }), optional: false, auto: best.uid });
@@ -4320,7 +4335,7 @@ var RT = (function () {
     hardbargain: { sim: 'all', counter: { tax: 2 } },
     bewitchingspirit: { sim: 'all', play: [{ op: 'playerDiscard' }] },
     thelist: { sim: 'all', gearPlayFx: [{ op: 'nameTag' }],
-      gearActs: [{ label: 'Exhaust: give a unit with the named tag -2 Might this turn', req: function (G, pi, g) { return !g.namedTag ? 'No tag named.' : !G.units.some(function (u) { return (u.c.tags || []).indexOf(g.namedTag) >= 0; }) ? 'No ' + g.namedTag + ' unit in play.' : null; }, effs: [{ op: 'listShrink' }] }] },
+      gearActs: [{ label: 'Exhaust: give a unit with the named tag -2 Might this turn', req: function (G, pi, g) { return !g.namedTag ? 'No tag named.' : !G.units.some(function (u) { return u.ctrl !== pi && (u.c.tags || []).indexOf(g.namedTag) >= 0; }) ? 'No enemy ' + g.namedTag + ' unit in play.' : null; }, effs: [{ op: 'listShrink' }] }] },
     // Fiora
     skystrikesquadron: { sim: 'all', costMod: function (G, pi) { return G.players[pi].gear.some(function (g) { return g.c.supertype !== 'Token'; }) ? -2 : 0; }, play: [{ op: 'returnGearCost' }] },
     portableportal: { sim: 'all', gearPlayFx: [{ op: 'payReadyHere', domain: 'Body' }], gankHere: true },
@@ -4613,6 +4628,10 @@ var RT = (function () {
     p.gear.forEach(function (g) {
       if (g === packGear || g.token || g.c.supertype === 'Token' || norm(g.c.name) === 'packofwonders') return;
       if (g.c.P.onLeave) { var lv = evalEffects(G, pi, g.c.P.onLeave, { src: null, loc: null }); consider(g, (lv.good ? lv.value : 0) + (energy >= (g.c.energy || 0) + 1 ? 0.5 : -0.5)); }
+      // The List: its named tag has no enemy to hit any more; replay it to name one that does
+      if (g.namedTag && norm(g.c.name) === 'thelist' && energy >= (g.c.energy || 0) &&
+          !G.units.some(function (u) { return u.ctrl !== pi && (u.c.tags || []).indexOf(g.namedTag) >= 0; }) &&
+          G.units.some(function (u) { return u.ctrl !== pi && (u.c.tags || []).length; })) consider(g, 1.2);
     });
     unitsOf(G, pi).forEach(function (u) {
       if (u.token) return;

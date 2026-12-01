@@ -116,6 +116,12 @@
    "detail": "A small regression corrects the simulator's two measured biases (win rates spread too wide; big-unit decks overrated). Checked on decks left out of the fit: error 4.6 points vs 11.9 raw (quant/adjust_tierlist.py).",
    "rho_real": 0.61,
    "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
+  },
+  {
+   "date": "2026-12-01",
+   "area": "Engine",
+   "title": "Ezreal fixes",
+   "detail": "Bellows Breath didn't count toward Ezreal's legend (choose enemies twice, then draw): legend draws 0.5 -> 1.5 per game. Repeat now gets Ezreal, Prodigy's discount. Fizz's recast from the trash can be countered, repeated and counts as playing a spell. Stupefy and Smoke Screen were aimed at the bot's own units; The List shrank its own unit and is now re-bought by Pack of Wonders to name a better tag. Ezreal 18.9% -> 30.9% against the field (same seeds)."
   }
  ]
 }
