@@ -66,6 +66,16 @@ o[d.id]={name:d.name,label:d.label,units:un/n,might:mi/Math.max(1,un)}}console.l
            'adjusted_loo': {'rho': spearman(loo, y), 'mae': float(np.mean(np.abs(loo - y)))},
            'coef_standardised': dict(zip(['intercept', 'sim'] + FEATURES, [round(float(b), 4) for b in beta])), 'rows': rows}
     pathlib.Path(out).write_text(json.dumps(res, indent=1) + '\n')
+    # embed the tier list in the engine for the deck selection screen
+    tier = lambda x: 'S' if x >= .58 else 'A' if x >= .53 else 'B' if x >= .48 else 'C' if x >= .43 else 'D'
+    emb = {'date': res['date'], 'source': 'Budapest + Manila Showdowns, 28-29 Nov 2026', 'loo_mae': round(res['adjusted_loo']['mae'], 3),
+           'decks': {r['id']: {'tier': tier(r['adjusted']), 'adj': round(r['adjusted'], 3), 'sim': round(r['sim'], 3),
+                               'real': None if r['real'] is None else round(r['real'], 3), 'n': r['real_n'], 'rank': i + 1} for i, r in enumerate(rows)}}
+    if '--no-embed' not in sys.argv:
+        import re
+        eng = ROOT / 'src' / 'engine.js'; t = eng.read_text()
+        t = re.sub(r'(// TIER_LIST_START\n).*?(\n  // TIER_LIST_END)', lambda m: m.group(1) + '  var TIER_LIST = ' + json.dumps(emb, separators=(',', ':')) + ';' + m.group(2), t, flags=re.S)
+        eng.write_text(t)
     print(f"raw: rho {res['raw']['rho']:.2f}, MAE {100 * res['raw']['mae']:.1f} | adjusted (leave-one-out): rho {res['adjusted_loo']['rho']:.2f}, MAE {100 * res['adjusted_loo']['mae']:.1f}")
     for r in rows: print(f"  {r['id']:12s} sim {100 * r['sim']:5.1f}  adjusted {100 * r['adjusted']:5.1f}  real {'%4.0f%%' % (100 * r['real']) if r['real'] is not None else '   -'}")
 

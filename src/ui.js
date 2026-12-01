@@ -116,14 +116,16 @@
           '<span class="real">' + (d.check.ok ? (d.check.unsimulated.length ? '⚠ ' + d.check.unsimulated.length + ' not fully simulated' : '✓ Legal · fully simulated') : '✗ ' + esc(d.check.errors[0])) + '</span></span>' +
           '<span class="ct' + (d.check.ok ? ' ok' : '') + '">Tester</span></button>';
       }).join('');
-      $('decks-' + side).innerHTML = tools + (mine ? '<div class="deckgroup">My decks</div>' + mine : '') + '<div class="deckgroup">Tester decks</div>' + testers + '<div class="deckgroup">Suggested tournament decks</div>' + RT.DECKS.map(function (d) {
+      $('decks-' + side).innerHTML = tools + (mine ? '<div class="deckgroup">My decks</div>' + mine : '') + '<div class="deckgroup">Tester decks</div>' + testers + '<div class="deckgroup">Suggested tournament decks' + (RT.tierList() ? ' · tier list ' + esc(RT.tierList().date) : '') + '</div>' +
+        RT.DECKS.slice().sort(function (a, b) { var ta = RT.tierOf(a.id), tb = RT.tierOf(b.id); return (ta ? ta.rank : 99) - (tb ? tb.rank : 99); }).map(function (d) {
         var doms = Object.keys(d.runes);
         return '<button class="deck" data-side="' + side + '" data-deck="' + d.id + '" aria-pressed="' + (S[side] === d.id) + '">' +
           '<span class="thumb">' + art(d.legendCard || { name: d.name, domain: doms, type: 'Legend' }, 40, 40) + '</span>' +
           '<span class="info"><span class="nm">' + esc(d.name) + '<span class="dots">' + doms.map(function (x) { return '<i style="background:' + DC[x] + '"></i>'; }).join('') + '</span></span>' +
           '<span class="lb">' + esc(d.label) + '</span>' + realLine(d) +
           (d.fixes.length && side === 'mine' ? '<span class="fixnote">' + d.fixes.length + ' card' + (d.fixes.length > 1 ? 's' : '') + ' substituted (not in Riftcodex)</span>' : '') + '</span>' +
-          '<span class="ct' + (d.found === d.total ? ' ok' : '') + '">' + d.found + '/' + d.total + ' found</span></button>';
+          (RT.tierOf(d.id) ? '<span class="tierb t' + RT.tierOf(d.id).tier + '" title="Tier ' + RT.tierOf(d.id).tier + '">' + RT.tierOf(d.id).tier + '</span>' : '') +
+          (d.found === d.total ? '' : '<span class="ct">' + d.found + '/' + d.total + ' found</span>') + '</button>';
       }).join('');
     });
     $('matchup').innerHTML = matchupLine();
@@ -196,10 +198,13 @@
     openSheet('<h2>Game plans</h2>' + guideHtml(me, 'You', ai) + guideHtml(ai, 'AI', me, true), '<button class="btn" data-act="close">Close</button>');
   }
   // Real tournament stats (riftbound.gg snapshot) shown on each deck.
+  // Current tier list (adjusted simulated win rate vs the field) and the real post-ban win rate, else the older data.
   function realLine(d) {
-    var r = RT.real(d.id);
+    var t = RT.tierOf(d.id), r = RT.real(d.id);
+    if (t) return '<span class="real">Expected <b>' + Math.round(t.adj * 100) + '%</b> vs the field · ' +
+      (t.real != null ? 'post-ban tournaments <b>' + Math.round(t.real * 100) + '%</b> (' + t.n + ' matches' + (t.n < 100 ? ', small sample' : '') + ')' : 'no post-ban results yet') + '</span>';
     if (!r) return '';
-    return '<span class="real">Tournaments: <b>' + Math.round(r.wr * 100) + '%</b> win rate · ' + r.n.toLocaleString() + ' matches' + (r.tier ? ' · tier ' + r.tier : ' · new, small sample') + '</span>';
+    return '<span class="real">Tournaments (pre-ban): <b>' + Math.round(r.wr * 100) + '%</b> win rate · ' + r.n.toLocaleString() + ' matches</span>';
   }
   function matchupLine() {
     var cu = [deckById(S.mine), deckById(S.ai)].filter(function (d) { return d.custom; });
@@ -207,9 +212,11 @@
     var a = RT.real(S.mine), b = RT.real(S.ai), da = RT.DECKS.filter(function (d) { return d.id === S.mine; })[0], db = RT.DECKS.filter(function (d) { return d.id === S.ai; })[0];
     if (!a || !b || !da || !db) return '';
     var direct = a.mu[S.ai] ? a.mu[S.ai][0] : b.mu[S.mine] ? 1 - b.mu[S.mine][0] : null, n = a.mu[S.ai] ? a.mu[S.ai][1] : b.mu[S.mine] ? b.mu[S.mine][1] : 0;
-    var txt = direct != null ? 'In real tournaments <b>' + esc(da.name) + '</b> wins <b>' + Math.round(direct * 100) + '%</b> of games against ' + esc(db.name) + ' (' + n + ' matches).'
-      : 'Real overall win rates: ' + esc(da.name) + ' ' + Math.round(a.wr * 100) + '% vs ' + esc(db.name) + ' ' + Math.round(b.wr * 100) + '% (head-to-head not in the free data).';
-    return txt + ' <span style="color:var(--muted)">Data: riftbound.gg, ' + RT.REAL_MATCHES.toLocaleString() + ' tournament matches, ' + RT.REAL_DATE + '.</span>';
+    var txt = direct != null ? 'Before the Nov 23 bans, <b>' + esc(da.name) + '</b> won <b>' + Math.round(direct * 100) + '%</b> of real games against ' + esc(db.name) + ' (' + n + ' matches).'
+      : 'Pre-ban overall win rates: ' + esc(da.name) + ' ' + Math.round(a.wr * 100) + '% vs ' + esc(db.name) + ' ' + Math.round(b.wr * 100) + '% (head-to-head not in the free data).';
+    var ta = RT.tierOf(S.mine), tb = RT.tierOf(S.ai);
+    var now = ta && tb ? ' Current tier list: ' + esc(da.name) + ' <b>' + ta.tier + '</b> (expected ' + Math.round(ta.adj * 100) + '%), ' + esc(db.name) + ' <b>' + tb.tier + '</b> (' + Math.round(tb.adj * 100) + '%).' : '';
+    return txt + now + ' <span style="color:var(--muted)">Head-to-head data: riftbound.gg, pre-ban, ' + RT.REAL_DATE + '. Tier list: simulator adjusted to post-ban results (Budapest + Manila), ' + (RT.tierList() ? RT.tierList().date : '') + '.</span>';
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('.deck');

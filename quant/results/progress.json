@@ -122,6 +122,14 @@
    "area": "Engine",
    "title": "Ezreal fixes",
    "detail": "Bellows Breath didn't count toward Ezreal's legend (choose enemies twice, then draw): legend draws 0.5 -> 1.5 per game. Repeat now gets Ezreal, Prodigy's discount. Fizz's recast from the trash can be countered, repeated and counts as playing a spell. Stupefy and Smoke Screen were aimed at the bot's own units; The List shrank its own unit and is now re-bought by Pack of Wonders to name a better tag. Ezreal 18.9% -> 30.9% against the field (same seeds)."
+  },
+  {
+   "date": "2026-12-01",
+   "area": "Game",
+   "title": "Tier list on the deck screen",
+   "detail": "Tournament decks are sorted by the current adjusted tier list with a tier badge, the expected win rate vs the field and the real post-ban win rate; older pre-ban numbers are labelled as such. Tier list rerun after the Ezreal fixes.",
+   "rho_real": 0.63,
+   "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
   }
  ]
 }

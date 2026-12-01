@@ -495,6 +495,11 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
 @keyframes tutpulse { 0%, 100% { outline-color: var(--accent, #c9a227); } 50% { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .tut-hl { animation: none; } }
 
+/* tier badge on deck tiles (current tier list) */
+.deck .tierb { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; font-family: Cinzel, serif; font-weight: 800; font-size: 16px; color: #fff; }
+.deck .tierb.tS { background: #c8324f; } .deck .tierb.tA { background: #ef7d00; } .deck .tierb.tB { background: #b08d4a; }
+.deck .tierb.tC { background: #2f8f4e; } .deck .tierb.tD { background: #5d6b78; }
+
 </style>
 </head>
 <body>
@@ -635,6 +640,11 @@ var RT = (function () {
   // win rate, sample size, tier, top-8 rate, and the head-to-head matchups the free data includes.
   var REAL = {"kennen":{"wr":0.55,"n":3704,"tier":"S","top8":0.0318,"mu":{"jayce":[0.7,126],"masteryi":[0.45,160]}},"leblanc":{"wr":0.46,"n":707,"tier":"D","top8":0.018,"mu":{"akali":[0.86,22],"riven":[0.26,179]}},"rengar":{"wr":0.49,"n":1390,"tier":"C","top8":0.0192,"mu":{"jayce":[0.29,57]}},"irelia":{"wr":0.45,"n":827,"tier":"D","top8":0.0306,"mu":{"evelynn":[0.73,12],"azir":[0.29,14]}},"akali":{"wr":0.41,"n":733,"tier":"D","top8":0.0054,"mu":{"leblanc":[0.14,22]}},"jayce":{"wr":0.56,"n":986,"tier":"S","top8":0.0182,"mu":{"masteryi":[0.8,51],"vex":[0.27,24]}},"masteryi":{"wr":0.51,"n":1135,"tier":"B","top8":0.0356,"mu":{"akali":[0.76,19],"jayce":[0.2,51]}},"azir":{"wr":0.45,"n":493,"tier":"D","top8":0.0276,"mu":{"vex":[0.21,16]}},"vex":{"wr":0.5,"n":864,"tier":"C","top8":0.0333,"mu":{"azir":[0.79,16],"reksai":[0.19,22]}},"reksai":{"wr":0.53,"n":1002,"tier":"A","top8":0.0281,"mu":{"vex":[0.81,22]}},"riven":{"wr":0.58,"n":6437,"tier":"S","top8":0.0348,"mu":{"leblanc":[0.74,179],"reksai":[0.44,286]}},"evelynn":{"wr":0.38,"n":394,"tier":"D","top8":0.0157,"mu":{"akali":[0.58,13],"masteryi":[0.18,12]}},"mordekaiser":{"wr":0.34,"n":262,"tier":null,"top8":0.0101,"mu":{"evelynn":[0.57,14],"kaisa":[0.18,30]}},"orianna":{"wr":0.36,"n":268,"tier":null,"top8":0.0244,"mu":{"kaisa":[0.37,40],"riven":[0.25,57]}},"seraphine":{"wr":0.37,"n":137,"tier":null,"top8":0,"mu":{"kennen":[0.46,13],"riven":[0,16]}},"sett":{"wr":0.52,"n":309,"tier":"A","top8":0.0513,"mu":{"rengar":[0.6,10],"jayce":[0.36,11]}},"fiora":{"wr":0.45,"n":159,"tier":null,"top8":0,"mu":{"kaisa":[0.43,23],"riven":[0.37,46]}},"volibear":{"wr":0.36,"n":151,"tier":null,"top8":0,"mu":{"kaisa":[0.56,28],"kennen":[0.2,23]}},"kaisa":{"wr":0.52,"n":4914,"tier":"B","top8":0.0295,"mu":{"azir":[0.36,93]}},"ezreal":{"wr":0.4,"n":139,"tier":null,"top8":0.0278,"mu":{}},"settkingpin":{"wr":0.52,"n":309,"tier":"A","top8":0.0513,"mu":{"rengar":[0.6,10],"jayce":[0.36,11]}},"ornn":{"wr":0.43,"n":500,"tier":"D","top8":0.0091,"mu":{}},"nasus":{"wr":0.42,"n":195,"tier":null,"top8":null,"mu":{}}};
   var REAL_DATE = '2026-11-15', REAL_MATCHES = 18526;
+  // Current tier list (written by quant/adjust_tierlist.py): adjusted win rate vs the field, raw simulated win rate and
+  // the real post-ban win rate per deck. Shown on the deck selection screen.
+  // TIER_LIST_START
+  var TIER_LIST = {"date":"2026-12-01","source":"Budapest + Manila Showdowns, 28-29 Nov 2026","loo_mae":0.049,"decks":{"masteryi":{"tier":"S","adj":0.607,"sim":0.702,"real":0.617,"n":112,"rank":1},"kaisa":{"tier":"S","adj":0.587,"sim":0.697,"real":0.583,"n":265,"rank":2},"ornn":{"tier":"S","adj":0.584,"sim":0.498,"real":0.609,"n":87,"rank":3},"fiora":{"tier":"A","adj":0.577,"sim":0.677,"real":0.38,"n":16,"rank":4},"settkingpin":{"tier":"A","adj":0.577,"sim":0.674,"real":0.604,"n":93,"rank":5},"sett":{"tier":"A","adj":0.573,"sim":0.633,"real":0.604,"n":93,"rank":6},"evelynn":{"tier":"A","adj":0.568,"sim":0.618,"real":0.517,"n":401,"rank":7},"irelia":{"tier":"A","adj":0.557,"sim":0.362,"real":0.602,"n":180,"rank":8},"azir":{"tier":"A","adj":0.553,"sim":0.344,"real":0.587,"n":129,"rank":9},"rengar":{"tier":"A","adj":0.552,"sim":0.668,"real":0.547,"n":365,"rank":10},"volibear":{"tier":"A","adj":0.548,"sim":0.757,"real":null,"n":0,"rank":11},"riven":{"tier":"A","adj":0.531,"sim":0.53,"real":0.529,"n":262,"rank":12},"nasus":{"tier":"B","adj":0.523,"sim":0.439,"real":0.529,"n":345,"rank":13},"vex":{"tier":"B","adj":0.521,"sim":0.533,"real":0.571,"n":428,"rank":14},"reksai":{"tier":"B","adj":0.52,"sim":0.424,"real":0.474,"n":104,"rank":15},"kennen":{"tier":"B","adj":0.51,"sim":0.397,"real":0.585,"n":222,"rank":16},"akali":{"tier":"B","adj":0.495,"sim":0.348,"real":0.511,"n":193,"rank":17},"mordekaiser":{"tier":"B","adj":0.495,"sim":0.523,"real":0.479,"n":255,"rank":18},"leblanc":{"tier":"B","adj":0.493,"sim":0.565,"real":0.51,"n":317,"rank":19},"ezreal":{"tier":"B","adj":0.481,"sim":0.266,"real":0.449,"n":51,"rank":20},"orianna":{"tier":"C","adj":0.47,"sim":0.361,"real":0.441,"n":273,"rank":21},"seraphine":{"tier":"C","adj":0.463,"sim":0.267,"real":0.304,"n":167,"rank":22},"jayce":{"tier":"D","adj":0.39,"sim":0.218,"real":0.409,"n":114,"rank":23}}};
+  // TIER_LIST_END
 
   /* ---------------- card data + parser ---------------- */
   var CARDS = [], BYNORM = {};
@@ -5487,6 +5497,7 @@ var RT = (function () {
       return b;
     },
     real: function (id) { return REAL[id] || null; }, REAL_DATE: REAL_DATE, REAL_MATCHES: REAL_MATCHES,
+    tierList: function () { return TIER_LIST; }, tierOf: function (id) { return TIER_LIST && TIER_LIST.decks[id] || null; },
     reviewGame: reviewGame,
     levelCards: levelCards,
     gameTips: gameTips,
@@ -5821,14 +5832,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Coach;
           '<span class="real">' + (d.check.ok ? (d.check.unsimulated.length ? '⚠ ' + d.check.unsimulated.length + ' not fully simulated' : '✓ Legal · fully simulated') : '✗ ' + esc(d.check.errors[0])) + '</span></span>' +
           '<span class="ct' + (d.check.ok ? ' ok' : '') + '">Tester</span></button>';
       }).join('');
-      $('decks-' + side).innerHTML = tools + (mine ? '<div class="deckgroup">My decks</div>' + mine : '') + '<div class="deckgroup">Tester decks</div>' + testers + '<div class="deckgroup">Suggested tournament decks</div>' + RT.DECKS.map(function (d) {
+      $('decks-' + side).innerHTML = tools + (mine ? '<div class="deckgroup">My decks</div>' + mine : '') + '<div class="deckgroup">Tester decks</div>' + testers + '<div class="deckgroup">Suggested tournament decks' + (RT.tierList() ? ' · tier list ' + esc(RT.tierList().date) : '') + '</div>' +
+        RT.DECKS.slice().sort(function (a, b) { var ta = RT.tierOf(a.id), tb = RT.tierOf(b.id); return (ta ? ta.rank : 99) - (tb ? tb.rank : 99); }).map(function (d) {
         var doms = Object.keys(d.runes);
         return '<button class="deck" data-side="' + side + '" data-deck="' + d.id + '" aria-pressed="' + (S[side] === d.id) + '">' +
           '<span class="thumb">' + art(d.legendCard || { name: d.name, domain: doms, type: 'Legend' }, 40, 40) + '</span>' +
           '<span class="info"><span class="nm">' + esc(d.name) + '<span class="dots">' + doms.map(function (x) { return '<i style="background:' + DC[x] + '"></i>'; }).join('') + '</span></span>' +
           '<span class="lb">' + esc(d.label) + '</span>' + realLine(d) +
           (d.fixes.length && side === 'mine' ? '<span class="fixnote">' + d.fixes.length + ' card' + (d.fixes.length > 1 ? 's' : '') + ' substituted (not in Riftcodex)</span>' : '') + '</span>' +
-          '<span class="ct' + (d.found === d.total ? ' ok' : '') + '">' + d.found + '/' + d.total + ' found</span></button>';
+          (RT.tierOf(d.id) ? '<span class="tierb t' + RT.tierOf(d.id).tier + '" title="Tier ' + RT.tierOf(d.id).tier + '">' + RT.tierOf(d.id).tier + '</span>' : '') +
+          (d.found === d.total ? '' : '<span class="ct">' + d.found + '/' + d.total + ' found</span>') + '</button>';
       }).join('');
     });
     $('matchup').innerHTML = matchupLine();
@@ -5901,10 +5914,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Coach;
     openSheet('<h2>Game plans</h2>' + guideHtml(me, 'You', ai) + guideHtml(ai, 'AI', me, true), '<button class="btn" data-act="close">Close</button>');
   }
   // Real tournament stats (riftbound.gg snapshot) shown on each deck.
+  // Current tier list (adjusted simulated win rate vs the field) and the real post-ban win rate, else the older data.
   function realLine(d) {
-    var r = RT.real(d.id);
+    var t = RT.tierOf(d.id), r = RT.real(d.id);
+    if (t) return '<span class="real">Expected <b>' + Math.round(t.adj * 100) + '%</b> vs the field · ' +
+      (t.real != null ? 'post-ban tournaments <b>' + Math.round(t.real * 100) + '%</b> (' + t.n + ' matches' + (t.n < 100 ? ', small sample' : '') + ')' : 'no post-ban results yet') + '</span>';
     if (!r) return '';
-    return '<span class="real">Tournaments: <b>' + Math.round(r.wr * 100) + '%</b> win rate · ' + r.n.toLocaleString() + ' matches' + (r.tier ? ' · tier ' + r.tier : ' · new, small sample') + '</span>';
+    return '<span class="real">Tournaments (pre-ban): <b>' + Math.round(r.wr * 100) + '%</b> win rate · ' + r.n.toLocaleString() + ' matches</span>';
   }
   function matchupLine() {
     var cu = [deckById(S.mine), deckById(S.ai)].filter(function (d) { return d.custom; });
@@ -5912,9 +5928,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Coach;
     var a = RT.real(S.mine), b = RT.real(S.ai), da = RT.DECKS.filter(function (d) { return d.id === S.mine; })[0], db = RT.DECKS.filter(function (d) { return d.id === S.ai; })[0];
     if (!a || !b || !da || !db) return '';
     var direct = a.mu[S.ai] ? a.mu[S.ai][0] : b.mu[S.mine] ? 1 - b.mu[S.mine][0] : null, n = a.mu[S.ai] ? a.mu[S.ai][1] : b.mu[S.mine] ? b.mu[S.mine][1] : 0;
-    var txt = direct != null ? 'In real tournaments <b>' + esc(da.name) + '</b> wins <b>' + Math.round(direct * 100) + '%</b> of games against ' + esc(db.name) + ' (' + n + ' matches).'
-      : 'Real overall win rates: ' + esc(da.name) + ' ' + Math.round(a.wr * 100) + '% vs ' + esc(db.name) + ' ' + Math.round(b.wr * 100) + '% (head-to-head not in the free data).';
-    return txt + ' <span style="color:var(--muted)">Data: riftbound.gg, ' + RT.REAL_MATCHES.toLocaleString() + ' tournament matches, ' + RT.REAL_DATE + '.</span>';
+    var txt = direct != null ? 'Before the Nov 23 bans, <b>' + esc(da.name) + '</b> won <b>' + Math.round(direct * 100) + '%</b> of real games against ' + esc(db.name) + ' (' + n + ' matches).'
+      : 'Pre-ban overall win rates: ' + esc(da.name) + ' ' + Math.round(a.wr * 100) + '% vs ' + esc(db.name) + ' ' + Math.round(b.wr * 100) + '% (head-to-head not in the free data).';
+    var ta = RT.tierOf(S.mine), tb = RT.tierOf(S.ai);
+    var now = ta && tb ? ' Current tier list: ' + esc(da.name) + ' <b>' + ta.tier + '</b> (expected ' + Math.round(ta.adj * 100) + '%), ' + esc(db.name) + ' <b>' + tb.tier + '</b> (' + Math.round(tb.adj * 100) + '%).' : '';
+    return txt + now + ' <span style="color:var(--muted)">Head-to-head data: riftbound.gg, pre-ban, ' + RT.REAL_DATE + '. Tier list: simulator adjusted to post-ban results (Budapest + Manila), ' + (RT.tierList() ? RT.tierList().date : '') + '.</span>';
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('.deck');

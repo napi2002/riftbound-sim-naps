@@ -483,3 +483,8 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
 .tut-hl { outline: 3px solid var(--accent, #c9a227) !important; outline-offset: 2px; animation: tutpulse 1.2s ease-in-out infinite; position: relative; z-index: 5; }
 @keyframes tutpulse { 0%, 100% { outline-color: var(--accent, #c9a227); } 50% { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .tut-hl { animation: none; } }
+
+/* tier badge on deck tiles (current tier list) */
+.deck .tierb { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; font-family: Cinzel, serif; font-weight: 800; font-size: 16px; color: #fff; }
+.deck .tierb.tS { background: #c8324f; } .deck .tierb.tA { background: #ef7d00; } .deck .tierb.tB { background: #b08d4a; }
+.deck .tierb.tC { background: #2f8f4e; } .deck .tierb.tD { background: #5d6b78; }
