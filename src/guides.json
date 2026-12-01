@@ -136,8 +136,8 @@
    "Leaving Herder at Void Gate where enemy spells deal 1 extra damage."
   ],
   "ai": {
-   "attack": "normal",
-   "reserveEnergy": 2,
+   "attack": "aggro",
+   "reserveEnergy": 1,
    "priority": {
     "Akali, Silent": 3,
     "Shuriken Flip": 2,
@@ -166,7 +166,8 @@
     "Send one unit per battlefield when possible (Mask of Foresight, Lonely Poro).",
     "Don't retreat Mournful Witness before combat; it empowers only after a combat ends.",
     "Keep 1-2 energy open on opponent's turn once a key unit is on board.",
-    "List note: Singapore/LA pro lists add Kai'Sa, Astral Heron, Falling Star and Akali, Deadly Weapon."
+    "List note: Singapore/LA pro lists add Kai'Sa, Astral Heron, Falling Star and Akali, Deadly Weapon.",
+    "Attack style aggro, reserve 1: tuned by quant/tune_plans.js (best win rate vs the field, confirmed on fresh seeds, Dec 2026)."
    ]
   },
   "sources": [
@@ -799,7 +800,7 @@
    "Sunken Temple draw and legend reset both cost 1 energy; plan which one you need."
   ],
   "ai": {
-   "attack": "safe",
+   "attack": "aggro",
    "reserveEnergy": 2,
    "priority": {
     "Irelia, Fervent": 4,
@@ -836,7 +837,8 @@
     "Play pump tricks after the opponent passes or spends energy, not first.",
     "Never play a unit into a battlefield with enemy Vex, Apathetic.",
     "List note: Wuhan-winning lists ran 3 Astral Heron; this LA list swaps it for Pyke, Akali, Vex.",
-    "Card note: Boots of Swiftness gives Ganking (Hextech); equip text missing in cards.json."
+    "Card note: Boots of Swiftness gives Ganking (Hextech); equip text missing in cards.json.",
+    "Attack style aggro, reserve 2: tuned by quant/tune_plans.js (best win rate vs the field, confirmed on fresh seeds, Dec 2026)."
    ]
   },
   "sources": [
@@ -4695,8 +4697,8 @@
    "Using Find Your Center early when it gets 2 cheaper once they reach 5 points."
   ],
   "ai": {
-   "attack": "normal",
-   "reserveEnergy": 2,
+   "attack": "safe",
+   "reserveEnergy": 0,
    "priority": {
     "The Empyrean": 3,
     "Nasus, Guardian of Knowledge": 2,
@@ -4724,7 +4726,8 @@
    ],
    "notes": [
     "Ramp first, then The Empyrean.",
-    "Unchecked Power only when the enemy loses more than you."
+    "Unchecked Power only when the enemy loses more than you.",
+    "Attack style safe, reserve 0: tuned by quant/tune_plans.js (best win rate vs the field, confirmed on fresh seeds, Dec 2026)."
    ]
   },
   "sources": [

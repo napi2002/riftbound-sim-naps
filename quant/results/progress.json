@@ -1,0 +1,121 @@
+{
+ "about": "Project progress log, rendered at the top of docs/report.html by tools/build_site.py. One entry per change that was measured. 'ai_gain' = paired A/B win-rate gain per deck over the previous AI (points); 'rho_real' = Spearman rank agreement between simulated and real tournament win rates; 'real' says which real data the comparison used.",
+ "entries": [
+  {
+   "date": "2026-11-20",
+   "area": "AI",
+   "title": "AI level 4: learned position evaluation",
+   "detail": "Logistic model of 'who wins from here', fitted on self-play, replaces the hand-set evaluation in the lookahead.",
+   "ai_gain": 3.7
+  },
+  {
+   "date": "2026-11-21",
+   "area": "Research",
+   "title": "Bias found: the sim overrates unit-heavy decks",
+   "detail": "Sim vs real (pre-ban data) agreed only weakly; the gap tracked a deck's unit share (rho +0.75). Part of it was a data mix-up: real numbers were pre-ban, the sim decks post-ban.",
+   "rho_real": -0.02,
+   "real": "pre-ban, 14 days to Nov 15"
+  },
+  {
+   "date": "2026-11-21",
+   "area": "AI",
+   "title": "AI level 5: lookahead in showdowns",
+   "detail": "Tricks, stuns and Ambush in a fight are played out on copies of the game before choosing.",
+   "ai_gain": 3.2
+  },
+  {
+   "date": "2026-11-23",
+   "area": "Decks",
+   "title": "Nasus added",
+   "detail": "Legend and 7 card scripts; LDXP Sacramento list."
+  },
+  {
+   "date": "2026-11-26",
+   "area": "Research",
+   "title": "Human decision recorder",
+   "detail": "The game records your moves next to the bot's move from the same position and exports them (quant/human_compare.js)."
+  },
+  {
+   "date": "2026-11-26",
+   "area": "AI",
+   "title": "AI levels 6-7: attack search and fairer comparisons",
+   "detail": "Attack plans searched by lookahead; every option scored against the same guesses of hidden cards. +12.3 points per deck vs level 5 combined.",
+   "ai_gain": 9.1
+  },
+  {
+   "date": "2026-11-26",
+   "area": "Engine",
+   "title": "Azir: Sand Soldiers get Weaponmaster",
+   "detail": "Tokens made by effects now count as played units. Azir 33% -> 46% against the field."
+  },
+  {
+   "date": "2026-11-27",
+   "area": "Engine",
+   "title": "Cards the bot never used",
+   "detail": "Ezreal's Pack of Wonders, counter-spells judged by effect (level 8), Rampage, Switcheroo, Call to Glory, Twilight Shroud, Imperial Decree, Poro Snax, Hunker Down.",
+   "ai_gain": 0.3
+  },
+  {
+   "date": "2026-11-27",
+   "area": "Engine",
+   "title": "Ornn and Kai'Sa legends pay automatically",
+   "detail": "Their 'add 1 power for gear/spells' was wasted at end of turn. Ornn 34% -> 52%, Kai'Sa 53% -> 72%."
+  },
+  {
+   "date": "2026-11-27",
+   "area": "Engine",
+   "title": "Rockfall Path and Temporal Breach",
+   "detail": "Units can't be played to Rockfall Path by any effect; a unit banished there stays banished."
+  },
+  {
+   "date": "2026-11-30",
+   "area": "Decks",
+   "title": "Budapest Showdown lists and post-ban data",
+   "detail": "12 decks updated to their Budapest top-32 lists; 14 new card scripts; Baron Pit. First comparison against post-ban results (Budapest + Manila).",
+   "rho_real": 0.49,
+   "real": "post-ban, Budapest + Manila"
+  },
+  {
+   "date": "2026-11-30",
+   "area": "Engine",
+   "title": "Irelia fixes",
+   "detail": "The Good Stuff triggered twice; Boots of Swiftness lacked Ganking; Ganking units can attack from another battlefield; Irelia's legend readies units mid-fight. Irelia 29% -> 37%.",
+   "rho_real": 0.49,
+   "real": "post-ban, Budapest + Manila"
+  },
+  {
+   "date": "2026-11-30",
+   "area": "Game",
+   "title": "Tutorial mode",
+   "detail": "11 guided lessons in a scripted game, then free play."
+  },
+  {
+   "date": "2026-12-01",
+   "area": "Engine",
+   "title": "Card audit",
+   "detail": "350+ games tracking every card: Deadly Flourish Gold, two-hit spells, Realm of Death and unit Empower fixed (quant/card_audit.js)."
+  },
+  {
+   "date": "2026-12-01",
+   "area": "Research",
+   "title": "Calibration: reweighting the evaluation doesn't help",
+   "detail": "Seven reweightings of the learned evaluation (less weight on board Might, more on cards, points or battlefields) all scored within noise of the current AI against post-ban results (quant/calibrate.js).",
+   "rho_real": 0.39,
+   "real": "post-ban, Budapest + Manila (4 seed pairs, noisy)"
+  },
+  {
+   "date": "2026-12-01",
+   "area": "AI",
+   "title": "Per-deck play-style tuning",
+   "detail": "Attack style and energy kept open tuned for Irelia, Akali, Kennen, Azir and Nasus to maximise their own win rate (quant/tune_plans.js). Gains were small: Akali +3, Nasus +2 to +4 and Irelia +1 to +2 held up on fresh games; Azir's apparent +10 did not."
+  },
+  {
+   "date": "2026-12-01",
+   "area": "Research",
+   "title": "Adjusted tier list",
+   "detail": "A small regression corrects the simulator's two measured biases (win rates spread too wide; big-unit decks overrated). Checked on decks left out of the fit: error 4.6 points vs 11.9 raw (quant/adjust_tierlist.py).",
+   "rho_real": 0.61,
+   "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
+  }
+ ]
+}

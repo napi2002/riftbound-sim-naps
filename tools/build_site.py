@@ -92,6 +92,30 @@ def page(title, desc, body):
 '''
 
 # ---------- landing page ----------
+# ---------- current status + progress log (top of the report) ----------
+status_f, prog_f = root / 'quant' / 'results' / 'tierlist_latest.json', root / 'quant' / 'results' / 'progress.json'
+cur = json.loads(status_f.read_text()) if status_f.exists() else None
+prog = json.loads(prog_f.read_text())['entries'] if prog_f.exists() else []
+def tier(x): return 'S' if x >= .58 else 'A' if x >= .53 else 'B' if x >= .48 else 'C' if x >= .43 else 'D'
+def status_html():
+    if not cur: return ''
+    rows = ''.join(f'<tr><td><b>{tier(r["adjusted"])}</b></td><td>{esc(r["name"])}</td><td>{esc(r["list"])}</td><td>{pct(r["adjusted"])}</td><td>{pct(r["sim"])}</td>'
+                   f'<td>{(pct(r["real"]) + " (" + str(r["real_n"]) + ")") if r["real"] is not None else "no data"}</td></tr>' for r in cur['rows'])
+    log = ''.join(f'<tr><td>{esc(e["date"])}</td><td>{esc(e["area"])}</td><td><b>{esc(e["title"])}</b><br><span style="color:var(--muted)">{esc(e["detail"])}</span></td>'
+                  f'<td>{("+%.1f" % e["ai_gain"]) if e.get("ai_gain") is not None else ""}</td><td>{("%.2f" % e["rho_real"]) if e.get("rho_real") is not None else ""}</td></tr>' for e in reversed(prog))
+    return f'''<section id="status"><h2>Current status (updated {esc(cur["date"])})</h2>
+<p>{len(cur["rows"])} decks, mostly the post-ban lists from the Budapest Showdown (28 Nov 2026), played against each other by the level-8 AI: {cur["games"]:,} games, engine {esc(cur["commit"] or "")}. Real results: {esc(cur["real_source"])}.</p>
+<div class="note">Raw simulator vs real: Spearman ρ = <b>{cur["raw"]["rho"]:.2f}</b>, mean absolute error <b>{100 * cur["raw"]["mae"]:.1f}</b> points. Adjusted, each deck predicted by a model fitted to the other decks: ρ = <b>{cur["adjusted_loo"]["rho"]:.2f}</b>, error <b>{100 * cur["adjusted_loo"]["mae"]:.1f}</b> points.</div>
+<p>The adjusted win rate corrects two measured biases of the simulator: its win rates are spread much wider than real ones (human games are noisier), and it overrates decks built on big units. It is a weighted ridge regression of the real win rate on the simulated win rate, the deck's unit share and its average unit Might (quant/adjust_tierlist.py). With 22 decks and a model chosen among 8 candidates, treat its error as optimistic. Tiers use the adjusted win rate: S 58%+, A 53-58%, B 48-53%, C 43-48%, D below 43%.</p>
+<div class="tablewrap"><table><caption>Table S1. Tier list: adjusted and raw simulated win rate against the whole field, and the real post-ban win rate (matches).</caption>
+<tr><th>Tier</th><th>Deck</th><th>List</th><th>Adjusted</th><th>Simulated</th><th>Real post-ban</th></tr>{rows}</table></div>
+<h3>Progress log</h3>
+<p>Every measured change since the first version of this report. AI gain: paired A/B win-rate gain per deck over the previous AI, in points. ρ vs real: rank agreement between simulated and real win rates at that point.</p>
+<div class="tablewrap"><table><caption>Table S2. Progress log (quant/results/progress.json).</caption>
+<tr><th>Date</th><th>Area</th><th>Change</th><th>AI gain</th><th>ρ vs real</th></tr>{log}</table></div>
+<div class="note">Sections 1-9 below are the original study (October-November 2026: 15 decks, pre-ban data, the AI of that time). They are kept as written; the status above supersedes their numbers.</div>
+</section>'''
+
 lt = latest['spearman']
 index = page('Rift Table — Riftbound simulator and AI', 'A mobile Riftbound card game against an AI, and a Monte Carlo study of the competitive metagame.', f'''
 <section class="hero"><div>
@@ -102,7 +126,7 @@ index = page('Rift Table — Riftbound simulator and AI', 'A mobile Riftbound ca
 
 <div class="stats">
 <div class="stat"><b>1,099</b><span>cards, every set, effects parsed from their rules text</span></div>
-<div class="stat"><b>15</b><span>tournament decks with researched pro game plans</span></div>
+<div class="stat"><b>{len(decks)}</b><span>tournament decks with researched pro game plans</span></div>
 <div class="stat"><b>{REAL_MATCHES:,}</b><span>real tournament matches to validate against</span></div>
 <div class="stat"><b>~1,450/s</b><span>simulated games on 4 cores, seeded and reproducible</span></div>
 </div>
@@ -110,7 +134,7 @@ index = page('Rift Table — Riftbound simulator and AI', 'A mobile Riftbound ca
 <h2>The game</h2>
 <p>A single self-contained HTML file built for phones: no install, works offline after the first load. Every card effect resolves automatically, optional effects ask first, and the post-game review is built from what actually happened in your game.</p>
 <div class="gallery">
-<figure><img src="img/menu.webp" alt="Deck selection with real tournament win rates"><figcaption>15 decks with real tournament stats</figcaption></figure>
+<figure><img src="img/menu.webp" alt="Deck selection with real tournament win rates"><figcaption>{len(decks)} decks with real tournament stats</figcaption></figure>
 <figure><img src="img/mull.webp" alt="Mulligan showing the cards"><figcaption>Card choices show the cards</figcaption></figure>
 <figure><img src="img/drag.webp" alt="Dragging a unit onto a battlefield"><figcaption>Drag units onto battlefields</figcaption></figure>
 <figure><img src="img/guide.webp" alt="In-game guide with the matchup"><figcaption>Guide for the current matchup</figcaption></figure>
@@ -119,13 +143,14 @@ index = page('Rift Table — Riftbound simulator and AI', 'A mobile Riftbound ca
 <div class="cards">
 <div class="card"><h3>Full rules</h3><p>Showdowns, Hidden, Ambush, Equip, Deploy, Legion, Level, Empower, burn-out and the final-point rule, checked against the October 2026 Core Rules with regression tests.</p></div>
 <div class="card"><h3>An AI with a plan</h3><p>Each deck's AI follows a researched pro plan: mulligan, card priorities, attack style, which reactions to hold for your turn and when a trick actually flips a fight.</p></div>
-<div class="card"><h3>Build or import decks</h3><p>Use the 15 suggested tournament decks or build your own from the full card pool, with a live Core Rules legality check, or paste a text decklist to import it.</p></div>
+<div class="card"><h3>Build or import decks</h3><p>Use the {len(decks)} suggested tournament decks or build your own from the full card pool, with a live Core Rules legality check, or paste a text decklist to import it.</p></div>
+<div class="card"><h3>Tutorial</h3><p>New to Riftbound? A guided game teaches runes, playing units, conquering and holding battlefields, showdowns and combat tricks, then you finish the game against the AI.</p></div>
 <div class="card"><h3>Learn as you play</h3><p>Combat reports, a clear points tracker, keyword badges, the matchup note for your opponent and a short review of the moments that decided the game.</p></div>
 </div>
 
 <h2>The research</h2>
 <p>The project treats the metagame like a market: decks are assets, matchups are a payoff matrix and the simulator is a pricing model that has to be validated out of sample. Five pre-registered hypotheses test whether the simulator ranks decks like real tournaments, whether its matchups beat a Bradley–Terry baseline, and whether the metagame follows replicator dynamics.</p>
-<div class="note">Latest in-sample result: Spearman ρ = <b>{lt["all"]["rho"]:.2f}</b> across all 15 decks (permutation p = {lt["all"]["perm_p"]:.3f}) and <b>{lt["n>1000"]["rho"]:.2f}</b> on the 10 established decks. The confirmatory test runs on matches played after the engine is frozen.</div>
+<div class="note">{('Latest (' + cur['date'] + ', post-ban results): raw simulator vs real Spearman ρ = <b>%.2f</b>; adjusted for its known biases ρ = <b>%.2f</b> with a <b>%.1f</b>-point average error, checked on decks left out of the fit. ' % (cur['raw']['rho'], cur['adjusted_loo']['rho'], 100 * cur['adjusted_loo']['mae'])) if cur else ''}New players: the game has an 11-lesson tutorial.</div>
 <p><a class="btn" href="report.html">Read the report</a></p>
 
 <h2>Run it yourself</h2>
@@ -140,7 +165,7 @@ import sys; sys.path.insert(0, str(root / 'tools'))
 from thesis import body as thesis_body
 BENCH = {'random': '99%', 'rush': '77%', 'self': '50%'}   # node test/bench.js (150 games each)
 report = page('Pricing a card-game metagame with Monte Carlo simulation', 'Research report: validating a Riftbound game simulator against 45,836 tournament matches.',
-              thesis_body(decks, runs, latest, dumbbell(latest['per_deck']), progress(runs), BENCH, REAL_MATCHES))
+              status_html() + thesis_body(decks, runs, latest, dumbbell(latest['per_deck']), progress(runs), BENCH, REAL_MATCHES))
 
 docs.mkdir(exist_ok=True)
 (docs / 'index.html').write_text(index)

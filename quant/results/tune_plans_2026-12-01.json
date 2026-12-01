@@ -1,0 +1,445 @@
+{
+ "pairs": 6,
+ "runs": [
+  {
+   "deck": "irelia",
+   "cfg": "attack=safe,reserve=0",
+   "env": {
+    "RT_PLAN": "irelia:attack=safe,reserve=0"
+   },
+   "wr": 0.3181818181818182,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=safe,reserve=2",
+   "env": {
+    "RT_PLAN": "irelia:attack=safe,reserve=2"
+   },
+   "wr": 0.3371212121212121,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=safe,reserve=1",
+   "env": {
+    "RT_PLAN": "irelia:attack=safe,reserve=1"
+   },
+   "wr": 0.3333333333333333,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "current",
+   "env": {},
+   "wr": 0.3371212121212121,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=normal,reserve=1",
+   "env": {
+    "RT_PLAN": "irelia:attack=normal,reserve=1"
+   },
+   "wr": 0.3371212121212121,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=normal,reserve=0",
+   "env": {
+    "RT_PLAN": "irelia:attack=normal,reserve=0"
+   },
+   "wr": 0.2803030303030303,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=normal,reserve=2",
+   "env": {
+    "RT_PLAN": "irelia:attack=normal,reserve=2"
+   },
+   "wr": 0.3522727272727273,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=aggro,reserve=0",
+   "env": {
+    "RT_PLAN": "irelia:attack=aggro,reserve=0"
+   },
+   "wr": 0.30303030303030304,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=safe,reserve=0",
+   "env": {
+    "RT_PLAN": "akali:attack=safe,reserve=0"
+   },
+   "wr": 0.32954545454545453,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "current",
+   "env": {},
+   "wr": 0.3484848484848485,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=aggro,reserve=1",
+   "env": {
+    "RT_PLAN": "irelia:attack=aggro,reserve=1"
+   },
+   "wr": 0.3446969696969697,
+   "n": 264
+  },
+  {
+   "deck": "irelia",
+   "cfg": "attack=aggro,reserve=2",
+   "env": {
+    "RT_PLAN": "irelia:attack=aggro,reserve=2"
+   },
+   "wr": 0.35984848484848486,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=safe,reserve=2",
+   "env": {
+    "RT_PLAN": "akali:attack=safe,reserve=2"
+   },
+   "wr": 0.3409090909090909,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=safe,reserve=1",
+   "env": {
+    "RT_PLAN": "akali:attack=safe,reserve=1"
+   },
+   "wr": 0.3333333333333333,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=normal,reserve=0",
+   "env": {
+    "RT_PLAN": "akali:attack=normal,reserve=0"
+   },
+   "wr": 0.32575757575757575,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=normal,reserve=1",
+   "env": {
+    "RT_PLAN": "akali:attack=normal,reserve=1"
+   },
+   "wr": 0.3446969696969697,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=normal,reserve=2",
+   "env": {
+    "RT_PLAN": "akali:attack=normal,reserve=2"
+   },
+   "wr": 0.3484848484848485,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=aggro,reserve=0",
+   "env": {
+    "RT_PLAN": "akali:attack=aggro,reserve=0"
+   },
+   "wr": 0.36363636363636365,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=aggro,reserve=1",
+   "env": {
+    "RT_PLAN": "akali:attack=aggro,reserve=1"
+   },
+   "wr": 0.38257575757575757,
+   "n": 264
+  },
+  {
+   "deck": "akali",
+   "cfg": "attack=aggro,reserve=2",
+   "env": {
+    "RT_PLAN": "akali:attack=aggro,reserve=2"
+   },
+   "wr": 0.3712121212121212,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "current",
+   "env": {},
+   "wr": 0.4015151515151515,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=safe,reserve=0",
+   "env": {
+    "RT_PLAN": "kennen:attack=safe,reserve=0"
+   },
+   "wr": 0.4318181818181818,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=safe,reserve=1",
+   "env": {
+    "RT_PLAN": "kennen:attack=safe,reserve=1"
+   },
+   "wr": 0.38257575757575757,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=safe,reserve=2",
+   "env": {
+    "RT_PLAN": "kennen:attack=safe,reserve=2"
+   },
+   "wr": 0.4166666666666667,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=normal,reserve=0",
+   "env": {
+    "RT_PLAN": "kennen:attack=normal,reserve=0"
+   },
+   "wr": 0.4318181818181818,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=normal,reserve=1",
+   "env": {
+    "RT_PLAN": "kennen:attack=normal,reserve=1"
+   },
+   "wr": 0.4015151515151515,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=normal,reserve=2",
+   "env": {
+    "RT_PLAN": "kennen:attack=normal,reserve=2"
+   },
+   "wr": 0.3939393939393939,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=aggro,reserve=0",
+   "env": {
+    "RT_PLAN": "kennen:attack=aggro,reserve=0"
+   },
+   "wr": 0.42803030303030304,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "current",
+   "env": {},
+   "wr": 0.36742424242424243,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=aggro,reserve=2",
+   "env": {
+    "RT_PLAN": "kennen:attack=aggro,reserve=2"
+   },
+   "wr": 0.3712121212121212,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=safe,reserve=0",
+   "env": {
+    "RT_PLAN": "azir:attack=safe,reserve=0"
+   },
+   "wr": 0.38257575757575757,
+   "n": 264
+  },
+  {
+   "deck": "kennen",
+   "cfg": "attack=aggro,reserve=1",
+   "env": {
+    "RT_PLAN": "kennen:attack=aggro,reserve=1"
+   },
+   "wr": 0.42803030303030304,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=safe,reserve=1",
+   "env": {
+    "RT_PLAN": "azir:attack=safe,reserve=1"
+   },
+   "wr": 0.3977272727272727,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=safe,reserve=2",
+   "env": {
+    "RT_PLAN": "azir:attack=safe,reserve=2"
+   },
+   "wr": 0.39015151515151514,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=normal,reserve=0",
+   "env": {
+    "RT_PLAN": "azir:attack=normal,reserve=0"
+   },
+   "wr": 0.35984848484848486,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=normal,reserve=1",
+   "env": {
+    "RT_PLAN": "azir:attack=normal,reserve=1"
+   },
+   "wr": 0.36742424242424243,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=normal,reserve=2",
+   "env": {
+    "RT_PLAN": "azir:attack=normal,reserve=2"
+   },
+   "wr": 0.3787878787878788,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=aggro,reserve=0",
+   "env": {
+    "RT_PLAN": "azir:attack=aggro,reserve=0"
+   },
+   "wr": 0.39015151515151514,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=aggro,reserve=1",
+   "env": {
+    "RT_PLAN": "azir:attack=aggro,reserve=1"
+   },
+   "wr": 0.42045454545454547,
+   "n": 264
+  },
+  {
+   "deck": "azir",
+   "cfg": "attack=aggro,reserve=2",
+   "env": {
+    "RT_PLAN": "azir:attack=aggro,reserve=2"
+   },
+   "wr": 0.4621212121212121,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "current",
+   "env": {},
+   "wr": 0.4166666666666667,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=safe,reserve=0",
+   "env": {
+    "RT_PLAN": "nasus:attack=safe,reserve=0"
+   },
+   "wr": 0.4583333333333333,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=safe,reserve=1",
+   "env": {
+    "RT_PLAN": "nasus:attack=safe,reserve=1"
+   },
+   "wr": 0.4053030303030303,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=safe,reserve=2",
+   "env": {
+    "RT_PLAN": "nasus:attack=safe,reserve=2"
+   },
+   "wr": 0.3977272727272727,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=normal,reserve=0",
+   "env": {
+    "RT_PLAN": "nasus:attack=normal,reserve=0"
+   },
+   "wr": 0.44696969696969696,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=normal,reserve=1",
+   "env": {
+    "RT_PLAN": "nasus:attack=normal,reserve=1"
+   },
+   "wr": 0.42045454545454547,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=normal,reserve=2",
+   "env": {
+    "RT_PLAN": "nasus:attack=normal,reserve=2"
+   },
+   "wr": 0.4166666666666667,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=aggro,reserve=0",
+   "env": {
+    "RT_PLAN": "nasus:attack=aggro,reserve=0"
+   },
+   "wr": 0.4583333333333333,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=aggro,reserve=1",
+   "env": {
+    "RT_PLAN": "nasus:attack=aggro,reserve=1"
+   },
+   "wr": 0.4318181818181818,
+   "n": 264
+  },
+  {
+   "deck": "nasus",
+   "cfg": "attack=aggro,reserve=2",
+   "env": {
+    "RT_PLAN": "nasus:attack=aggro,reserve=2"
+   },
+   "wr": 0.42424242424242425,
+   "n": 264
+  }
+ ]
+}

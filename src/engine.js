@@ -4263,6 +4263,12 @@ var RT = (function () {
   // EVAL_MODEL_START
   var EVAL_MODEL = {"names":["ptsDiff","myPts2","oppPts2","bfDiff","boardValDiff","bfMightDiff","unitDiff","handDiff","runeDiff","energyGearDiff","gearDiff","goldDiff","buffDiff","xpDiff","hiddenDiff","deckDiff","champDiff"],"b":-0.0,"w":[0.148,0.40674,-0.40674,-0.20618,0.10561,-0.01006,0.00325,0.1234,0.20567,0.12502,0.14283,0.15678,0.1798,0.00347,0.41925,0.01747,0.34399]};
   // EVAL_MODEL_END
+  // Experiment hook (node only): RT_EVAL="boardValDiff=0.5,handDiff=2" multiplies learned weights.
+  (function () {
+    var ov = (typeof process !== 'undefined' && process.env && process.env.RT_EVAL) || '';
+    if (!ov || !EVAL_MODEL) return;
+    ov.split(',').forEach(function (kv) { var q = kv.split('='), i = EVAL_MODEL.names.indexOf(q[0]); if (i >= 0) EVAL_MODEL.w[i] *= +q[1]; });
+  })();
   // How good is this position for pi (after the opponent's reply)? learned: use the self-play model (level 4).
   function evalState(G, pi, learned) {
     var o = opp(pi);
