@@ -2562,7 +2562,7 @@ var RT = (function () {
     promisingfuture: { sim: [0], effs: [{ op: 'promisingFuture' }] },
     flurryofblades: { sim: [1], effs: [{ op: 'dealAllBf', n: 1 }] },
     garbagegrabber: { sim: [0], gearActs: [{ label: 'Recycle 3 from your trash, 1 energy, exhaust: draw 1', energy: 1, recycleTrash: 3, effs: [{ op: 'draw', n: 1 }] }] },
-    deadlyflourish: { sim: [0], effs: [{ op: 'deal', n: 3, t: T('enemy') }, { op: 'markFlourish', t: T('it') }] },
+    deadlyflourish: { sim: [0], effs: [{ op: 'deal', n: 3, t: T('enemy'), flourish: true }] },   // marked before the damage, so the Gold comes even when the 3 damage kills it
     gutterpalace: { sim: [0, 1], gutterWin: true, gearActs: [{ label: 'Discard 1, exhaust: play a 1 Might Bird token with [Deflect]', discard: 1, effs: [{ op: 'token', count: 1, ready: false, might: 1, name: 'Bird', kw: { deflect: true }, here: false }] }] },
     rocketbarrage: { sim: [1, 2, 3], effs: [{ op: 'modal', options: [{ label: 'Deal 4 to a unit in a base', effs: [{ op: 'deal', n: 4, t: T('enemy', 'inbase') }] }, { label: 'Kill a gear', effs: [{ op: 'killGear' }] }] }] },
     sigilofthestorm: { sim: [0], bfconquer: [{ op: 'sigil' }] },
@@ -2850,7 +2850,7 @@ var RT = (function () {
     kharox: { sim: [0, 1], unitAct: EMP('Empower (6 energy + 2 Chaos power)', 6, 2, 'Chaos', { effs: [{ op: 'empowerSelf' }, { op: 'kharox' }] }) },
     // Mordekaiser
     mordekaiserdominating: { sim: [0], play: [{ op: 'mordDiscardKill' }], attackFx: [{ op: 'mordDiscardKill' }] },
-    realmofdeath: { sim: [0], effs: [{ op: 'mark', t: T('enemy') }, { op: 'realm', t: T('friendly') }] },
+    realmofdeath: { sim: [0], effs: [{ op: 'realmDuel' }] },
     trifariancaptain: { sim: [0], play: [{ op: 'tutorTop', n: 4, types: ['Unit', 'Gear'], maxE: 3, maxP: 1 }] },
     bilgewatertracker: { sim: [0], play: [{ op: 'pingUpTo', n: 1, count: 2 }] },
     blastcorpscadet: { sim: [0, 1], play: [{ op: 'payThenDeal', energy: 1, domain: 'Fury', n: 2 }] },
@@ -3359,7 +3359,7 @@ var RT = (function () {
     var p = G.players[pi], src = ctx.srcName || 'Effect', names = tg.map(function (u) { return u.c.name; }).join(', ');
     switch (e.op) {
       case 'draw': log(G, src + ': draw ' + e.n + '.', pi); for (var i = 0; i < e.n; i++) drawOne(G, pi); break;
-      case 'deal': tg.forEach(function (u) { var b = voidBonus(G, u); u.damage += e.n + b; if (u.ctrl !== pi && hasLethal(G, pi)) u.lethal = true; log(G, src + ' deals ' + (e.n + b) + ' to ' + u.c.name + (b ? ' (Void Gate +1)' : '') + '.', pi); }); break;
+      case 'deal': tg.forEach(function (u) { if (e.flourish) u.flourish = { pi: pi, turn: G.turnNo }; var b = voidBonus(G, u); u.damage += e.n + b; if (u.ctrl !== pi && hasLethal(G, pi)) u.lethal = true; log(G, src + ' deals ' + (e.n + b) + ' to ' + u.c.name + (b ? ' (Void Gate +1)' : '') + '.', pi); }); break;
       case 'kill':
         log(G, src + ' kills ' + names + '.', pi);
         ctx.killedMight = tg.length ? might(tg[0]) : 0; ctx.killedCtrl = tg.length ? tg[0].ctrl : null;
@@ -4229,6 +4229,33 @@ var RT = (function () {
     },
     akaliPing: function () { return 0.8; }, tempIfNotTurn: function () { return 0; }, banishPlayTop: function () { return 2; }, nexus: function () { return 0; }
   });
+  // Realm of Death: enemy -2, friendly +2, then they deal their Mights to each other. Best pair for the AI.
+  function realmPick(G, pi) {
+    var fs = candidates(G, pi, { op: 'might', n: 1, t: T('friendly') }, {}), es = candidates(G, pi, { op: 'deal', n: 1, t: T('enemy') }, {}), best = null;
+    fs.forEach(function (f) { es.forEach(function (e) {
+      var mf = might(f) + 2, me = Math.max(0, might(e) - 2), eDies = e.damage + mf >= me && mf > 0, fDies = f.damage + me >= mf && me > 0;
+      var v = (eDies ? unitValue(e) + 1 : 0.3) - (fDies ? unitValue(f) : 0);
+      if (!best || v > best.value) best = { f: f, e: e, value: v };
+    }); });
+    return best;
+  }
+  OPS.realmDuel = async function (G, pi, e, tg, ctx) {
+    var b = realmPick(G, pi), p = G.players[pi];
+    var fs = candidates(G, pi, { op: 'might', n: 1, t: T('friendly') }, {}), es = candidates(G, pi, { op: 'deal', n: 1, t: T('enemy') }, {});
+    if (!fs.length || !es.length) { log(G, ctx.srcName + ': needs a friendly and an enemy unit.', pi); return; }
+    var eid = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Choose an enemy unit (-2 Might this turn)', cands: es.map(function (u) { return u.uid; }), optional: false, auto: b ? b.e.uid : es[0].uid });
+    var en = es.filter(function (u) { return u.uid === eid; })[0] || es[0];
+    if (kwOf(en).deflect) { if (!anyPowerAvail(p)) return; payAnyPower(G, pi, 1, 'Deflect'); log(G, p.name + ' pay' + (pi === 0 ? '' : 's') + ' 1 power to target ' + en.c.name + ' (Deflect).', pi); }
+    markEnemyChoice(G, pi);
+    var fid = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Choose a friendly unit (+2 Might this turn) to fight it', cands: fs.map(function (u) { return u.uid; }), optional: false, auto: b ? b.f.uid : fs[0].uid });
+    var f = fs.filter(function (u) { return u.uid === fid; })[0] || fs[0];
+    en.temp -= 2; f.temp += 2;
+    var mf = might(f) + voidBonus(G, en), me = might(en) + voidBonus(G, f);
+    en.damage += mf; f.damage += me;
+    log(G, ctx.srcName + ': ' + en.c.name + ' gets -2, ' + f.c.name + ' +2, and they deal ' + me + ' and ' + mf + ' to each other.', pi);
+    await checkDeaths(G);
+  };
+  OPS_VALUE.realmDuel = function (G, pi) { var b = realmPick(G, pi); return b ? b.value : -1; };
   Object.assign(CARD_SCRIPTS, {
     // Sett
     settbrawler: { sim: 'all', play: [{ op: 'buff', t: { sel: 'self' } }], conquerFx: [{ op: 'buff', t: { sel: 'self' } }],
@@ -4501,10 +4528,19 @@ var RT = (function () {
 
   /* ---------------- AI ---------------- */
   function evalEffects(G, pi, effs, ctx) {
+    var r = evalEffectsInner(G, pi, effs, ctx, []);
+    return r;
+  }
+  function evalEffectsInner(G, pi, effs, ctx, virt) {
+    try { return evalEffectsCore(G, pi, effs, ctx, virt); }
+    finally { virt.forEach(function (v) { v.u.damage -= v.n; v.u._vdmg = 0; v.u._vdead = false; }); }
+  }
+  function evalEffectsCore(G, pi, effs, ctx, virt) {
     var value = 0, good = true, targets = [];
     effs.forEach(function (e) {
       if (needsChoice(e)) {
-        var cands = candidates(G, pi, e, ctx), u = autoChoose(G, pi, e, cands);
+        var cands = candidates(G, pi, e, ctx).filter(function (x) { return !x._vdead; }), u = autoChoose(G, pi, e, cands);
+        if (u && e.op === 'deal') { u._vdmg = (u._vdmg || 0) + e.n; u.damage += e.n; virt.push({ u: u, n: e.n }); if (u.damage >= might(u)) u._vdead = true; }
         if (!u) { targets.push(null); if (!e.opt && (isHarmful(e) || e.op === 'buff')) good = false; return; }
         targets.push(u.uid);
         ctx.it = u;
@@ -4521,7 +4557,7 @@ var RT = (function () {
         }
         if (e.op === 'kill' && u.ctrl === pi) { value -= unitValue(u); return; }
         if (e.op === 'kill') value += unitValue(u) + 1;
-        else if (e.op === 'deal') value += (might(u) - u.damage <= e.n) ? unitValue(u) + 1 : 0;
+        else if (e.op === 'deal') value += u.damage >= might(u) ? unitValue(u) + 1 : 0;   // the damage is already applied (virtually) above
         else if (e.op === 'stun') value += u.loc !== 'base' && might(u) >= 3 ? 2 : 0.5;
         else if (e.op === 'tohand' || e.op === 'tobase') value += (u.loc !== 'base' && (G.bfs[u.loc].ctrl === u.ctrl || u.loc === G.showdownAt)) ? unitValue(u) : 0;
         else if (e.op === 'buff') value += u.buff ? 0 : 1.5;
@@ -4664,6 +4700,8 @@ var RT = (function () {
       var ev = evalEffects(G, pi, a.effs || [], { src: u, loc: u.loc });
       if (!ev.good) return;
       var v = ev.value - 0.6 * unitActEnergy(G, u, a) - 0.8 * (a.power || 0) - (a.killFriendly ? 1 : 0) - (a.exhaustFriendly ? 0.6 : 0);
+      // Empower: worth what it adds (Steel Paws +7 Might for 7 energy; Nasus, Ascended scores a point on each conquer)
+      if ((a.effs || []).some(function (e) { return e.op === 'empowerSelf'; })) v += 0.9 * (u.c.P.empoweredMight || 0) + ((u.c.P.trig.conquer || []).some(function (t) { return t.effs.some(function (e) { return e.op === 'scoreIfEmpowered'; }); }) ? 4 : 0);
       out.push({ value: v, run: function () { return useUnit(G, pi, u.uid); }, what: u.c.name, kind: 'ability', apply: function (H) { return useUnit(H, pi, u.uid); } });
     });
     return out;
