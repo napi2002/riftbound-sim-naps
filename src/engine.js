@@ -959,6 +959,12 @@ var RT = (function () {
   }
   async function playFree(G, pi, card, loc, title, paid) {
     var c = card.c, p = G.players[pi];
+    // Baron Nashor played by an effect (The Harrowing, ...): he still adds the Baron Pit and enters there.
+    var pitNew = false;
+    if (c.P.baronPit && !G.bfs.some(function (b) { return norm(b.c.name) === 'baronpit'; })) {
+      G.bfs.push({ c: BARON_PIT, ctrl: null }); loc = G.bfs.length - 1; pitNew = true;
+      log(G, 'Baron Nashor adds the Baron Pit battlefield.', pi);
+    }
     if (noUnitsPlayedAt(G, loc)) { log(G, title + ": units can't be played to Rockfall Path, so " + c.name + ' is not played.', pi); return null; }
     var u = makeUnit(G, pi, c, card.iid, loc, !!c.P.kw.entersready, false);
     log(G, title + ': ' + p.name + ' play' + (pi === 0 ? '' : 's') + ' ' + c.name + ' to ' + locName(G, loc) + (paid ? '' : ' for free') + '.', pi);

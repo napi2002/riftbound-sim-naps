@@ -136,6 +136,12 @@
    "area": "Decks",
    "title": "Pack Kennen added",
    "detail": "Second Kennen list (Manila Showdown 3rd): Pack of Wonders / Treasure Trove loop into Rift Herald, Mordekaiser and Baron Nashor. Sim vs the field: 34.4% vs 42.1% for the Budapest Kennen list (276 games each, same seeds); the sim underrates Kennen in general (raw 40% vs 58% real). Not on the adjusted tier list yet (no separate real data)."
+  },
+  {
+   "date": "2026-12-03",
+   "area": "Engine",
+   "title": "Baron Pit from The Harrowing",
+   "detail": "Baron Nashor played by an effect (The Harrowing) went to base instead of adding the Baron Pit; fixed and tested. The Pit is now drawn between the two battlefields."
   }
  ]
 }

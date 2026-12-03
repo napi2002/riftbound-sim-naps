@@ -563,7 +563,10 @@
     h += stripHtml(ai, 1, G);
     h += '<div class="runes">' + runesHtml(ai, 'AI runes') + '</div>';
     h += '<div class="zone base ai"><div class="zl"><span>AI base</span></div><div class="row">' + RT.unitsAt(G, 'base', 1).map(function (u) { return unitHtml(u, G); }).join('') + ai.gear.filter(function (g) { return (g.loc || 'base') === 'base'; }).map(gearHtml).join('') + '</div></div>';
-    h += '<div class="bfs' + (G.bfs.length > 2 ? ' n3' : '') + '">' + G.bfs.map(function (b, i) {
+    // Baron Pit sits between the two battlefields on screen (its index in G.bfs stays last)
+    var bfOrder = G.bfs.map(function (b, i) { return i; });
+    if (G.bfs.length === 3 && /^baron pit$/i.test(G.bfs[2].c.name)) bfOrder = [0, 2, 1];
+    h += '<div class="bfs' + (G.bfs.length > 2 ? ' n3' : '') + '">' + bfOrder.map(function (i) { var b = G.bfs[i];
       var cls = 'bf' + (b.ctrl === 0 ? ' c0' : b.ctrl === 1 ? ' c1' : '') + (dests.indexOf(i) >= 0 ? ' dest' : ''), bimg = imgOf(b.c);
       // the battlefield's own card art fills its zone, like the card lying on the playmat
       return '<div class="' + cls + (bimg ? ' hasart' : '') + '" data-bf="' + i + '"' + (bimg ? ' style="--bfimg:url(&quot;' + bimg + '&quot;)"' : '') + '><div class="bh"><span class="art">' + art(b.c, 22, 22) + '</span><span class="t">' + esc(b.c.name) + '</span>' +

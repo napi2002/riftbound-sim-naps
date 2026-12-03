@@ -111,6 +111,14 @@ async function fresh(opts) {
   check('Baron Nashor conquers the Baron Pit (1 point)', G.bfs[pit] && G.bfs[pit].ctrl === 0 && p.points === pts0 + 1, G);
   const runner = unit(G, 0, 'Scuttle Crab', 0); runner.ex = false;
   check('Units can move to the Baron Pit from another battlefield', RT.canMove(G, runner, pit), G);
+  // Baron Nashor played from the trash by The Harrowing still adds the Pit and enters there
+  G = await fresh(); p = G.players[0]; G.players[1].hand = [];
+  p.runes = []; for (let i = 0; i < 16; i++) p.runes.push({ d: 'Chaos', ex: false });
+  p.trash = [{ iid: ++iid, c: card('Baron Nashor') }];
+  const hw = { iid: ++iid, c: card('The Harrowing') }; p.hand = [hw];
+  await RT.playCard(G, 0, hw.iid, {});
+  const pit2 = G.bfs.findIndex(b => b.c.name === 'Baron Pit'), baron2 = G.units.find(x => x.c.name === 'Baron Nashor');
+  check('Baron Nashor from The Harrowing adds the Baron Pit and enters there', pit2 === 2 && baron2 && baron2.loc === pit2, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
