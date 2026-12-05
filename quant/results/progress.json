@@ -148,6 +148,14 @@
    "area": "Decks",
    "title": "Diana added",
    "detail": "Budapest Showdown 16th list (Mind/Chaos spell tempo). New scripts: Diana's legend (1 energy for showdowns, used automatically), Diana, Lunari (Predict and draw a spell when a showdown starts at her battlefield), Hwei, Brooding Painter and Moonfall. Sim vs the field 39.6% (384 games); real post-ban 52-53% (Budapest + Manila, 291 games). Diana now joins the adjusted tier list at its next rerun."
+  },
+  {
+   "date": "2026-12-05",
+   "area": "Research",
+   "title": "Tier list rerun with Diana and Pack Kennen",
+   "detail": "Full round robin, 25 decks, 12,000 games, after the Baron Pit fix and the Diana scripts. Diana B (49.7% adjusted, 53% real), Pack Kennen C (45.0%, no separate real data).",
+   "rho_real": 0.65,
+   "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
   }
  ]
 }
