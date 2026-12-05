@@ -142,6 +142,12 @@
    "area": "Engine",
    "title": "Baron Pit from The Harrowing",
    "detail": "Baron Nashor played by an effect (The Harrowing) went to base instead of adding the Baron Pit; fixed and tested. The Pit is now drawn between the two battlefields."
+  },
+  {
+   "date": "2026-12-05",
+   "area": "Decks",
+   "title": "Diana added",
+   "detail": "Budapest Showdown 16th list (Mind/Chaos spell tempo). New scripts: Diana's legend (1 energy for showdowns, used automatically), Diana, Lunari (Predict and draw a spell when a showdown starts at her battlefield), Hwei, Brooding Painter and Moonfall. Sim vs the field 39.6% (384 games); real post-ban 52-53% (Budapest + Manila, 291 games). Diana now joins the adjusted tier list at its next rerun."
   }
  ]
 }

@@ -566,6 +566,9 @@ var RT = (function () {
     { id: "kennen", name: "Kennen", label: "Budapest Showdown 12th of 545 · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 9, Order: 3 },
       bfs: ["Minefield", "Ruined Monastery", "Zaun Warrens"],
       list: L("1 Kennen - Storm of Shuriken; 2 Bedeviling Stranger; 1 Edge of Night; 2 Fizz - Trickster; 2 Gust; 1 Hard Bargain; 2 Last Rites; 3 Lightning Rush; 2 Reckless Innovator; 2 Ride the Wind; 1 Salvage; 3 Seal of Discord; 2 Star-Crossed; 2 Switcheroo; 3 Tail-Cloaked Matriarch; 1 The Good Stuff; 1 Tideturner; 3 Tornado Warrior; 3 Traveling Merchant; 3 Trifarian Captain") },
+    { id: "diana", name: "Diana", label: "Budapest Showdown 16th · post-ban", legend: "Diana - Scorn of the Moon", champion: "Diana - Lunari", runes: { Chaos: 6, Mind: 6 },
+      bfs: ["Abandoned Hall", "Seat of Power", "Targon's Peak"],
+      list: L("1 Diana - Lunari; 3 Ravenbloom Student; 3 Tideturner; 2 Traveling Merchant; 1 Fizz - Trickster; 3 Vex - Apathetic; 3 Hwei - Brooding Painter; 2 The Empyrean; 2 Gust; 3 Stupefy; 1 Abandon; 1 An Offer You Can't Refuse; 1 Flash; 1 Hard Bargain; 3 Ride the Wind; 1 Smoke Screen; 2 Eclipse; 3 Moonfall; 1 Star-Crossed; 3 Sprite Fountain") },
     { id: "kennenpack", name: "Kennen (Pack)", label: "Manila Showdown 3rd · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 7, Order: 5 },
       bfs: ["Ruined Monastery", "Sigil of the Storm", "Zaun Warrens"],
       list: L("1 Kennen - Storm of Shuriken; 2 Soaring Scout; 3 Tideturner; 3 Trifarian Captain; 2 Fizz - Trickster; 2 Vanguard Captain; 3 Rift Herald; 2 Mordekaiser - Dominating; 2 Baron Nashor; 2 Gust; 3 Lightning Rush; 2 Sacrifice; 2 Deathgrip; 2 Ride the Wind; 1 Switcheroo; 1 Star-Crossed; 1 The Harrowing; 3 Pack of Wonders; 3 Treasure Trove") },
@@ -1184,9 +1187,11 @@ var RT = (function () {
   // Energy you can spend now: ready runes, energy [Add]ed this turn (pool), and ready energy gear (Platewyrm Egg).
   function energyGear(p) { return p.gear.filter(function (g) { return !g.ex && g.c.P.addEnergy; }); }
   function energyAvail(p) {
-    return p.runes.filter(function (r) { return !r.ex; }).length + (p.pool || 0) +
+    return p.runes.filter(function (r) { return !r.ex; }).length + (p.pool || 0) + legendShowdownEnergy(p) +
       energyGear(p).reduce(function (s2, g) { return s2 + (g.empowered ? 2 : 1); }, 0);
   }
+  // Diana, Scorn of the Moon: "exhaust: add 1 energy, spend it only during showdowns" - used automatically when paying in a showdown.
+  function legendShowdownEnergy(p) { var L = p.legend; return L && L.c && L.c.P.autoEnergy === 'showdown' && !L.exhausted && p.inShowdown ? 1 : 0; }
   function poolPowerFor(p) { return (p.poolPower || 0) + (p.payingUnitOrGear ? (p.poolPowerUG || 0) : 0) + (p.payingSpell ? (p.poolPowerSpell || 0) : 0) + (p.payingGear ? (p.poolPowerGear || 0) : 0); }
   // Ornn / Kai'Sa: the legend's "exhaust: add 1 power for gear / for spells" is used automatically when paying for one
   // (like a Seal), instead of the AI firing it at the end of its turn with nothing to pay for.
@@ -1221,6 +1226,7 @@ var RT = (function () {
       else { g.ex = true; log(G, g.c.name + ' adds ' + g.c.P.addPower + ' power.', pi); }
     }
     while (energy > 0 && p.pool > 0) { p.pool--; energy--; }
+    if (energy > 0 && legendShowdownEnergy(p)) { p.legend.exhausted = true; energy--; log(G, p.legend.c.name + ' adds 1 energy (showdown).', pi); }
     energyGear(p).forEach(function (g) {
       if (energy <= 0) return;
       var n = g.empowered ? 2 : 1; g.ex = true; energy = Math.max(0, energy - n);
@@ -1618,6 +1624,40 @@ var RT = (function () {
       var top = p.deck[0];
       if (await confirm(G, pi, ctx.srcName || 'Predict', 'Predict: the top card of your deck is ' + top.c.name + '. Recycle it (put it on the bottom)?', (top.c.energy || 0) > 5)) { p.deck.push(p.deck.shift()); log(G, p.name + ' recycle' + (pi === 0 ? '' : 's') + ' the top card (Predict).', pi); }
     },
+    // Hwei, Brooding Painter: when I move, draw 1, then discard 1; spell -> draw 1, gear -> ready up to 2 runes, unit -> +3 Might this turn.
+    hwei: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], n0 = p.trash.length;
+      drawOne(G, pi); log(G, (ctx.srcName || 'Hwei') + ': draw 1.', pi);
+      await applyEffect(G, pi, { op: 'discard', n: 1 }, [], ctx);
+      if (p.trash.length === n0) return;
+      var d = p.trash[p.trash.length - 1].c;
+      if (d.type === 'Spell') { drawOne(G, pi); log(G, (ctx.srcName || 'Hwei') + ': discarded a spell, draw 1.', pi); }
+      else if (d.type === 'Gear') { var ex = p.runes.filter(function (r) { return r.ex; }).slice(0, 2); ex.forEach(function (r) { r.ex = false; }); log(G, (ctx.srcName || 'Hwei') + ': discarded a gear, ready ' + ex.length + ' rune' + (ex.length === 1 ? '' : 's') + '.', pi); }
+      else if (d.type === 'Unit' && ctx.src && !ctx.src.dead) { ctx.src.temp += 3; log(G, (ctx.srcName || 'Hwei') + ': discarded a unit, +3 Might this turn.', pi); }
+    },
+    // Moonfall: choose a battlefield where you have units; you may move up to one enemy unit there; then enemy units there get -2 Might this turn.
+    moonfall: async function (G, pi, e, tg, ctx) {
+      var spots = G.bfs.map(function (b, i) { return i; }).filter(function (i) { return unitsAt(G, i, pi).length; });
+      if (!spots.length) return;
+      var loc = ctx.loc != null && spots.indexOf(ctx.loc) >= 0 ? ctx.loc : G.showdownAt != null && spots.indexOf(G.showdownAt) >= 0 ? G.showdownAt : null;
+      if (loc == null) {
+        var best = spots.slice().sort(function (a, b) { return unitsAt(G, b, opp(pi)).length - unitsAt(G, a, opp(pi)).length; })[0];
+        var k = await choose(G, pi, ctx.srcName || 'Moonfall', 'Choose a battlefield where you have units:', spots.map(function (i) { return bfName(G, i); }), false, spots.indexOf(best));
+        loc = spots[k == null ? 0 : k];
+      }
+      // only pull an enemy into a fight we are already in (a showdown here), and only one we can then beat
+      if (G.showdownAt === loc) {
+        var mine = unitsAt(G, loc, pi).reduce(function (s, u) { return s + might(u); }, 0);
+        var foes = G.units.filter(function (u) { return u.ctrl !== pi && u.loc !== loc && u.loc !== 'base' && !u.dead && u.c.P.untargetable !== 'always'; });
+        var cand = foes.filter(function (u) { return Math.max(0, might(u) - 2) <= 2; }).sort(function (a, b) { return unitValue(b) - unitValue(a); });
+        var labels = foes.map(function (u) { return u.c.name + ' (' + bfName(G, u.loc) + ')'; });
+        var pk = foes.length ? await choose(G, pi, ctx.srcName || 'Moonfall', 'Move an enemy unit to ' + bfName(G, loc) + '?', labels, true, cand.length && mine > 2 ? foes.indexOf(cand[0]) : null) : null;
+        if (pk != null && foes[pk]) { foes[pk].loc = loc; updateControl(G); log(G, (ctx.srcName || 'Moonfall') + ' moves ' + foes[pk].c.name + ' to ' + bfName(G, loc) + '.', pi); }
+      }
+      var en = unitsAt(G, loc, opp(pi));
+      en.forEach(function (u) { u.temp -= 2; });
+      log(G, (ctx.srcName || 'Moonfall') + ': enemy units at ' + bfName(G, loc) + ' get -2 Might this turn (' + en.length + ').', pi);
+    },
     seatDraw: async function (G, pi, e, tg, ctx) {
       var n = G.bfs.filter(function (b, i) { return b.ctrl === pi && i !== ctx.loc; }).length;
       for (var i = 0; i < n; i++) drawOne(G, pi);
@@ -1810,6 +1850,12 @@ var RT = (function () {
   function aiLvl(G, pi) { return G.aiLevel ? G.aiLevel[pi] : AI_LEVEL; }
   var OPS_VALUE = {
     lookDraw: function () { return 1.8; },
+    hwei: function () { return 1.5; },
+    moonfall: function (G, pi) {
+      var at = G.showdownAt;
+      if (at != null && unitsAt(G, at, pi).length) { var n = unitsAt(G, at, opp(pi)).length; return n ? 1.5 * n + (trickFlips(G, pi, at, 2 * n) ? 3 : 0) : 0; }
+      return G.bfs.some(function (b, i) { return unitsAt(G, i, pi).length && unitsAt(G, i, opp(pi)).length; }) ? 1 : 0;
+    },
     recur: function (G, pi, e) { return Math.min(e.n, G.players[pi].trash.filter(function (x) { return x.c.type === 'Unit'; }).length) * 1.6; },
     reanimate: function (G, pi) { var u = G.players[pi].trash.filter(function (x) { return x.c.type === 'Unit'; }); return u.length ? Math.max.apply(null, u.map(function (x) { return (x.c.energy || 0) + (x.c.might || 0); })) : -5; },
     sabotage: function (G, pi) { return G.players[opp(pi)].hand.some(function (x) { return x.c.type !== 'Unit'; }) ? 1.5 : 0; },
@@ -1899,6 +1945,10 @@ var RT = (function () {
     honestbroker: { sim: [0] },
     karthuseternal: { sim: [0], doubleDeathknell: true },
     guardianangel: { sim: [1], hostSave: true },
+    // Diana
+    dianalunari: { sim: 'all', dianaPredict: true },
+    hweibroodingpainter: { sim: 'all', moveFx: [{ op: 'hwei' }] },
+    moonfall: { sim: 'all', effs: [{ op: 'moonfall' }] },
     brutalizer: { sim: [1], freshBonus: 2 },
     soulsword: { sim: [1], levelBonus: { level: 3, n: 1 } },
     handhammer: { sim: [1], pairBonus: 2 },
@@ -1960,6 +2010,8 @@ var RT = (function () {
     if (sc.deathknell) c.P.trig.deathknell = [{ effs: sc.deathknell }];
     if (sc.conquerFx) (c.P.trig.conquer = c.P.trig.conquer || []).push({ effs: sc.conquerFx });
     if (sc.moveBfFx) (c.P.trig.moveBf = c.P.trig.moveBf || []).push({ effs: sc.moveBfFx });
+    if (sc.moveFx) (c.P.trig.move = c.P.trig.move || []).push({ effs: sc.moveFx });
+    if (sc.dianaPredict) c.P.dianaPredict = true;
     if (sc.hiddenFx) c.P.trig.playHidden = [{ effs: sc.hiddenFx }];
     if (sc.attackFx) (c.P.trig.attack = c.P.trig.attack || []).push({ effs: sc.attackFx });
     if (sc.holdFx) (c.P.trig.hold = c.P.trig.hold || []).push({ effs: sc.holdFx });
@@ -2205,7 +2257,23 @@ var RT = (function () {
   // Each may play Reaction or Action spells, Ambush units, face-down cards or legend abilities here.
   // nonCombat: units moved to (or played at) a battlefield with no enemy units; the opponent may still respond before it is conquered.
   async function showdown(G, attacker, bi, nonCombat, resume) {
-    G.showdownAt = bi;
+    G.showdownAt = bi; G.players.forEach(function (pl) { pl.inShowdown = true; });
+    // Diana, Lunari: when a showdown begins here, you may pay 1 energy to Predict, then reveal the top card; draw it if it's a spell.
+    if (!resume) {
+      var lun = G.units.filter(function (u) { return u.loc === bi && u.c.P.dianaPredict && !u.dead; });
+      for (var li = 0; li < lun.length && G.winner == null; li++) {
+        var lp = G.players[lun[li].ctrl], lpi = lun[li].ctrl;
+        if (!lp.deck.length || !canPay(lp, 1, 0, [])) continue;
+        if (!(await confirm(G, lpi, lun[li].c.name, 'Pay 1 energy to Predict, then reveal the top card (draw it if it is a spell)?', true))) continue;
+        pay(G, lpi, 1, 0, []);
+        await applyEffect(G, lpi, { op: 'predict' }, [], { srcName: lun[li].c.name });
+        var topC = lp.deck[0];
+        if (topC) {
+          log(G, lun[li].c.name + ' reveals ' + topC.c.name + '.', lpi);
+          if (topC.c.type === 'Spell') { drawOne(G, lpi); log(G, lun[li].c.name + ': it is a spell, draw it.', lpi); }
+        }
+      }
+    }
     var passes = resume ? resume.passes : 0, side = resume ? resume.side : attacker;
     for (var round = 0; round < 50 && passes < 2 && G.winner == null; round++) {
       if (!unitsAt(G, bi, attacker).length || (!nonCombat && !unitsAt(G, bi, opp(attacker)).length)) break;
@@ -2235,7 +2303,7 @@ var RT = (function () {
       }
       side = opp(side);
     }
-    G.showdownAt = null;
+    G.showdownAt = null; G.players.forEach(function (pl) { pl.inShowdown = false; });
   }
   // When a player plays their second card in a turn (Darius).
   async function secondCardTriggers(G, pi) {
@@ -4398,6 +4466,7 @@ var RT = (function () {
       req: function (G, pi) { var e = G.enemyChosen && G.enemyChosen[pi]; return e && e.turn === G.turnNo && e.n >= 2 ? null : 'Choose enemy units or gear twice this turn with spells or unit abilities first.'; } }] },
     volibearrelentlessstorm: { flags: { legendPlayMighty: true } },
     nasuscuratorofthesands: { flags: { nasusReady: true } },
+    dianascornofthemoon: { flags: { autoEnergy: 'showdown' } },
     kaisadaughterofthevoid: { flags: { autoPower: 'spell' }, acts: [{ label: 'Exhaust: add 1 power (any domain) for spells only', energy: 0, exhaust: true, timing: 'reaction', effs: [],
       pay: function (G, pi) { var p = G.players[pi]; p.poolPowerSpell = (p.poolPowerSpell || 0) + 1; log(G, "Kai'Sa adds 1 power for spells this turn.", pi); } }] }
   });
@@ -4413,6 +4482,11 @@ var RT = (function () {
       keys: ['Rhasa the Sunderer', 'Lightning Rush', 'Tail-Cloaked Matriarch', 'Switcheroo', 'Star-Crossed', 'Ride The Wind'],
       tips: ['Play cheap digging cards first; Rhasa gets cheaper with every card in your trash.', 'Play your champion from the champion zone or a face-down card to empower Kennen, then give an attacker Assault 2 in the showdown.', 'Save Switcheroo and Star-Crossed for the opponent\'s biggest unit.'],
       ai: { key: { 'Lightning Rush': 2, 'Traveling Merchant': 1.5, 'Tail-Cloaked Matriarch': 1.5 }, attack: 'normal', reserve: 2, hideEager: true, reinforce: true } },
+    diana: { style: 'Tempo / spells', source: 'riftwatch.gg (Budapest Showdown 16th, Matteo Scian)',
+      plan: 'Mind/Chaos spell tempo: cheap units (Ravenbloom Student, Tideturner, Traveling Merchant) take battlefields, and showdowns are won with Moonfall, Eclipse, Stupefy and Smoke Screen. Diana\'s legend adds 1 energy for showdowns, so you can hold up an extra trick. Diana, Lunari digs a spell when a showdown starts at her battlefield, Hwei draws whenever he moves (Ride the Wind, Tideturner), and The Empyrean refills the hand late. Vex, Apathetic stuns what the opponent plays.',
+      keys: ['Moonfall', 'Hwei - Brooding Painter', 'Vex - Apathetic', 'Ravenbloom Student', 'Ride The Wind', 'Eclipse'],
+      tips: ['Keep 2-3 energy open: the legend adds one more in showdowns.', 'Move Hwei with Ride the Wind or Tideturner to draw.', 'Moonfall in a showdown gives every enemy unit there -2 and can drag in a weak one to kill it.'],
+      ai: { key: { 'Hwei - Brooding Painter': 3, 'Vex - Apathetic': 3, 'Ravenbloom Student': 2, 'Moonfall': 2, 'The Empyrean': 2 }, attack: 'normal', reserve: 2, hideEager: true, reinforce: true, moveDraw: true } },
     kennenpack: { style: 'Pack / big units', source: 'riftwatch.gg (Manila Showdown 3rd, Lorenzo Dyogi)',
       plan: 'Chaos/Order value: cheap units (Trifarian Captain, Tideturner, Vanguard Captain, Soaring Scout) hold the board while Treasure Trove and Pack of Wonders loop for cards and runes. Pack of Wonders returns a Hidden Tideturner or a spent unit to replay it, which also empowers Kennen\'s legend. Ramp into Rift Herald, Mordekaiser, Dominating and Baron Nashor; Sacrifice and Deathgrip turn the big units into removal or a huge attacker, and The Harrowing replays one from the trash.',
       keys: ['Pack of Wonders', 'Treasure Trove', 'Rift Herald', 'Baron Nashor', 'Mordekaiser - Dominating', 'Tideturner'],
