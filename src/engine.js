@@ -15,6 +15,15 @@ var RT = (function () {
     { id: "kennen", name: "Kennen", label: "Budapest Showdown 12th of 545 · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 9, Order: 3 },
       bfs: ["Minefield", "Ruined Monastery", "Zaun Warrens"],
       list: L("1 Kennen - Storm of Shuriken; 2 Bedeviling Stranger; 1 Edge of Night; 2 Fizz - Trickster; 2 Gust; 1 Hard Bargain; 2 Last Rites; 3 Lightning Rush; 2 Reckless Innovator; 2 Ride the Wind; 1 Salvage; 3 Seal of Discord; 2 Star-Crossed; 2 Switcheroo; 3 Tail-Cloaked Matriarch; 1 The Good Stuff; 1 Tideturner; 3 Tornado Warrior; 3 Traveling Merchant; 3 Trifarian Captain") },
+    { id: "lillia", name: "Lillia", label: "Budapest Showdown 5th of 545 · post-ban", legend: "Lillia - Bashful Bloom", champion: "Lillia - Fae Fawn", runes: { Calm: 7, Mind: 5 },
+      bfs: ["Abandoned Hall", "Dusk Rose Lab", "Seat of Power"],
+      list: L("1 Lillia - Fae Fawn; 3 Ravenbloom Student; 2 Scuttle Crab; 3 Irelia - Fervent; 2 Charm; 3 Defy; 3 Hunker Down; 3 Life from Stone; 3 Stupefy; 1 Twilight Shroud; 2 Battle Preparations; 3 Discipline; 3 Smoke and Mirrors; 2 Consult the Past; 3 Frigid Jewel; 2 Sprite Fountain; 1 Invigorating Bloom") },
+    { id: "khazix", name: "Kha'Zix", label: "CCS $50k Invitational 11th · Star Spring (banned) replaced", legend: "Kha'Zix - Voidreaver", champion: "Kha'Zix - Mutating Horror", runes: { Body: 6, Chaos: 6 },
+      bfs: ["Forbidding Waste", "Sandswept Tomb", "Zaun Warrens"],
+      list: L("1 Kha'Zix - Mutating Horror; 1 Bedeviling Stranger; 2 Evelynn - Entrancing; 3 Irresistible Faefolk; 2 Tideturner; 2 Fizz - Trickster; 3 Reckless Innovator; 1 Akshan - Mischievous; 3 Vex - Apathetic; 2 Rengar - Trophy Hunter; 1 Gust; 3 Punch First; 2 Sabotage; 1 An Offer You Can't Refuse; 1 Hard Bargain; 2 Switcheroo; 3 Void Assault; 1 Rampage; 2 Star-Crossed; 1 Up from the Deep; 3 The Good Stuff") },
+    { id: "draven", name: "Draven", label: "Budapest Showdown 20th of 545 · post-ban", legend: "Draven - Glorious Executioner", champion: "Draven - Showboat", runes: { Chaos: 8, Fury: 4 },
+      bfs: ["Bandle Scouts' Academy", "Grove of the God-Willow", "Hunters' Circle"],
+      list: L("1 Draven - Showboat; 3 Bedeviling Stranger; 3 Evelynn - Entrancing; 2 Overzealous Fan; 3 Pyke - Returned; 2 Reckless Innovator; 3 Sneaky Deckhand; 3 Kai'Sa - Survivor; 3 Vex - Apathetic; 3 Gust; 1 Falling Star; 3 Rebuke; 2 Switcheroo; 3 Spinning Axe; 3 Boots of Swiftness; 2 Edge of Night") },
     { id: "diana", name: "Diana", label: "Budapest Showdown 16th · post-ban", legend: "Diana - Scorn of the Moon", champion: "Diana - Lunari", runes: { Chaos: 6, Mind: 6 },
       bfs: ["Abandoned Hall", "Seat of Power", "Targon's Peak"],
       list: L("1 Diana - Lunari; 3 Ravenbloom Student; 3 Tideturner; 2 Traveling Merchant; 1 Fizz - Trickster; 3 Vex - Apathetic; 3 Hwei - Brooding Painter; 2 The Empyrean; 2 Gust; 3 Stupefy; 1 Abandon; 1 An Offer You Can't Refuse; 1 Flash; 1 Hard Bargain; 3 Ride the Wind; 1 Smoke Screen; 2 Eclipse; 3 Moonfall; 1 Star-Crossed; 3 Sprite Fountain") },
@@ -922,7 +931,7 @@ var RT = (function () {
   async function effectMove(G, u, dest) {
     var pi = u.ctrl;
     leaveBonus(G, u);
-    u.loc = dest;
+    u.movedFrom = u.loc; u.loc = dest;
     log(G, u.c.name + ' moves to ' + locName(G, dest) + '.', pi);
     updateControl(G);
     await fireUnit(G, u, 'move'); if (dest !== 'base') await fireUnit(G, u, 'moveBf');
@@ -1083,6 +1092,90 @@ var RT = (function () {
       if (d.type === 'Spell') { drawOne(G, pi); log(G, (ctx.srcName || 'Hwei') + ': discarded a spell, draw 1.', pi); }
       else if (d.type === 'Gear') { var ex = p.runes.filter(function (r) { return r.ex; }).slice(0, 2); ex.forEach(function (r) { r.ex = false; }); log(G, (ctx.srcName || 'Hwei') + ': discarded a gear, ready ' + ex.length + ' rune' + (ex.length === 1 ? '' : 's') + '.', pi); }
       else if (d.type === 'Unit' && ctx.src && !ctx.src.dead) { ctx.src.temp += 3; log(G, (ctx.srcName || 'Hwei') + ': discarded a unit, +3 Might this turn.', pi); }
+    },
+    // Lillia, Fae Fawn: when I move from a location, play a 3 Might Sprite with Temporary there.
+    faeSprite: async function (G, pi, e, tg, ctx) {
+      var from = ctx.src && ctx.src.movedFrom; if (from == null) return;
+      await applyEffect(G, pi, { op: 'token', count: 1, ready: false, might: 3, name: 'Sprite', kw: { temporary: true }, here: true }, [], { src: ctx.src, loc: from === 'base' ? null : from, srcName: ctx.srcName });
+    },
+    // Smoke and Mirrors: two friendly units at different locations, at least one Temporary: swap them. (AI: in a showdown, swap a
+    // stronger unit in, or pull a non-Temporary unit out of a lost fight; otherwise just draw.)
+    smokeMirrors: async function (G, pi, e, tg, ctx) {
+      var mine = G.units.filter(function (u) { return u.ctrl === pi && !u.dead; }), pairs = [];
+      mine.forEach(function (a) { mine.forEach(function (b) { if (a.uid < b.uid && a.loc !== b.loc && (kwOf(a).temporary || kwOf(b).temporary)) pairs.push([a, b]); }); });
+      if (!pairs.length) return;
+      var at = G.showdownAt, best = null, bv = 0;
+      if (at != null) pairs.forEach(function (pr) {
+        var inn = pr[0].loc === at ? pr[0] : pr[1].loc === at ? pr[1] : null; if (!inn) return;
+        var out = inn === pr[0] ? pr[1] : pr[0], gain = might(out) - might(inn);
+        var save = !kwOf(inn).temporary && kwOf(out).temporary && !(G.active === pi ? fightOutcome(G, pi, at).attackerWins : fightOutcome(G, opp(pi), at).defenderHolds) ? 2 : 0;
+        if (gain + save > bv) { bv = gain + save; best = pr; }
+      });
+      var labels = pairs.map(function (pr) { return pr[0].c.name + ' (' + locName(G, pr[0].loc) + ') <-> ' + pr[1].c.name + ' (' + locName(G, pr[1].loc) + ')'; });
+      var k = await choose(G, pi, ctx.srcName || 'Smoke and Mirrors', 'Swap two of your units?', labels, true, best ? pairs.indexOf(best) : null);
+      if (k == null) return;
+      var a = pairs[k][0], b = pairs[k][1], la = a.loc; a.loc = b.loc; b.loc = la; updateControl(G);
+      log(G, (ctx.srcName || 'Smoke and Mirrors') + ' swaps ' + a.c.name + ' and ' + b.c.name + '.', pi);
+    },
+    bloomDraw: async function (G, pi, e, tg, ctx) {
+      var u = G.units.filter(function (x) { return x.ctrl === pi && !x.dead && !x.ex && might(x) >= 5; }).sort(function (a, b) { return (a.loc === 'base') - (b.loc === 'base'); }).reverse()[0];
+      if (!u) return; u.ex = true; drawOne(G, pi); log(G, (ctx.srcName || 'Invigorating Bloom') + ': exhaust ' + u.c.name + ', draw 1.', pi);
+    },
+    // Akshan: optional extra cost (2 Body power): take an enemy gear (Equipment attaches to him). Not returned when he leaves (simplification).
+    akshanSteal: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], o = G.players[opp(pi)], cand = [];
+      o.gear.forEach(function (g) { cand.push({ g: g, host: null }); });
+      G.units.forEach(function (u) { if (u.ctrl !== pi) (u.equips || []).forEach(function (g) { cand.push({ g: g, host: u }); }); });
+      if (!cand.length || !canPay(p, 0, 2, ['Body']) || !ctx.src || ctx.src.dead) return;
+      var vals = cand.map(function (x) { return (x.g.c.energy || 0) + (x.g.c.power || 0) + (x.host ? 2 : 0); });
+      var k = await choose(G, pi, ctx.srcName || 'Akshan', 'Pay 2 Body power to take an enemy gear?', cand.map(function (x) { return x.g.c.name + (x.host ? ' (on ' + x.host.c.name + ')' : ''); }), true, vals.indexOf(Math.max.apply(null, vals)));
+      if (k == null) return;
+      pay(G, pi, 0, 2, ['Body']);
+      var x = cand[k];
+      if (x.host) x.host.equips.splice(x.host.equips.indexOf(x.g), 1); else o.gear.splice(o.gear.indexOf(x.g), 1);
+      if (x.g.c.P.kw && (x.g.c.P.equip || /Equipment/.test((x.g.c.tags || []).join(',')))) { ctx.src.equips.push(x.g); log(G, (ctx.srcName || 'Akshan') + ' takes ' + x.g.c.name + ' and equips it.', pi); }
+      else { x.g.loc = 'base'; p.gear.push(x.g); log(G, (ctx.srcName || 'Akshan') + ' takes ' + x.g.c.name + '.', pi); }
+    },
+    // Void Assault: move a friendly unit, then an enemy unit. AI: send a lone defender home and move in to take the battlefield.
+    voidAssault: async function (G, pi, e, tg, ctx) {
+      var mine = G.units.filter(function (u) { return u.ctrl === pi && !u.dead; }); if (!mine.length) return;
+      var big = mine.slice().sort(function (a, b) { return might(b) - might(a); });
+      var plan = null;
+      G.bfs.forEach(function (b, i) {
+        if (noUnitsPlayedAt(G, i) && false) return;
+        var en = unitsAt(G, i, opp(pi)), me = big.filter(function (u) { return u.loc !== i; })[0];
+        if (!me) return;
+        var v = (b.ctrl === opp(pi) ? 3 : b.ctrl == null ? 2 : 0) - (en.length > 1 ? 9 : 0);
+        if (en.length === 1 && might(me) <= 0) v = -9;
+        if (!plan || v > plan.v) plan = { v: v, loc: i, me: me, foe: en[0] || null };
+      });
+      var mk = await choose(G, pi, ctx.srcName || 'Void Assault', 'Move which friendly unit?', mine.map(function (u) { return u.c.name + ' (' + locName(G, u.loc) + ')'; }), false, plan && plan.v > 0 ? mine.indexOf(plan.me) : 0);
+      var u = mine[mk == null ? 0 : mk], dests = destinations(G, u);
+      var dk = await choose(G, pi, ctx.srcName || 'Void Assault', 'Move ' + u.c.name + ' to:', dests.map(function (d) { return locName(G, d); }), false, plan && plan.v > 0 && dests.indexOf(plan.loc) >= 0 ? dests.indexOf(plan.loc) : 0);
+      var dest = dests[dk == null ? 0 : dk];
+      if (dest == null) return;
+      await effectMove(G, u, dest);
+      var foes = G.units.filter(function (v) { return v.ctrl !== pi && !v.dead && v.c.P.untargetable !== 'always'; });
+      if (foes.length) {
+        var auto = plan && plan.foe && foes.indexOf(plan.foe) >= 0 ? foes.indexOf(plan.foe) : null;
+        var fk = await choose(G, pi, ctx.srcName || 'Void Assault', 'Move an enemy unit to its base?', foes.map(function (v) { return v.c.name + ' (' + locName(G, v.loc) + ')'; }), true, auto);
+        if (fk != null && foes[fk].loc !== 'base') { var f = foes[fk]; f.movedFrom = f.loc; f.loc = 'base'; updateControl(G); log(G, (ctx.srcName || 'Void Assault') + ' moves ' + f.c.name + ' to its base.', pi); }
+      }
+      if (dest !== 'base' && !u.dead && G.winner == null && G.active === pi && G.showdownAt == null) {
+        var en2 = unitsAt(G, dest, opp(pi));
+        if (en2.length) await combat(G, pi, dest, unitsAt(G, dest, pi), en2);
+        else if (G.bfs[dest].ctrl !== pi) await contest(G, pi, dest);
+      }
+    },
+    // Overzealous Fan: when I defend, you may kill me to move an attacking unit to its base.
+    fanBounce: async function (G, pi, e, tg, ctx) {
+      var fan = ctx.src; if (!fan || fan.dead || ctx.loc == null) return;
+      var att = unitsAt(G, ctx.loc, opp(pi)).filter(function (u) { return !u.dead; }); if (!att.length) return;
+      var big = att.slice().sort(function (a, b) { return might(b) - might(a); })[0];
+      var k = await choose(G, pi, ctx.srcName || 'Overzealous Fan', 'Kill Overzealous Fan to send an attacker to its base?', att.map(function (u) { return u.c.name + ' (' + might(u) + ' Might)'; }), true, might(big) >= 3 ? att.indexOf(big) : null);
+      if (k == null) return;
+      log(G, 'Overzealous Fan sends ' + att[k].c.name + ' to its base.', pi);
+      att[k].loc = 'base'; await killUnit(G, fan); updateControl(G);
     },
     // Moonfall: choose a battlefield where you have units; you may move up to one enemy unit there; then enemy units there get -2 Might this turn.
     moonfall: async function (G, pi, e, tg, ctx) {
@@ -1300,6 +1393,10 @@ var RT = (function () {
   var OPS_VALUE = {
     lookDraw: function () { return 1.8; },
     hwei: function () { return 1.5; },
+    smokeMirrors: function () { return 0.3; },
+    bloomDraw: function () { return 1.5; },
+    akshanSteal: function (G, pi) { return G.players[opp(pi)].gear.length && canPay(G.players[pi], 0, 2, ['Body']) ? 2 : 0; },
+    voidAssault: function (G, pi) { return G.bfs.some(function (b, i) { return b.ctrl !== pi && unitsAt(G, i, opp(pi)).length <= 1; }) && G.active === pi ? 3 : 0.5; },
     moonfall: function (G, pi) {
       var at = G.showdownAt;
       if (at != null && unitsAt(G, at, pi).length) { var n = unitsAt(G, at, opp(pi)).length; return n ? 1.5 * n + (trickFlips(G, pi, at, 2 * n) ? 3 : 0) : 0; }
@@ -1396,6 +1493,18 @@ var RT = (function () {
     guardianangel: { sim: [1], hostSave: true },
     // Diana
     dianalunari: { sim: 'all', dianaPredict: true },
+    // Lillia
+    lilliafaefawn: { sim: 'all', moveFx: [{ op: 'faeSprite' }] },
+    smokeandmirrors: { sim: 'all', effs: [{ op: 'smokeMirrors' }, { op: 'draw', n: 1 }] },
+    invigoratingbloom: { sim: 'all', gearActs: [{ label: 'Exhaust a friendly Mighty unit, exhaust: draw 1', effs: [{ op: 'bloomDraw' }],
+      req: function (G, pi) { return G.units.some(function (u) { return u.ctrl === pi && !u.dead && !u.ex && might(u) >= 5; }) ? null : 'Needs a ready friendly Mighty unit (5+ Might).'; } }] },
+    // Kha'Zix
+    akshanmischievous: { sim: 'all', kw: { weaponmaster: true }, play: [{ op: 'akshanSteal' }] },
+    voidassault: { sim: 'all', effs: [{ op: 'voidAssault' }] },
+    upfromthedeep: { sim: [0], effs: [{ op: 'token', count: 2, ready: false, might: 1, name: 'Tentacle', kw: {}, here: false }] },
+    // Draven
+    dravenshowboat: { sim: 'all', bonusMight: function (G, u) { return G.players[u.ctrl].points; } },
+    overzealousfan: { sim: 'all', defendFx: [{ op: 'fanBounce' }] },
     hweibroodingpainter: { sim: 'all', moveFx: [{ op: 'hwei' }] },
     moonfall: { sim: 'all', effs: [{ op: 'moonfall' }] },
     brutalizer: { sim: [1], freshBonus: 2 },
@@ -1461,6 +1570,7 @@ var RT = (function () {
     if (sc.moveBfFx) (c.P.trig.moveBf = c.P.trig.moveBf || []).push({ effs: sc.moveBfFx });
     if (sc.moveFx) (c.P.trig.move = c.P.trig.move || []).push({ effs: sc.moveFx });
     if (sc.dianaPredict) c.P.dianaPredict = true;
+    if (sc.kw) Object.assign(c.P.kw, sc.kw);
     if (sc.hiddenFx) c.P.trig.playHidden = [{ effs: sc.hiddenFx }];
     if (sc.attackFx) (c.P.trig.attack = c.P.trig.attack || []).push({ effs: sc.attackFx });
     if (sc.holdFx) (c.P.trig.hold = c.P.trig.hold || []).push({ effs: sc.holdFx });
@@ -2531,12 +2641,14 @@ var RT = (function () {
       if (here.length) { here.forEach(function (u) { u.damage += 1; }); log(G, 'Frozen Fortress deals 1 to each unit there.', pi); await checkDeaths(G); }
     }
     for (var rd = 0; rd < readied.length; rd++) await becameReady(G, readied[rd]);
+    // Temporary units and gear die together; units made by a dying gear's Deathknell (Sprite Fountain) are new and survive.
+    var temps = unitsOf(G, pi).filter(function (u) { return kwOf(u).temporary; });
     var tgr = p.gear.filter(function (g) { return g.c.P.kw && g.c.P.kw.temporary && g.turn !== G.turnNo; });
     for (var tgi = 0; tgi < tgr.length && G.winner == null; tgi++) {
       p.gear.splice(p.gear.indexOf(tgr[tgi]), 1); p.trash.push({ iid: tgr[tgi].iid, c: tgr[tgi].c }); log(G, tgr[tgi].c.name + ' (Temporary) dies.', pi);
       if (tgr[tgi].c.P.gearDeathknell) await resolveEffects(G, pi, tgr[tgi].c.P.gearDeathknell, { src: null, loc: 'base', srcName: tgr[tgi].c.name });
     }
-    var temps = unitsOf(G, pi).filter(function (u) { return kwOf(u).temporary; });
+    temps = temps.filter(function (u) { return !u.dead; });
     for (var t = 0; t < temps.length; t++) { log(G, temps[t].c.name + ' (Temporary) dies.', pi); await killUnit(G, temps[t], 'temporary'); }
     await checkDeaths(G);
     for (var bi = 0; bi < G.bfs.length && G.winner == null; bi++) {
@@ -3033,6 +3145,7 @@ var RT = (function () {
     opts2[k].fn(); log(G, src.c.name + ' readies ' + opts2[k].label + '.', pi);
   }
   function legendActs(G, pi) { var L = G.players[pi].legend; return (L.c && L.c.P.legendActs) || []; }
+  function actEnergy(G, pi, act) { return act.energyFn ? act.energyFn(G, pi) : (act.energy || 0); }
   function actEffects(G, pi, act) { return act.getEffs ? act.getEffs(G, pi, G.players[pi].legend) : act.effs; }
   // Single-target choices a play will ask for, in order. Returns [{e, cands}]
   function targetSlots(G, pi, c, opts) {
@@ -3187,8 +3300,8 @@ var RT = (function () {
     if (a.exhaust && L.exhausted) return { ok: false, why: 'Your legend is exhausted.' };
     if (L.used[idx]) return { ok: false, why: 'Already used this turn.' };
     if (a.req) { var why = a.req(G, pi, L); if (why) return { ok: false, why: why }; }
-    var ready = energyAvail(p);
-    if (ready < (a.energy || 0)) return { ok: false, why: 'Needs ' + a.energy + ' energy.' };
+    var ready = energyAvail(p), aE = actEnergy(G, pi, a);
+    if (ready < aE) return { ok: false, why: 'Needs ' + aE + ' energy.' };
     if (a.power && anyPowerAvail(p) < a.power) return { ok: false, why: 'Needs ' + a.power + ' power.' };
     return { ok: true };
   }
@@ -3199,7 +3312,7 @@ var RT = (function () {
     if (!chk.ok) return chk;
     var p = G.players[pi], L = p.legend, a = legendActs(G, pi)[idx];
     var effs = actEffects(G, pi, a);
-    pay(G, pi, a.energy || 0, 0, []);
+    pay(G, pi, actEnergy(G, pi, a), 0, []);
     payAnyPower(G, pi, a.power || 0, L.c.name);
     if (a.exhaust) { L.exhausted = true; L.used[idx] = true; }
     log(G, p.name + ' use' + (pi === 0 ? '' : 's') + ' ' + L.c.name + ': ' + a.label + '.', pi);
@@ -3220,7 +3333,7 @@ var RT = (function () {
     var movers = G.units.filter(function (u) { return uids.indexOf(u.uid) >= 0 && u.ctrl === pi && canMove(G, u, dest); });
     if (!movers.length) return { ok: false, why: 'No unit can move there.' };
     if (G.probe) probeHit(G, actDesc(G, 'move', pi, [movers.map(function (u) { return u.uid; }), dest]));
-    movers.forEach(function (u) { leaveBonus(G, u); u.loc = dest; });
+    movers.forEach(function (u) { leaveBonus(G, u); u.movedFrom = u.loc; u.loc = dest; });
     await exhaustUnits(G, pi, movers);
     log(G, G.players[pi].name + ' move' + (pi === 0 ? '' : 's') + ' ' + movers.map(function (u) { return u.c.name; }).join(', ') + ' to ' + locName(G, dest) + '.', pi);
     updateControl(G);
@@ -3916,6 +4029,16 @@ var RT = (function () {
     volibearrelentlessstorm: { flags: { legendPlayMighty: true } },
     nasuscuratorofthesands: { flags: { nasusReady: true } },
     dianascornofthemoon: { flags: { autoEnergy: 'showdown' } },
+    // Lillia: 4 energy, exhaust: play a ready 3 Might Sprite with Temporary; 1 energy less per friendly Temporary unit.
+    lilliabashfulbloom: { acts: [{ label: 'Play a ready 3 Might Sprite (Temporary); 1 energy less per friendly Temporary unit', energy: 4, exhaust: true, timing: null,
+      energyFn: function (G, pi) { return Math.max(0, 4 - G.units.filter(function (u) { return u.ctrl === pi && !u.dead && kwOf(u).temporary; }).length); },
+      effs: [{ op: 'token', count: 1, ready: true, might: 3, name: 'Sprite', kw: { temporary: true }, here: false }] }] },
+    // Kha'Zix: win a combat -> 1 XP (parsed); spend 1 XP: buff a unit; spend 2 XP: move an exhausted friendly unit from a battlefield to base.
+    khazixvoidreaver: { acts: [
+      { label: 'Spend 1 XP: buff a friendly unit', energy: 0, exhaust: true, timing: 'reaction', effs: [{ op: 'buff', t: T('friendly') }],
+        req: function (G, pi) { return G.players[pi].xp >= 1 ? null : 'Needs 1 XP.'; }, pay: function (G, pi) { G.players[pi].xp -= 1; } },
+      { label: 'Spend 2 XP: move an exhausted friendly unit from a battlefield to its base', energy: 0, exhaust: true, timing: 'reaction', effs: [{ op: 'tobase', t: T('friendly', 'bf') }],
+        req: function (G, pi) { return G.players[pi].xp >= 2 ? null : 'Needs 2 XP.'; }, pay: function (G, pi) { G.players[pi].xp -= 2; } }] },
     kaisadaughterofthevoid: { flags: { autoPower: 'spell' }, acts: [{ label: 'Exhaust: add 1 power (any domain) for spells only', energy: 0, exhaust: true, timing: 'reaction', effs: [],
       pay: function (G, pi) { var p = G.players[pi]; p.poolPowerSpell = (p.poolPowerSpell || 0) + 1; log(G, "Kai'Sa adds 1 power for spells this turn.", pi); } }] }
   });
@@ -3931,6 +4054,21 @@ var RT = (function () {
       keys: ['Rhasa the Sunderer', 'Lightning Rush', 'Tail-Cloaked Matriarch', 'Switcheroo', 'Star-Crossed', 'Ride The Wind'],
       tips: ['Play cheap digging cards first; Rhasa gets cheaper with every card in your trash.', 'Play your champion from the champion zone or a face-down card to empower Kennen, then give an attacker Assault 2 in the showdown.', 'Save Switcheroo and Star-Crossed for the opponent\'s biggest unit.'],
       ai: { key: { 'Lightning Rush': 2, 'Traveling Merchant': 1.5, 'Tail-Cloaked Matriarch': 1.5 }, attack: 'normal', reserve: 2, hideEager: true, reinforce: true } },
+    lillia: { style: 'Sprites / protection', source: 'riftwatch.gg (Budapest Showdown 5th, Redik)',
+      plan: 'Calm/Mind go-wide with Temporary Sprites: Lillia, Fae Fawn leaves a 3 Might Sprite wherever she moves from, the legend makes more Sprites (cheaper for each Temporary unit you have) and Sprite Fountain keeps one coming. Protect the real threats (Irelia, Fervent, Lillia) with Defy, Discipline, Hunker Down and Charm, and swap a Sprite with a real unit using Smoke and Mirrors.',
+      keys: ['Lillia - Fae Fawn', 'Irelia - Fervent', 'Sprite Fountain', 'Smoke and Mirrors', 'Frigid Jewel', 'Ravenbloom Student'],
+      tips: ['Move Lillia every turn: she leaves a Sprite behind.', 'The legend costs 1 less per Temporary unit: use it when you already have Sprites.', 'Sprites die at the start of your turn: attack with them first.'],
+      ai: { key: { 'Lillia - Fae Fawn': 3, 'Irelia - Fervent': 3, 'Sprite Fountain': 2, 'Frigid Jewel': 1.5 }, attack: 'aggro', reserve: 1, hideEager: true, moveDraw: true } },
+    khazix: { style: 'Tempo / XP', source: 'riftwatch.gg (CCS $50k Invitational 11th, Sam Suied)',
+      plan: 'Body/Chaos tempo: win combats for XP (Kha\'Zix, Mutating Horror gains 2 XP and +2 Might against a lone enemy), spend XP on buffs or to rescue an exhausted unit. Void Assault moves your unit in and an enemy out to steal a battlefield; Punch First, Vex and Rengar push damage.',
+      keys: ['Kha\'Zix - Mutating Horror', 'Void Assault', 'Punch First', 'Vex - Apathetic', 'Rengar - Trophy Hunter', 'The Good Stuff'],
+      tips: ['Attack lone enemy units with Kha\'Zix for +2 Might and 2 XP.', 'Void Assault: move a unit onto a battlefield and send its lone defender home.', 'Spend 1 XP to buff a unit before a fight.'],
+      ai: { key: { 'Kha\'Zix - Mutating Horror': 3, 'Void Assault': 2, 'Rengar - Trophy Hunter': 2, 'Vex - Apathetic': 2 }, attack: 'aggro', reserve: 1 } },
+    draven: { style: 'Aggro / combat', source: 'riftwatch.gg (Budapest Showdown 20th, POGOFz)',
+      plan: 'Chaos/Fury aggro: win combats to draw with Draven\'s legend, grow Draven, Showboat with your points, and equip Spinning Axe and Boots of Swiftness. Sneaky Deckhand lands on open battlefields, Kai\'Sa, Survivor and Pyke, Returned add pressure, and Gust, Rebuke and Switcheroo clear the way.',
+      keys: ['Draven - Showboat', 'Spinning Axe', 'Kai\'Sa - Survivor', 'Sneaky Deckhand', 'Pyke - Returned', 'Boots of Swiftness'],
+      tips: ['Every won combat draws a card: take fights you are sure to win.', 'Draven, Showboat gets +1 Might per point you have.', 'Play Sneaky Deckhand straight onto an open battlefield.'],
+      ai: { key: { 'Draven - Showboat': 3, 'Kai\'Sa - Survivor': 3, 'Spinning Axe': 2, 'Sneaky Deckhand': 2 }, attack: 'aggro', reserve: 1, equipAlways: true } },
     diana: { style: 'Tempo / spells', source: 'riftwatch.gg (Budapest Showdown 16th, Matteo Scian)',
       plan: 'Mind/Chaos spell tempo: cheap units (Ravenbloom Student, Tideturner, Traveling Merchant) take battlefields, and showdowns are won with Moonfall, Eclipse, Stupefy and Smoke Screen. Diana\'s legend adds 1 energy for showdowns, so you can hold up an extra trick. Diana, Lunari digs a spell when a showdown starts at her battlefield, Hwei draws whenever he moves (Ride the Wind, Tideturner), and The Empyrean refills the hand late. Vex, Apathetic stuns what the opponent plays.',
       keys: ['Moonfall', 'Hwei - Brooding Painter', 'Vex - Apathetic', 'Ravenbloom Student', 'Ride The Wind', 'Eclipse'],
@@ -4773,7 +4911,7 @@ var RT = (function () {
       if (effs.some(function (e) { return e.op === 'assault' || e.op === 'tobase'; })) continue; // used during attacks only
       var ev = evalEffects(G, pi, effs, { src: null, loc: null });
       var A = aiOf(G, pi), keep = A.reserve && G.players[pi].hand.some(function (x) { return x.c.P.counter || (x.c.type === 'Spell' && x.c.P.kw.reaction); }) ? A.reserve : 0;
-      if (!effs.length && energyAvail(G.players[pi]) - (acts[i].energy || 0) < keep) continue;
+      if (!effs.length && energyAvail(G.players[pi]) - actEnergy(G, pi, acts[i]) < keep) continue;
       if (!effs.length && G.players[pi].legend.c && G.players[pi].legend.c.P.autoPower) continue;   // used automatically when paying
       if ((!effs.length && late) || (effs.length && ev.good && ev.value >= 1.5)) { await useLegend(G, pi, i, ev.targets); await wait(); }
     }

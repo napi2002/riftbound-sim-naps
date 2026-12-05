@@ -156,6 +156,18 @@
    "detail": "Full round robin, 25 decks, 12,000 games, after the Baron Pit fix and the Diana scripts. Diana B (49.7% adjusted, 53% real), Pack Kennen C (45.0%, no separate real data).",
    "rho_real": 0.65,
    "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
+  },
+  {
+   "date": "2026-12-05",
+   "area": "Decks",
+   "title": "Lillia, Kha'Zix and Draven added",
+   "detail": "Lillia (Budapest 5th), Draven (Budapest 20th), Kha'Zix (CCS $50k Invitational 11th; banned Star Spring replaced with Zaun Warrens). 10 new card scripts: Lillia's legend and Fae Fawn, Smoke and Mirrors, Invigorating Bloom, Kha'Zix's legend XP abilities, Akshan, Void Assault, Up from the Deep, Draven, Showboat, Overzealous Fan. Sandswept Tomb's discount is not simulated."
+  },
+  {
+   "date": "2026-12-05",
+   "area": "Engine",
+   "title": "Sprite Fountain fix",
+   "detail": "The Sprite made when Sprite Fountain expires died in the same Temporary cleanup, so the card never left a Sprite behind. Affects Lillia, Diana and Ornn. Fixed and tested."
   }
  ]
 }

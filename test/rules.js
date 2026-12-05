@@ -119,6 +119,14 @@ async function fresh(opts) {
   await RT.playCard(G, 0, hw.iid, {});
   const pit2 = G.bfs.findIndex(b => b.c.name === 'Baron Pit'), baron2 = G.units.find(x => x.c.name === 'Baron Nashor');
   check('Baron Nashor from The Harrowing adds the Baron Pit and enters there', pit2 === 2 && baron2 && baron2.loc === pit2, G);
+  // Sprite Fountain: when it dies (Temporary), the Sprite its Deathknell makes survives the same cleanup
+  G = await fresh(); p = G.players[0]; G.players[1].hand = [];
+  p.runes = []; for (let i = 0; i < 6; i++) p.runes.push({ d: 'Mind', ex: false });
+  const sf = { iid: ++iid, c: card('Sprite Fountain') }; p.hand = [sf];
+  await RT.playCard(G, 0, sf.iid, {});
+  await RT.endTurn(G); G.active = 1; await RT.endTurn(G);
+  const sprites = G.units.filter(x => x.ctrl === 0 && x.c.name === 'Sprite' && !x.dead);
+  check('Sprite Fountain dying leaves a new Sprite (Deathknell token survives the Temporary cleanup)', p.gear.every(g => g.c.name !== 'Sprite Fountain') && sprites.length === 1, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
