@@ -210,6 +210,14 @@
    "area": "Decks",
    "title": "Nasus: Jin Ren Shi list",
    "detail": "Nasus now uses the Jin Ren Shi list from riftdecks.com (Calm 5 / Mind 7; Ripper's Bay, Rockfall Path, Sigil of the Storm; adds Strigian Oracle, Stupefy, Ravenbloom Student and Twilight Shroud, drops Lonely Poro). Newly scripted: Strigian Oracle (predict when exhausted) and Ripper's Bay (pay 1 to channel a rune when a unit there returns to hand). Quick check on matching seeds: 40.2% vs 36.7% for the old list (256 games each)."
+  },
+  {
+   "date": "2026-12-06",
+   "area": "Research",
+   "title": "Tier list: Nasus rerun with the new list",
+   "detail": "1,280 games of the Jin Ren Shi Nasus against the field, replacing its rows in the 33-deck run. Raw sim 31.1% (old Budapest 6th list 44.8%), adjusted 48.5% (was 52.4%): B, near the bottom. The 256-game quick check (40.2% vs 36.7%) was noise.",
+   "rho_real": 0.59,
+   "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
   }
  ]
 }
