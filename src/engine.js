@@ -110,9 +110,9 @@ var RT = (function () {
     { id: "ornn", name: "Ornn", label: "Budapest Showdown 1st of 545 · post-ban", legend: "Ornn - Fire Below the Mountain", champion: "Ornn - Blacksmith", runes: { Calm: 9, Mind: 3 },
       bfs: ["Ornn's Forge", "Seat of Power", "Veiled Temple"],
       list: L("1 Ornn - Blacksmith; 2 Aspiring Engineer; 3 Brutalizer; 2 Charm; 3 Clockwork Keeper; 1 Cloth Armor; 3 Defy; 2 Guardian Angel; 1 Mask of Foresight; 3 Patched Porobot; 3 Pit Crew; 3 Poro Snax; 3 Scuttle Crab; 3 Seal of Focus; 3 Sprite Fountain; 3 Sterak's Gage; 1 Twilight Shroud") },
-    { id: "nasus", name: "Nasus", label: "Budapest Showdown 6th of 545 · post-ban", legend: "Nasus - Curator of the Sands", champion: "Nasus - Ascended", runes: { Calm: 4, Mind: 8 },
-      bfs: ["Forgotten Monument", "Rockfall Path", "Sigil of the Storm"],
-      list: L("1 Nasus - Ascended; 1 Back Off; 3 Bellows Breath; 1 Charm; 3 Defy; 3 Discipline; 3 Find Your Center; 3 Life from Stone; 3 Lonely Poro; 3 Retreat; 3 Scuttle Crab; 3 Steel Paws; 3 Temporal Breach; 3 The Empyrean; 3 Thousand-Tailed Watcher; 1 Time Warp") }
+    { id: "nasus", name: "Nasus", label: "Jin Ren Shi list (riftdecks.com)", legend: "Nasus - Curator of the Sands", champion: "Nasus - Ascended", runes: { Calm: 5, Mind: 7 },
+      bfs: ["Ripper's Bay", "Rockfall Path", "Sigil of the Storm"],
+      list: L("1 Nasus - Ascended; 3 Steel Paws; 1 Ravenbloom Student; 3 Scuttle Crab; 2 Strigian Oracle; 3 Thousand-Tailed Watcher; 3 The Empyrean; 3 Bellows Breath; 1 Charm; 2 Defy; 2 Life from Stone; 2 Retreat; 2 Stupefy; 1 Twilight Shroud; 3 Discipline; 3 Temporal Breach; 1 Back Off; 3 Find Your Center; 1 Time Warp") }
   ];
 
   // Real tournament results from riftbound.gg's meta snapshot (2026-11-15, 18526 matches over 14 days of Radiance):
@@ -3251,8 +3251,17 @@ var RT = (function () {
         break;
       case 'tobase': tg.forEach(function (u) { u.loc = 'base'; }); updateControl(G); log(G, src + ' sends ' + names + ' to base.', pi); break;
       case 'tohand':
+        var bayHits = tg.filter(function (u) { return u.loc !== 'base' && bfNorm(G, u.loc) === 'rippersbay'; });
         tg.forEach(function (u) { removeUnit(G, u); if (!u.token) G.players[u.owner].hand.push({ iid: u.iid, c: u.c }); u.dead = true; });
-        updateControl(G); log(G, src + ' returns ' + names + ' to hand.', pi); break;
+        updateControl(G); log(G, src + ' returns ' + names + ' to hand.', pi);
+        // Ripper's Bay: when a unit here is returned to a player's hand, that player may pay 1 energy to channel 1 rune exhausted.
+        for (var bh = 0; bh < bayHits.length; bh++) {
+          var bq = bayHits[bh].owner, bp = G.players[bq];
+          if (energyAvail(bp) >= 1 && bp.runeDeck.length && (await confirm(G, bq, "Ripper's Bay", 'Pay 1 energy to channel 1 rune exhausted?', true))) {
+            pay(G, bq, 1, 0, []); var bg = channel(G, bq, 1, true); log(G, "Ripper's Bay: " + bp.name + ' channel' + (bq === 0 ? '' : 's') + ' ' + bg + ' rune exhausted.', bq);
+          }
+        }
+        break;
       case 'channel': var got = channel(G, pi, e.n, !e.ready); log(G, src + ': channel ' + got + ' rune' + (got === 1 ? '' : 's') + ' exhausted.', pi); break;
       case 'xp': gainXp(G, pi, e.n, src); break;
       case 'token':
@@ -4186,6 +4195,8 @@ var RT = (function () {
     nasusascended: { sim: 'all', unitAct: { label: 'Empower (8 energy)', energy: 8, power: 0, domain: 'Calm', exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] },
       conquerFx: [{ op: 'scoreIfEmpowered' }] },
     retreat: { sim: 'all', effs: [{ op: 'tohand', t: T('friendly') }, { op: 'channel', n: 1 }] },
+    strigianoracle: { sim: 'all', onExhausted: async function (G, pi, u) { await applyEffect(G, pi, { op: 'predict' }, [], { src: u, srcName: u.c.name }); } },
+    rippersbay: { sim: 'all' },   // in the 'tohand' effect
     brittlesteel: { sim: [0], effs: [{ op: 'killGear' }] },
     getexcited: { sim: 'all', effs: [{ op: 'getExcited' }] },
     akalideadlyweapon: { sim: 'all', empoweredMight: 1, moveBfFx: [{ op: 'akaliPing' }],
@@ -4449,11 +4460,11 @@ var RT = (function () {
       keys: ['Ornn - Blacksmith', 'Plaza Guardian', 'Pit Crew', 'Sprite Fountain', 'Aspiring Engineer', 'Poro Snax'],
       tips: ['Play gear every turn: it fuels Plaza Guardian and readies Pit Crew.', 'Use Ornn\'s legend to pay for gear or gear abilities.', 'Crack Poro Snax when you need a card.'],
       ai: { key: { 'Ornn - Blacksmith': 3, 'Plaza Guardian': 3, 'Pit Crew': 2, 'Sprite Fountain': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
-    nasus: { style: 'Calm/Mind control', source: 'riftbound.gg (LDXP Sacramento 41st of 755)',
-      plan: 'Calm/Mind control: trade with cheap units and spells, ramp with Find Your Center and Life from Stone, then land The Empyrean (8 energy, the legend readies 2 runes) and win with Time Warp or a board wipe from Unchecked Power.',
-      keys: ['The Empyrean', 'Nasus, Guardian of Knowledge', 'Time Warp', 'Unchecked Power', 'Find Your Center'],
-      tips: ['The legend readies 2 runes whenever you play a 7+ energy unit or gear: The Empyrean effectively costs 6.', 'Keep Defy/Hush up for their key spell.', 'Unchecked Power exhausts your own units first: cast it when they have more at battlefields than you.'],
-      ai: { key: { 'The Empyrean': 3, 'Nasus, Guardian of Knowledge': 2, 'Time Warp': 2 }, attack: 'normal', reserve: 2, reinforce: true } }
+    nasus: { style: 'Calm/Mind control', source: 'riftdecks.com (Jin Ren Shi list)',
+      plan: 'Calm/Mind control: trade early with Scuttle Crab, Steel Paws, Stupefy and Bellows Breath, ramp with Find Your Center and Life from Stone, then land The Empyrean (the legend readies 2 runes when you play a 7+ energy unit) and Nasus, Ascended. Temporal Breach and Time Warp take extra turns; Defy, Discipline and Retreat protect the threats, and Strigian Oracle predicts whenever it exhausts.',
+      keys: ['The Empyrean', 'Nasus - Ascended', 'Time Warp', 'Temporal Breach', 'Thousand-Tailed Watcher', 'Find Your Center'],
+      tips: ['The legend readies 2 runes whenever you play a 7+ energy unit or gear: The Empyrean effectively costs 6.', 'Keep Defy up for their key spell.', "Retreat a unit from Ripper's Bay to channel an extra rune."],
+      ai: { key: { 'The Empyrean': 3, 'Nasus - Ascended': 2, 'Time Warp': 2, 'Temporal Breach': 1.5 }, attack: 'normal', reserve: 2, reinforce: true } }
   };
   function keyBonus(A, name) {
     if (!A.key) return 0;
