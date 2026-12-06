@@ -204,6 +204,12 @@
    "detail": "Ahri came out S (59.8%) only because of the correction: raw sim 53%. The correction boosts low-unit decks the AI underplays, but the AI already plays Ahri well, so it counted twice. Ahri, Lux, Jinx, Teemo, Yasuo and Draven were not played at Budapest or Manila (1000+ players, legends listed down to 16 matches). Decks with no post-ban results are now capped at 53% (top of B): Ahri 59.8 -> 53, Draven 57.1 -> 53, Jinx 54.5 -> 53. Ahri's cards were checked against their texts and work as written.",
    "rho_real": 0.63,
    "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
+  },
+  {
+   "date": "2026-12-06",
+   "area": "Decks",
+   "title": "Nasus: Jin Ren Shi list",
+   "detail": "Nasus now uses the Jin Ren Shi list from riftdecks.com (Calm 5 / Mind 7; Ripper's Bay, Rockfall Path, Sigil of the Storm; adds Strigian Oracle, Stupefy, Ravenbloom Student and Twilight Shroud, drops Lonely Poro). Newly scripted: Strigian Oracle (predict when exhausted) and Ripper's Bay (pay 1 to channel a rune when a unit there returns to hand). Quick check on matching seeds: 40.2% vs 36.7% for the old list (256 games each)."
   }
  ]
 }
