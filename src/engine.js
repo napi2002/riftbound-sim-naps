@@ -33,9 +33,9 @@ var RT = (function () {
     { id: "lillia", name: "Lillia", label: "Budapest Showdown 5th of 545 · post-ban", legend: "Lillia - Bashful Bloom", champion: "Lillia - Fae Fawn", runes: { Calm: 7, Mind: 5 },
       bfs: ["Abandoned Hall", "Dusk Rose Lab", "Seat of Power"],
       list: L("1 Lillia - Fae Fawn; 3 Ravenbloom Student; 2 Scuttle Crab; 3 Irelia - Fervent; 2 Charm; 3 Defy; 3 Hunker Down; 3 Life from Stone; 3 Stupefy; 1 Twilight Shroud; 2 Battle Preparations; 3 Discipline; 3 Smoke and Mirrors; 2 Consult the Past; 3 Frigid Jewel; 2 Sprite Fountain; 1 Invigorating Bloom") },
-    { id: "khazix", name: "Kha'Zix", label: "CCS $50k Invitational 11th · Star Spring (banned) replaced", legend: "Kha'Zix - Voidreaver", champion: "Kha'Zix - Mutating Horror", runes: { Body: 6, Chaos: 6 },
-      bfs: ["Forbidding Waste", "Sandswept Tomb", "Zaun Warrens"],
-      list: L("1 Kha'Zix - Mutating Horror; 1 Bedeviling Stranger; 2 Evelynn - Entrancing; 3 Irresistible Faefolk; 2 Tideturner; 2 Fizz - Trickster; 3 Reckless Innovator; 1 Akshan - Mischievous; 3 Vex - Apathetic; 2 Rengar - Trophy Hunter; 1 Gust; 3 Punch First; 2 Sabotage; 1 An Offer You Can't Refuse; 1 Hard Bargain; 2 Switcheroo; 3 Void Assault; 1 Rampage; 2 Star-Crossed; 1 Up from the Deep; 3 The Good Stuff") },
+    { id: "khazix", name: "Kha'Zix", label: "Budapest Showdown 37th of 545 · post-ban", legend: "Kha'Zix, Voidreaver", champion: "Kha'Zix, Mutating Horror", runes: { Body: 6, Chaos: 6 },
+      bfs: ["Forbidding Waste", "Packed Amphitheater", "Sandswept Tomb"],
+      list: L("1 Kha'Zix, Mutating Horror; 1 Evelynn, Entrancing; 3 Irresistible Faefolk; 3 Shadow Order Disciple; 2 Traveling Merchant; 2 Fizz, Trickster; 1 Pyke, Returned; 2 Reckless Innovator; 2 Vex, Apathetic; 2 Rengar, Trophy Hunter; 2 Zed, Without a Sound; 2 Gust; 3 Punch First; 1 Sabotage; 1 Ride the Wind; 1 Switcheroo; 3 Void Assault; 2 Rampage; 2 Star-Crossed; 2 Up from the Deep; 1 Onslaught; 1 The Good Stuff") },
     { id: "draven", name: "Draven", label: "Budapest Showdown 20th of 545 · post-ban", legend: "Draven - Glorious Executioner", champion: "Draven - Showboat", runes: { Chaos: 8, Fury: 4 },
       bfs: ["Bandle Scouts' Academy", "Grove of the God-Willow", "Hunters' Circle"],
       list: L("1 Draven - Showboat; 3 Bedeviling Stranger; 3 Evelynn - Entrancing; 2 Overzealous Fan; 3 Pyke - Returned; 2 Reckless Innovator; 3 Sneaky Deckhand; 3 Kai'Sa - Survivor; 3 Vex - Apathetic; 3 Gust; 1 Falling Star; 3 Rebuke; 2 Switcheroo; 3 Spinning Axe; 3 Boots of Swiftness; 2 Edge of Night") },
@@ -45,47 +45,47 @@ var RT = (function () {
     { id: "kennenpack", name: "Kennen (Pack)", label: "Manila Showdown 3rd · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 7, Order: 5 },
       bfs: ["Ruined Monastery", "Sigil of the Storm", "Zaun Warrens"],
       list: L("1 Kennen - Storm of Shuriken; 2 Soaring Scout; 3 Tideturner; 3 Trifarian Captain; 2 Fizz - Trickster; 2 Vanguard Captain; 3 Rift Herald; 2 Mordekaiser - Dominating; 2 Baron Nashor; 2 Gust; 3 Lightning Rush; 2 Sacrifice; 2 Deathgrip; 2 Ride the Wind; 1 Switcheroo; 1 Star-Crossed; 1 The Harrowing; 3 Pack of Wonders; 3 Treasure Trove") },
-    { id: "leblanc", name: "LeBlanc", label: "Budapest Showdown 25th of 545 · post-ban", legend: "LeBlanc - Deceiver", champion: "LeBlanc - Fragmented", runes: { Mind: 4, Order: 8 },
+    { id: "leblanc", name: "LeBlanc", label: "Manila Showdown 15th of 513 · post-ban", legend: "LeBlanc, Deceiver", champion: "LeBlanc, Fragmented", runes: { Mind: 4, Order: 8 },
       bfs: ["Dusk Rose Lab", "Forbidding Waste", "Windswept Hillock"],
-      list: L("1 LeBlanc - Fragmented; 2 Black Rose Dignitary; 1 Clocktower Guardian; 2 Deathgrip; 3 Glasc Mixologist; 2 Harnessed Dragon; 3 Hidden Blade; 3 Honest Broker; 3 Karthus - Eternal; 1 Kennen - Keeper of Balance; 2 Mirror Image; 2 Rift Herald; 3 Ruined Rex; 3 Sacrifice; 3 Soaring Scout; 2 Thousand-Tailed Watcher; 2 Vi - Peacekeeper; 2 Watchful Sentry") },
-    { id: "rengar", name: "Rengar", label: "LDXP Sacramento 8th of 755 · post-ban", legend: "Rengar - Pridestalker", champion: "Rengar - Trophy Hunter", runes: { Body: 8, Fury: 4 },
-      bfs: ["Rockfall Path", "Seat of Power", "Sigil of the Storm"],
-      list: L("3 Noxus Hopeful; 3 Kai'Sa - Survivor; 2 First Mate; 3 Pit Rookie; 2 Sabotage; 2 Elnuk Herd; 1 Ferrous Forerunner; 3 Punch First; 3 Inferna; 2 Grim Apothecary; 2 Pyke - Dockside Butcher; 3 Kinkou Initiate; 3 Irresistible Faefolk; 2 Nidalee - Cat Form; 3 Thrill of the Hunt; 2 Rampage; 1 Rengar - Trophy Hunter") },
+      list: L("1 LeBlanc, Fragmented; 2 Honest Broker; 3 Soaring Scout; 3 Watchful Sentry; 1 Black Rose Dignitary; 1 Chakram Dancer; 3 Karthus, Eternal; 1 Kennen, Keeper of Balance; 3 Glasc Mixologist; 2 Vi, Peacekeeper; 3 Ruined Rex; 2 Thousand-Tailed Watcher; 2 Sacrifice; 3 Cull the Weak; 3 Deathgrip; 2 Hidden Blade; 1 Ki Barrier; 2 Mirror Image; 1 Sprite Fountain; 1 B.F. Sword") },
+    { id: "rengar", name: "Rengar", label: "Manila Showdown 10th of 513 · post-ban", legend: "Rengar, Pridestalker", champion: "Rengar, Trophy Hunter", runes: { Body: 8, Fury: 4 },
+      bfs: ["Sandswept Tomb", "Seat of Power", "Sunken Temple"],
+      list: L("1 Rengar, Trophy Hunter; 1 Gem Jammer; 2 Inferna; 3 Irresistible Faefolk; 3 Pit Rookie; 2 First Mate; 3 Grim Apothecary; 3 Kinkou Initiate; 2 Nidalee, Cat Form; 3 Kai'Sa, Survivor; 3 Noxus Hopeful; 1 Darius, Trifarian; 3 Elnuk Herd; 1 Ferrous Forerunner; 3 Punch First; 2 Sabotage; 2 Thrill of the Hunt; 2 Rampage") },
     { id: "irelia", name: "Irelia", label: "Budapest Showdown 2nd of 545 · post-ban", legend: "Irelia - Blade Dancer", champion: "Irelia - Fervent", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Abandoned Hall", "Sunken Temple", "Targon's Peak"],
       list: L("1 Irelia - Fervent; 1 Battle Preparations; 3 Boots of Swiftness; 2 Charm; 3 Defiant Dance; 3 Defy; 3 Discipline; 2 Edge of Night; 1 Evelynn - Entrancing; 3 Find Your Center; 1 Flash; 3 Guardian Angel; 2 Hunker Down; 1 Orianna - Exquisite; 1 Ride the Wind; 3 Scuttle Crab; 2 The Good Stuff; 2 Tideturner; 1 Twilight Shroud; 2 Vex - Apathetic") },
-    { id: "akali", name: "Akali", label: "Budapest Showdown 9th of 545 · post-ban", legend: "Akali - Rogue Assassin", champion: "Akali - Deadly Weapon", runes: { Calm: 5, Fury: 7 },
-      bfs: ["Abandoned Hall", "Packed Amphitheater", "Void Gate"],
-      list: L("1 Akali - Deadly Weapon; 1 Back Off; 2 Blitzcrank - Impassive; 1 Blood Rush; 2 Charm; 1 Darius - Trifarian; 3 Defy; 3 Discipline; 1 En Garde; 2 Falling Star; 1 Ferrous Forerunner; 2 Guardian Angel; 1 Hunker Down; 3 Irelia - Fervent; 3 Kai'Sa - Survivor; 3 Lonely Poro; 3 Long Sword; 3 Scuttle Crab; 3 Shuriken Flip; 1 Twilight Shroud") },
-    { id: "jayce", name: "Jayce", label: "LDXP Sacramento 191st of 755 · post-ban", legend: "Jayce - Defender of Tomorrow", champion: "Jayce, Brilliant Inventor", runes: { Body: 7, Mind: 5 },
-      bfs: ["Sigil of the Storm", "Forgotten Monument", "The Papertree"],
-      list: L("3 Garbage Grabber; 1 Progress Day; 3 Promising Future; 2 Flurry of Blades; 3 Mobilize; 3 Catalyst of Aeons; 1 Sabotage; 1 Avalanche; 2 Rocket Barrage; 3 Bellows Breath; 2 Gutter Palace; 3 Elder Dragon; 3 Dredge Up; 3 Clairvoyance; 1 Jayce, Brilliant Inventor; 3 Platewyrm Egg; 3 Stupefy") },
+    { id: "akali", name: "Akali", label: "Manila Showdown 6th of 513 · post-ban", legend: "Akali, Rogue Assassin", champion: "Akali, Deadly Weapon", runes: { Calm: 5, Fury: 7 },
+      bfs: ["Targon's Peak", "Threshold of the Gray", "Void Gate"],
+      list: L("1 Akali, Deadly Weapon; 3 Lonely Poro; 3 Scuttle Crab; 3 Jhin, Murderous Artist; 3 Kai'Sa, Survivor; 2 Blitzcrank, Impassive; 3 Ferrous Forerunner; 2 Vilemaw; 3 Defy; 1 En Garde; 3 Shuriken Flip; 3 Discipline; 3 Falling Star; 1 Not So Fast; 2 Guardian Angel; 3 Long Sword; 1 Sterak's Gage") },
+    { id: "jayce", name: "Jayce", label: "Budapest Showdown 26th of 545 · post-ban", legend: "Jayce, Defender of Tomorrow", champion: "Jayce, Brilliant Inventor", runes: { Body: 6, Mind: 6 },
+      bfs: ["Forgotten Monument", "Sigil of the Storm", "The Papertree"],
+      list: L("1 Jayce, Brilliant Inventor; 3 Herald of Scales; 3 Dune Drake; 3 Cloud Drake; 3 Gentle Gemdragon; 3 The Empyrean; 1 Elder Dragon; 2 Retreat; 1 Sabotage; 3 Dredge Up; 1 Premonition; 1 Show of Strength; 3 Temporal Breach; 2 Acceleration Gate; 3 Catalyst of Aeons; 1 Clairvoyance; 1 Garbage Grabber; 2 Energy Conduit; 3 Platewyrm Egg") },
     { id: "masteryi", name: "Master Yi", label: "Budapest Showdown 3rd of 545 · post-ban", legend: "Master Yi - Wuju Bladesman", champion: "Master Yi - Tempered", runes: { Body: 7, Calm: 5 },
       bfs: ["Grove of the God-Willow", "Power Nexus", "Seat of Power"],
       list: L("1 Master Yi - Tempered; 1 Alpha Strike; 3 Charm; 3 Defy; 3 Discipline; 3 Elnuk Herd; 2 En Garde; 3 First Mate; 3 Lonely Poro; 1 Not So Fast; 1 Onslaught; 3 Pit Rookie; 3 Punch First; 1 Rampage; 3 Rengar - Trophy Hunter; 2 Ruin Runner; 3 Scuttle Crab; 1 Sterak's Gage") },
     // MFG's Riftbound $2k (22 Nov 2026) Top 8, "Greedy"; counts from riftbound.zone's listing. Measured +3.6 points vs the
     // field over the LDXP Sacramento 38th list (880 games each, same seeds).
-    { id: "azir", name: "Azir", label: "MFG's $2k Top 8 (Nov 22)", legend: "Azir - Emperor of the Sands", champion: "Azir - Sovereign", runes: { Calm: 7, Order: 5 },
+    { id: "azir", name: "Azir", label: "Budapest Showdown 34th of 545 · post-ban", legend: "Azir, Emperor of the Sands", champion: "Azir, Sovereign", runes: { Calm: 7, Order: 5 },
       bfs: ["Hall of Legends", "Seat of Power", "Trifarian War Camp"],
-      list: L("1 Azir - Sovereign; 1 Orianna - Exquisite; 1 Trifarian Captain; 1 Vi - Peacekeeper; 3 Arise!; 2 Back Off; 2 Charm; 2 Deathgrip; 2 Defy; 3 Discipline; 2 Guards!; 3 Hidden Blade; 3 B.F. Sword; 3 Brutalizer; 3 Doran's Shield; 3 Eye of the Herald; 2 Hand Hammer; 3 Soul Sword") },
-    { id: "vex", name: "Vex", label: "Budapest Showdown 24th of 545 · post-ban", legend: "Vex - Gloomist", champion: "Vex - Apathetic", runes: { Calm: 5, Chaos: 7 },
+      list: L("1 Azir, Sovereign; 1 Vi, Peacekeeper; 3 Defy; 2 Battle Preparations; 2 Deathgrip; 3 Discipline; 3 Hidden Blade; 2 Back Off; 3 Guards!; 3 Arise!; 3 Doran's Shield; 3 Eye of the Herald; 3 Soul Sword; 3 Brutalizer; 2 Hand Hammer; 3 B.F. Sword") },
+    { id: "vex", name: "Vex", label: "Manila Showdown 5th of 513 · post-ban", legend: "Vex, Gloomist", champion: "Vex, Apathetic", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Bandle Scouts' Academy", "Hunters' Circle", "Startipped Peak"],
-      list: L("1 Vex - Apathetic; 1 Abandon; 3 Astral Heron; 2 Back Off; 1 Baron Nashor; 3 Bedeviling Stranger; 1 Boots of Swiftness; 3 Defy; 2 Discipline; 1 Edge of Night; 2 Ember Monk; 2 Evelynn - Entrancing; 1 Fizz - Trickster; 2 Gust; 2 Kha'Zix - Mutating Horror; 1 Pyke - Returned; 1 Rebuke; 1 Ride the Wind; 3 Sneaky Deckhand; 1 Star-Crossed; 2 Switcheroo; 2 Tideturner; 2 Vex - Apathetic") },
-    { id: "reksai", name: "Rek'Sai", label: "Singapore RQ 30th", legend: "Rek'sai - Void Burrower", champion: "Rek'Sai - Breacher", runes: { Fury: 7, Order: 5 },
-      bfs: ["The Candlelit Sanctum", "Forbidding Waste", "Mystic Vortex"],
-      list: L("1 Rek'Sai - Breacher; 3 Blood Rush; 3 Carrion Dredger; 3 Cull the Weak; 3 Faithful Manufactor; 3 Falling Star; 3 Honest Broker; 3 Imperial Decree; 3 Inferna; 3 Noxus Hopeful; 2 Cleave; 2 Escaped Grayback; 2 Legion Rearguard; 2 Noxian Emissary; 2 Void Rush; 1 Forge of the Future; 1 Salvage") },
-    { id: "riven", name: "Riven", label: "Budapest Showdown 13th of 545 · post-ban", legend: "Riven - The Exile", champion: "Riven - Deserter", runes: { Calm: 6, Chaos: 6 },
-      bfs: ["Bandle Scouts' Academy", "Hunters' Circle", "Rakelstake"],
-      list: L("1 Riven - Deserter; 3 Astral Heron; 2 Back Off; 2 Battle Preparations; 3 Bedeviling Stranger; 3 Blade of the Exile; 2 Defy; 3 Discipline; 2 Rebuke; 3 Reckless Innovator; 1 Switcheroo; 3 The Good Stuff; 3 Tideturner; 3 Traveling Merchant; 3 Vex - Apathetic; 3 Ziggs - Explosive") },
-    { id: "evelynn", name: "Evelynn", label: "Budapest Showdown 19th of 545 · post-ban", legend: "Evelynn - Agony's Embrace", champion: "Evelynn - Entrancing", runes: { Body: 6, Chaos: 6 },
+      list: L("1 Vex, Apathetic; 3 Steel Paws; 3 Bedeviling Stranger; 1 Evelynn, Entrancing; 1 Tideturner; 1 Pyke, Returned; 3 Sneaky Deckhand; 3 Tornado Warrior; 1 Irelia, Fervent; 3 Astral Heron; 1 Charm; 3 Defy; 1 Gust; 1 Abandon; 3 Discipline; 1 Rebuke; 2 Switcheroo; 2 Back Off; 2 Guardian Angel; 2 Boots of Swiftness; 2 The Good Stuff") },
+    { id: "reksai", name: "Rek'Sai", label: "Manila Showdown 28th of 513 · post-ban", legend: "Rek'Sai, Void Burrower", champion: "Rek'Sai, Breacher", runes: { Fury: 6, Order: 6 },
+      bfs: ["Forbidding Waste", "Hunters' Circle", "The Candlelit Sanctum"],
+      list: L("1 Rek'Sai, Breacher; 3 Carrion Dredger; 3 Daring Poro; 3 Inferna; 3 Bilgewater Tracker; 3 Faithful Manufactor; 2 Shimmering Swimmer; 3 Noxus Hopeful; 3 Undertitan; 3 Cleave; 3 Cull the Weak; 3 Falling Star; 1 Lacerate; 2 Imperial Decree; 3 Concert Poster; 1 Vanguard Armory") },
+    { id: "riven", name: "Riven", label: "Manila Showdown 4th of 513 · post-ban", legend: "Riven, The Exile", champion: "Riven, Deserter", runes: { Calm: 6, Chaos: 6 },
+      bfs: ["Forge of the Fluft", "Hunters' Circle", "Rakelstake"],
+      list: L("1 Riven, Deserter; 3 Bedeviling Stranger; 2 Tideturner; 2 Traveling Merchant; 3 Reckless Innovator; 3 Vex, Apathetic; 2 Blitzcrank, Impassive; 1 Irelia, Fervent; 3 Astral Heron; 1 Baron Nashor; 2 Defy; 2 Gust; 1 Twilight Shroud; 1 An Offer You Can't Refuse; 3 Discipline; 1 Not So Fast; 1 Rebuke; 2 Switcheroo; 3 Blade of the Exile; 3 The Good Stuff") },
+    { id: "evelynn", name: "Evelynn", label: "Manila Showdown 1st of 513 · post-ban", legend: "Evelynn, Agony's Embrace", champion: "Evelynn, Entrancing", runes: { Body: 6, Chaos: 6 },
       bfs: ["Bandle Scouts' Academy", "Packed Amphitheater", "Startipped Peak"],
-      list: L("1 Evelynn - Entrancing; 2 Bedeviling Stranger; 2 Boots of Swiftness; 3 Edge of Night; 2 Gust; 3 Gutter Guardian; 2 Hold 'Em; 2 K'Sante - Courageous; 2 Momentary Companion; 2 Punch First; 2 Pyke - Returned; 2 Rampage; 1 Rebuke; 2 Reckless Innovator; 3 Rengar - Trophy Hunter; 1 Stalwart Goatherd; 1 Star-Crossed; 2 Switcheroo; 2 The Good Stuff; 3 Vex - Apathetic") },
-    { id: "mordekaiser", name: "Mordekaiser", label: "LDXP Sacramento 89th of 755", legend: "Mordekaiser - Iron Revenant", champion: "Mordekaiser - Dominating", runes: { Order: 6, Fury: 6 },
-      bfs: ["Zaun Warrens", "Ruined Monastery", "Minefield"],
-      list: L("3 Noxus Hopeful; 3 Kai'Sa - Survivor; 2 Hidden Blade; 3 Vanguard Captain; 2 Imperial Decree; 3 Spectral Matron; 2 Shen - Kinkou; 2 Bilgewater Tracker; 3 Trifarian Captain; 1 Mordekaiser - Dominating; 3 Realm of Death; 3 Long Sword; 3 Honest Broker; 2 Xin Zhao - Vigilant; 3 Carrion Dredger; 2 Vi - Peacekeeper") },
-    { id: "orianna", name: "Orianna", label: "LDXP Sacramento 132nd of 755 · post-ban", legend: "Orianna - Lady of Clockwork", champion: "Orianna - Exquisite", runes: { Calm: 5, Mind: 7 },
-      bfs: ["Targon's Peak", "Veiled Temple", "Abandoned Hall"],
-      list: L("3 Defy; 3 Discipline; 2 Blitzcrank - Impassive; 3 Stupefy; 3 Ravenbloom Student; 3 Thousand-Tailed Watcher; 3 Battle Preparations; 1 Orianna - Exquisite; 3 The Ball; 1 Not So Fast; 3 Cloth Armor; 1 Back Off; 3 Scuttle Crab; 2 Vilemaw; 3 Eclipse; 3 Astral Heron") },
+      list: L("1 Evelynn, Entrancing; 2 Bedeviling Stranger; 1 Ezreal, Prodigy; 3 Gutter Guardian; 3 Pyke, Returned; 2 Ember Monk; 1 Momentary Companion; 3 Vex, Apathetic; 2 K'Sante, Courageous; 3 Rengar, Trophy Hunter; 2 Gust; 2 Punch First; 2 Switcheroo; 3 Hold 'Em; 2 Rampage; 2 Star-Crossed; 2 Boots of Swiftness; 2 Edge of Night; 2 The Good Stuff") },
+    { id: "mordekaiser", name: "Mordekaiser", label: "Budapest Showdown 18th of 545 · post-ban", legend: "Mordekaiser, Iron Revenant", champion: "Mordekaiser, Dominating", runes: { Fury: 6, Order: 6 },
+      bfs: ["Minefield", "Ruined Monastery", "Zaun Warrens"],
+      list: L("1 Mordekaiser, Dominating; 3 Honest Broker; 2 Meticulous Restorationist; 3 Trifarian Captain; 2 Rek'Sai, Breacher; 1 Shen, Kinkou; 1 Undying Legion; 3 Kai'Sa, Survivor; 2 Rengar, Unseen; 2 Vi, Peacekeeper; 1 Antagonistic Apparatus; 2 Ferrous Forerunner; 2 Jarvan IV, Royal Heir; 2 Harnessed Dragon; 2 Rift Herald; 2 Sacrifice; 1 Deathgrip; 1 Forbidden Technique; 3 Realm of Death; 1 Divining Shells; 2 Long Sword; 1 Shady Spectacles") },
+    { id: "orianna", name: "Orianna", label: "Manila Showdown 51st of 513 · post-ban", legend: "Orianna, Lady of Clockwork", champion: "Orianna, Exquisite", runes: { Calm: 7, Mind: 5 },
+      bfs: ["Abandoned Hall", "Ornn's Forge", "Veiled Temple"],
+      list: L("1 Orianna, Exquisite; 3 Ravenbloom Student; 2 Irelia, Fervent; 2 Thousand-Tailed Watcher; 2 Bellows Breath; 2 Charm; 3 Defy; 3 Stupefy; 3 Battle Preparations; 3 Discipline; 1 Not So Fast; 1 Back Off; 3 Consult the Past; 2 Cloth Armor; 3 Brutalizer; 3 Frigid Jewel; 3 The Ball") },
     { id: "seraphine", name: "Seraphine", label: "LDXP Sacramento 106th of 755", legend: "Seraphine - Starry-Eyed Songstress", champion: "Seraphine - Inspiring", runes: { Order: 7, Mind: 5 },
       bfs: ["Vilemaw's Lair", "Void Gate", "Forbidding Waste"],
       list: L("3 Stupefy; 2 Thousand-Tailed Watcher; 3 Cull the Weak; 2 Faithful Manufactor; 2 Hidden Blade; 3 Vanguard Captain; 2 Imperial Decree; 2 Seal of Unity; 1 Seraphine - Inspiring; 3 Concert Poster; 3 Trifarian Captain; 1 Mordekaiser - Dominating; 3 Encore; 3 Bellows Breath; 2 Carrion Dredger; 2 Shadow's Call; 2 Vi - Peacekeeper; 1 Kennen, Keeper of Balance") },
@@ -98,12 +98,12 @@ var RT = (function () {
     { id: "volibear", name: "Volibear", label: "Convergence IV 116th of 272 · post-ban", legend: "Volibear - Relentless Storm", champion: "Volibear - Furious", runes: { Body: 7, Fury: 5 },
       bfs: ["Sigil of the Storm", "Sunken Temple", "The Papertree"],
       list: L("3 Sky Splitter; 2 Kadregrin the Infernal; 1 Volibear - Furious; 3 Mobilize; 2 Deadbloom Predator; 3 Stormbringer; 1 Avalanche; 1 Portable Portal; 2 Seraphic Wyvern; 3 Minotaur Reckoner; 1 Ferrous Forerunner; 3 Punch First; 1 Trinity Force; 3 Elder Dragon; 3 Platewyrm Egg; 3 Jayce, Hammer in Hand; 3 Rengar - Trophy Hunter; 2 Noxus Hopeful") },
-    { id: "kaisa", name: "Kai'Sa", label: "Budapest Showdown 10th of 545 · post-ban", legend: "Kai'Sa - Daughter of the Void", champion: "Kai'Sa - Survivor", runes: { Fury: 7, Mind: 5 },
-      bfs: ["Frozen Fortress", "Rockfall Path", "Void Gate"],
-      list: L("1 Kai'Sa - Survivor; 2 Bellows Breath; 3 Bilgewater Tracker; 1 Brittle Steel; 3 Falling Star; 2 Ferrous Forerunner; 1 Get Excited!; 3 Hextech Ray; 3 Lecturing Yordle; 3 Noxus Hopeful; 3 Plundering Poro; 1 Singularity; 1 Sky Splitter; 2 Smoke Screen; 3 Stupefy; 1 Temporal Breach; 2 The Empyrean; 3 Thousand-Tailed Watcher; 2 Time Warp") },
-    { id: "ezreal", name: "Ezreal", label: "Convergence IV 6th of 272", legend: "Ezreal - Prodigal Explorer", champion: "Ezreal - Prodigy", runes: { Chaos: 6, Mind: 6 },
-      bfs: ["Sigil of the Storm", "Void Gate", "Frozen Fortress"],
-      list: L("3 Stupefy; 1 Singularity; 2 Thousand-Tailed Watcher; 3 Gust; 3 Pack of Wonders; 2 Treasure Trove; 2 An Offer You Can't Refuse; 3 Wages of Pain; 3 Bellows Breath; 1 Hard Bargain; 3 Fizz - Trickster; 1 Ezreal - Prodigy; 3 Deadly Flourish; 2 Bewitching Spirit; 2 Star-Crossed; 3 The List; 3 Vex - Apathetic") },
+    { id: "kaisa", name: "Kai'Sa", label: "Budapest Showdown 8th of 545 · post-ban", legend: "Kai'Sa, Daughter of the Void", champion: "Kai'Sa, Survivor", runes: { Fury: 6, Mind: 6 },
+      bfs: ["Frozen Fortress", "The Candlelit Sanctum", "Void Gate"],
+      list: L("1 Kai'Sa, Survivor; 3 Plundering Poro; 2 Bilgewater Tracker; 2 Lecturing Yordle; 3 Noxus Hopeful; 1 Ferrous Forerunner; 3 Thousand-Tailed Watcher; 3 The Empyrean; 2 Bellows Breath; 3 Hextech Ray; 3 Stupefy; 3 Falling Star; 2 Smoke Screen; 2 Temporal Breach; 1 Void Seeker; 1 Singularity; 3 Sky Splitter; 2 Time Warp") },
+    { id: "ezreal", name: "Ezreal", label: "Budapest Showdown 51st of 545 · post-ban", legend: "Ezreal, Prodigal Explorer", champion: "Ezreal, Prodigy", runes: { Chaos: 6, Mind: 6 },
+      bfs: ["Frozen Fortress", "Sigil of the Storm", "Vilemaw's Lair"],
+      list: L("1 Ezreal, Prodigy; 3 Bewitching Spirit; 3 Fizz, Trickster; 3 Vex, Apathetic; 2 Thousand-Tailed Watcher; 3 Bellows Breath; 3 Gust; 3 Stupefy; 1 Hard Bargain; 1 Eclipse; 2 Star-Crossed; 3 Wages of Pain; 3 Deadly Flourish; 1 Singularity; 1 Unchecked Power; 2 The List; 3 Pack of Wonders; 2 Treasure Trove") },
     { id: "settkingpin", name: "Sett (Kingpin)", label: "Stuttgart Regional 23rd of 315", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
       bfs: ["Monastery of Hirana", "Packed Amphitheater", "Valley of Idols"],
       list: L("1 Sett, Kingpin; 3 Irresistible Faefolk; 3 Pit Rookie; 3 Trifarian Captain; 3 First Mate; 3 Kinkou Initiate; 3 Fiora, Victorious; 3 Rengar, Trophy Hunter; 1 Vi, Peacekeeper; 2 Ruin Runner; 3 Punch First; 3 Showstopper; 3 Call to Glory; 3 Rampage; 3 Pillaged Armory") },
@@ -514,6 +514,7 @@ var RT = (function () {
   function dealsDamage(u) {
     if (u.stun) return false;
     if (u.c.P.noCombatDamage) return false;   // Graves, Blasting Through deals his damage on attack/defend instead
+    if (u.G && u.loc !== 'base' && u.G.units.some(function (v) { return v.ctrl !== u.ctrl && !v.dead && v.loc === u.loc && v.c.P.vilemaw && might(u) < might(v); })) return false;   // Vilemaw
     if (u.c.P.needsGearHere && u.G && !gearAtLoc(u.G, u.ctrl, u.loc)) return false;
     return true;
   }
@@ -528,6 +529,7 @@ var RT = (function () {
       if (P.freshBonus && G && g.attachTurn === G.turnNo) b += P.freshBonus;                       // Brutalizer
       if (P.levelBonus && G && G.players[u.ctrl].xp >= P.levelBonus.level) b += P.levelBonus.n;   // Soul Sword
       if (P.pairBonus && G && u.loc !== 'base' && unitsAt(G, u.loc, u.ctrl).length === 2) b += P.pairBonus;   // Hand Hammer
+      if (P.copyBest && G) { var cb = G.units.filter(function (v) { return v !== u && v.ctrl === u.ctrl && !v.dead; }).reduce(function (m2, v) { return Math.max(m2, v.c.might || 0); }, 0); b += Math.max(0, cb - (u.c.might || 0)); }   // Shady Spectacles (copies Might only)
       return s + b;
     }, 0);
   }
@@ -727,6 +729,7 @@ var RT = (function () {
   var GOLD = { name: 'Gold', type: 'Gear', supertype: 'Token', domain: ['Colorless'], energy: 0, power: 0, rich: '', plain: '', tags: [],
     P: { lines: [{ text: 'Kill this, exhaust: add 1 power of any domain (used automatically when you pay).', sim: true }], kw: {}, trig: {}, spell: [], legendActs: [], legendTrig: {}, addPower: 'any', consumed: true } };
   // Energy cost after Legion and similar reductions. from === 'hidden' means played from face down (0 energy).
+  function spellTargetsFriendly(c) { return (c.P.spell || []).some(function (e) { return e.t && (e.t.sel === 'friendly' || e.t.sel === 'any'); }); }
   function cardCost(c, accel, G, pi, from) {
     var e = c.energy || 0, pw = c.power || 0;
     if (G && c.P.costMod) e = Math.max(0, e + c.P.costMod(G, pi));
@@ -734,6 +737,9 @@ var RT = (function () {
         G.bfs.some(function (b) { return b.ctrl === pi && norm(b.c.name) === 'ornnsforge'; })) e = Math.max(0, e - 1);
     var disc = G && G.players[pi].discountNext;
     if (disc && disc.turn === G.turnNo) { e = Math.max(0, e - disc.energy); pw = Math.max(0, pw - disc.power); }
+    if (G && (c.tags || []).indexOf('Dragon') >= 0 && e > 1 && G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.c.P.dragonDiscount; })) e = Math.max(1, e - 2);   // Herald of Scales
+    if (G && c.type === 'Spell' && pw > 0 && spellTargetsFriendly(c) && G.bfs.some(function (b, i) { return bfNorm(G, i) === 'sandswepttomb' && unitsAt(G, i, pi).length; })) pw--;   // Sandswept Tomb (approx.)
+    if (from === 'trash' && c.P.trashCost) { e = c.P.trashCost.energy; pw = c.P.trashCost.power; }
     if (from === 'hidden') { e = 0; pw = 0; }
     if (accel) { e += 1; pw += 1; }
     return { energy: e, power: pw, domains: cardDomains(c) };
@@ -960,6 +966,21 @@ var RT = (function () {
     if (!(await confirm(G, pi, r.c.name, 'Discard 1 to return ' + r.c.name + ' from your trash to your hand?', (worst.c.energy || 0) <= 3))) return;
     await applyEffect(G, pi, { op: 'discard', n: 1 }, [], { srcName: r.c.name });
     p.trash.splice(p.trash.indexOf(r), 1); p.hand.push(r); log(G, r.c.name + ' returns from the trash to hand.', pi);
+  }
+  // Meticulous Restorationist / Forbidden Technique: when you play a card costing 7+ energy, they may be played from your trash.
+  async function bigCardHooks(G, pi, c) {
+    if ((c.energy || 0) < 7 || G.winner != null) return;
+    var p = G.players[pi];
+    var rs = p.trash.filter(function (x) { return x.c.P.restorer; });
+    for (var i = 0; i < rs.length; i++) {
+      if (!canPay(p, 0, 1, ['Order']) || !(await confirm(G, pi, rs[i].c.name, 'Pay 1 Order power to play ' + rs[i].c.name + ' from your trash?', true))) break;
+      pay(G, pi, 0, 1, ['Order']); p.trash.splice(p.trash.indexOf(rs[i]), 1); await castFrom(G, pi, rs[i], 0, false, rs[i].c.name);
+    }
+    var ft = p.trash.filter(function (x) { return x.c.P.forbiddenTech; })[0];
+    if (ft && canPay(p, 1, 2, ['Fury']) && unitsOf(G, pi).some(function (u) { return u.ex; }) && (await confirm(G, pi, ft.c.name, 'Pay 1 energy + 2 Fury power to play ' + ft.c.name + ' from your trash (ready a unit; then banish it)?', true))) {
+      pay(G, pi, 1, 2, ['Fury']); p.trash.splice(p.trash.indexOf(ft), 1); log(G, ft.c.name + ' is played from the trash and banished.', pi);
+      await resolveEffects(G, pi, ft.c.P.spell, { src: null, loc: null, srcName: ft.c.name });
+    }
   }
   async function effectMove(G, u, dest) {
     var pi = u.ctrl;
@@ -1192,6 +1213,87 @@ var RT = (function () {
       updateControl(G);
     },
 
+
+    // Gem Jammer: give a unit Ganking this turn.
+    gemJam: async function (G, pi, e, tg, ctx) {
+      var us = unitsOf(G, pi).filter(function (u) { return u !== ctx.src; }); if (!us.length) us = unitsOf(G, pi); if (!us.length) return;
+      var t = us.sort(function (a, b) { return (b.loc !== 'base') - (a.loc !== 'base') || might(b) - might(a); })[0];
+      t.turnKw = { turn: G.turnNo, kw: { ganking: true } }; log(G, (ctx.srcName || 'Gem Jammer') + ': ' + t.c.name + ' gains Ganking this turn.', pi);
+    },
+    // Jhin, Murderous Artist: when I move, add 1 energy and 1 power of any domain.
+    jhinAdd: async function (G, pi, e, tg, ctx) { var p = G.players[pi]; p.pool = (p.pool || 0) + 1; p.poolPower = (p.poolPower || 0) + 1; log(G, (ctx.srcName || 'Jhin') + ': add 1 energy and 1 power.', pi); },
+    // Ki Barrier: prevent the next 7 damage to a unit this turn.
+    kiBarrier: async function (G, pi, e, tg, ctx) { tg.forEach(function (u) { u.prevent = { turn: G.turnNo, n: 7 }; log(G, (ctx.srcName || 'Ki Barrier') + ': prevent the next 7 damage to ' + u.c.name + ' this turn.', pi); }); await checkDeaths(G); },
+    // Shimmering Swimmer: may kill a friendly unit or gear as an extra cost; then deal 2 to a unit.
+    swimmer: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], foes = G.units.filter(function (v) { return v.ctrl !== pi && !v.dead && !v.shrouded && v.c.P.untargetable !== 'always'; });
+      if (!foes.length) return;
+      var gold = p.gear.filter(function (g) { return g.c.supertype === 'Token'; })[0], tok = unitsOf(G, pi).filter(function (u) { return u !== ctx.src && (u.token || kwOf(u).temporary); })[0];
+      if (!gold && !tok) return;
+      if (!(await confirm(G, pi, ctx.srcName || 'Shimmering Swimmer', 'Kill ' + (gold ? gold.c.name : tok.c.name) + ' to deal 2 to a unit?', true))) return;
+      if (gold) { p.gear.splice(p.gear.indexOf(gold), 1); log(G, gold.c.name + ' is killed.', pi); } else await killUnit(G, tok);
+      var kill = foes.filter(function (v) { return might(v, 'def') - v.damage <= 2; }).sort(function (a, b) { return unitValue(b) - unitValue(a); })[0] || foes.sort(function (a, b) { return unitValue(b) - unitValue(a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName || 'Shimmering Swimmer', text: 'Deal 2 to a unit', cands: foes.map(function (v) { return v.uid; }), optional: false, auto: kill.uid });
+      var t = foes.filter(function (v) { return v.uid === id; })[0] || kill; t.damage += 2; log(G, (ctx.srcName || 'Shimmering Swimmer') + ' deals 2 to ' + t.c.name + '.', pi); await checkDeaths(G);
+    },
+    // Undertitan: give your other units +2 Might this turn.
+    undertitan: async function (G, pi, e, tg, ctx) { var o = unitsOf(G, pi).filter(function (u) { return u !== ctx.src; }); o.forEach(function (u) { u.temp += 2; }); if (o.length) log(G, (ctx.srcName || 'Undertitan') + ': your other units get +2 Might this turn.', pi); },
+    // Lacerate: choose a unit; disempower it; kill it if it has 3 Might or less.
+    lacerate: async function (G, pi, e, tg, ctx) {
+      var foes = G.units.filter(function (v) { return v.ctrl !== pi && !v.dead && !v.shrouded && v.c.P.untargetable !== 'always'; }); if (!foes.length) return;
+      var mt = function (v) { return might(v) - (v.empowered && v.c.P.empoweredMight || 0); };
+      var t = foes.filter(function (v) { return mt(v) <= 3; }).sort(function (a, b) { return unitValue(b) - unitValue(a); })[0] || foes.sort(function (a, b) { return mt(a) - mt(b); })[0];
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName || 'Lacerate', text: 'Disempower a unit, then kill it if it has 3 Might or less', cands: foes.map(function (v) { return v.uid; }), optional: false, auto: t.uid });
+      t = foes.filter(function (v) { return v.uid === id; })[0] || t;
+      if (t.empowered) { t.empowered = false; log(G, t.c.name + ' is disempowered.', pi); }
+      if (might(t) <= 3) { log(G, (ctx.srcName || 'Lacerate') + ' kills ' + t.c.name + '.', pi); await killUnit(G, t); } else log(G, t.c.name + ' has more than 3 Might and survives.', pi);
+    },
+    // Jarvan IV, Royal Heir: when I attack, you may move a unit you control to my battlefield (it joins the attack).
+    jarvanRally: async function (G, pi, e, tg, ctx) {
+      var u = ctx.src; if (!u || u.loc === 'base') return;
+      var cands = unitsOf(G, pi).filter(function (v) { return v !== u && v.loc !== u.loc && !v.dead; }); if (!cands.length) return;
+      var best = cands.sort(function (a, b) { return might(b) - might(a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: u.c.name, text: 'Move a unit you control to ' + bfName(G, u.loc) + '?', cands: cands.map(function (v) { return v.uid; }), optional: true, auto: best.uid });
+      var m = cands.filter(function (v) { return v.uid === id; })[0]; if (!m) return;
+      leaveBonus(G, m); m.movedFrom = m.loc; m.loc = u.loc; log(G, u.c.name + ': ' + m.c.name + ' moves to ' + bfName(G, u.loc) + ' and joins the attack.', pi);
+      if (G.combatAtt && G.combatAtt.indexOf(m) < 0) G.combatAtt.push(m);
+      updateControl(G);
+    },
+    // Divining Shells [Vision]: look at the top card of your deck; you may recycle it.
+    vision: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], top = p.deck[0]; if (!top) return;
+      var bad = (top.c.energy || 0) > energyAvail(p) + p.runes.length / 2 + 2;
+      if (await confirm(G, pi, ctx.srcName || 'Vision', 'Top card: ' + top.c.name + '. Recycle it?', bad)) { p.deck.push(p.deck.shift()); log(G, (ctx.srcName || 'Vision') + ': recycle the top card.', pi); }
+      else log(G, (ctx.srcName || 'Vision') + ': keep the top card.', pi);
+    },
+    // Dune Drake: when I attack, +2 Might this turn if there is a ready enemy unit here.
+    duneDrake: async function (G, pi, e, tg, ctx) { var u = ctx.src; if (u && u.loc !== 'base' && unitsAt(G, u.loc, opp(pi)).some(function (v) { return !v.ex; })) { u.temp += 2; log(G, u.c.name + ': a ready enemy is here, +2 Might this turn.', pi); } },
+    // Show of Strength: draw 1 for each of your Mighty units.
+    showStrength: async function (G, pi, e, tg, ctx) { var n = unitsOf(G, pi).filter(function (u) { return might(u) >= 5; }).length; for (var i = 0; i < n; i++) drawOne(G, pi); log(G, (ctx.srcName || 'Show of Strength') + ': draw ' + n + '.', pi); },
+    // Acceleration Gate: ready up to 4 units, gear and/or runes (AI: exhausted runes first, then units).
+    accelGate: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], left = 4, rr = p.runes.filter(function (r) { return r.ex; }).slice(0, left); rr.forEach(function (r) { r.ex = false; }); left -= rr.length;
+      var us = unitsOf(G, pi).filter(function (u) { return u.ex; }).sort(function (a, b) { return might(b) - might(a); }).slice(0, left);
+      for (var i = 0; i < us.length; i++) { us[i].ex = false; await becameReady(G, us[i]); }
+      log(G, (ctx.srcName || 'Acceleration Gate') + ': ready ' + rr.length + ' rune' + (rr.length === 1 ? '' : 's') + (us.length ? ' and ' + us.map(function (u) { return u.c.name; }).join(', ') : '') + '.', pi);
+    },
+    // Zed, Without a Sound: move me and a Shadow Clone you control to each other's locations.
+    zedSwap: async function (G, pi, e, tg, ctx) {
+      var z = ctx.src, cl = unitsOf(G, pi).filter(function (u) { return u.c.name === 'Shadow Clone' && u.loc !== z.loc; }).sort(function (a, b) { return (b.loc !== 'base') - (a.loc !== 'base'); })[0];
+      if (!z || !cl) return;
+      var a = z.loc, b = cl.loc; leaveBonus(G, z); leaveBonus(G, cl); z.movedFrom = a; cl.movedFrom = b; z.loc = b; cl.loc = a;
+      log(G, z.c.name + ' and a Shadow Clone swap places: ' + z.c.name + ' to ' + locName(G, b) + '.', pi); updateControl(G);
+      if (b !== 'base' && !z.dead) { var en = unitsAt(G, b, opp(pi)); if (en.length) await combat(G, pi, b, [z], en); else if (G.bfs[b].ctrl !== pi) await conquer(G, pi, b, [z]); }
+    },
+    // Forge of the Fluft: attach an Equipment you control to a unit you control (no Equip cost).
+    forgeAttach: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], g = p.gear.filter(function (x) { return x.c.P.equip; }).sort(function (a, b) { return (b.c.P.equipBonus || 0) - (a.c.P.equipBonus || 0); })[0], us = unitsOf(G, pi);
+      if (!g || !us.length) return;
+      var host = us.sort(function (a, b) { return (b.loc !== 'base') - (a.loc !== 'base') || might(b) - might(a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: 'Forge of the Fluft', text: 'Attach ' + g.c.name + ' to which unit?', cands: us.map(function (u) { return u.uid; }), optional: false, auto: host.uid });
+      host = us.filter(function (u) { return u.uid === id; })[0] || host;
+      p.gear.splice(p.gear.indexOf(g), 1); host.equips.push(g); g.attachTurn = G.turnNo; log(G, 'Forge of the Fluft: ' + g.c.name + ' is attached to ' + host.c.name + '.', pi);
+    },
     // The Ruination: kill all units.
     ruination: async function (G, pi, e, tg, ctx) {
       var all = G.units.filter(function (u) { return !u.dead; }); log(G, (ctx.srcName || 'The Ruination') + ': kill all units.', pi);
@@ -1563,6 +1665,19 @@ var RT = (function () {
     adaptKill: function () { return 0.5; },
     lastBreath: function (G, pi) { return G.units.some(function (v) { return v.ctrl !== pi && v.loc !== 'base' && !v.dead; }) ? 3 : 0.5; },
     windGhosts: function (G, pi) { var en = G.units.filter(function (v) { return v.ctrl !== pi && v.loc !== 'base' && !v.dead; }); return en.length ? Math.min(6, Math.max.apply(null, en.map(unitValue))) : -2; },
+    gemJam: function () { return 0.8; },
+    jhinAdd: function () { return 1.5; },
+    kiBarrier: function (G, pi) { return G.showdownAt != null || G.active !== pi ? 2 : 0.2; },
+    swimmer: function () { return 1; },
+    undertitan: function (G, pi) { return unitsOf(G, pi).filter(function (u) { return u.loc !== 'base'; }).length * 1.2; },
+    lacerate: function (G, pi) { return G.units.some(function (v) { return v.ctrl !== pi && !v.dead && might(v) <= 3; }) ? 3 : -1; },
+    jarvanRally: function () { return 1.5; },
+    vision: function () { return 0.4; },
+    duneDrake: function () { return 1; },
+    showStrength: function (G, pi) { return unitsOf(G, pi).filter(function (u) { return might(u) >= 5; }).length * 1.5 - 0.5; },
+    accelGate: function (G, pi) { return Math.min(4, G.players[pi].runes.filter(function (r) { return r.ex; }).length) * 0.9; },
+    zedSwap: function (G, pi) { return G.active === pi && unitsOf(G, pi).some(function (u) { return u.c.name === 'Shadow Clone' && u.loc !== 'base'; }) ? 2 : 0; },
+    forgeAttach: function (G, pi) { return G.players[pi].gear.some(function (g) { return g.c.P.equip; }) ? 2.5 : 0; },
     ruination: function (G, pi) { return G.units.reduce(function (s2, v) { return v.dead ? s2 : s2 + (v.ctrl === pi ? -1 : 1) * unitValue(v); }, 0) - 2; },
     ahriShrink: function () { return 1; },
     chakram: function (G, pi) { return G.units.some(function (v) { return v.ctrl === pi && v.loc !== 'base'; }) ? 1 : 0; },
@@ -1676,6 +1791,31 @@ var RT = (function () {
     mysticreversal: { sim: 'all', counter: {} },   // "gain control of a spell": simulated as a counter (the stolen spell's effect is not replayed)
     lastbreath: { sim: 'all', effs: [{ op: 'lastBreath' }] },
     windandghosts: { sim: 'all', effs: [{ op: 'windGhosts' }] },
+    // Budapest/Manila lists (Dec 2026 recheck)
+    jhinmurderousartist: { sim: 'all', moveFx: [{ op: 'jhinAdd' }] },
+    vilemaw: { sim: 'all', vilemaw: true },
+    gemjammer: { sim: 'all', play: [{ op: 'gemJam' }] },
+    sandswepttomb: { sim: 'all' },   // in cardCost (approximate: any spell that can choose a friendly unit, while you have a unit there)
+    forgeofthefluft: { sim: 'all' },   // in legendActs
+    kibarrier: { sim: 'all', effs: [{ op: 'kiBarrier', t: T('friendly') }] },
+    shimmeringswimmer: { sim: 'all', play: [{ op: 'swimmer' }] },
+    undertitan: { sim: 'all', play: [{ op: 'undertitan' }], revealEnergy: 2 },
+    lacerate: { sim: [0], effs: [{ op: 'lacerate' }] },
+    meticulousrestorationist: { sim: 'all', restorer: true },
+    undyinglegion: { sim: 'all', trashCost: { energy: 3, power: 1 } },
+    jarvanivroyalheir: { sim: 'all', attackFx: [{ op: 'jarvanRally' }] },
+    forbiddentechnique: { sim: 'all', forbiddenTech: true },
+    diviningshells: { sim: 'all', gearPlayFx: [{ op: 'vision' }], gearActs: [{ label: 'Kill this, exhaust: give a unit +2 Might this turn', timing: 'reaction', killSelf: true, effs: [{ op: 'might', n: 2, t: T('friendly', 'bf') }],
+      req: function (G, pi) { return G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.loc !== 'base'; }) ? null : 'Needs a friendly unit at a battlefield.'; } }] },
+    shadyspectacles: { sim: 'all', copyBest: true },
+    heraldofscales: { sim: 'all', dragonDiscount: true },
+    dunedrake: { sim: 'all', attackFx: [{ op: 'duneDrake' }] },
+    gentlegemdragon: { sim: 'all', gemDragon: true },
+    showofstrength: { sim: 'all', effs: [{ op: 'showStrength' }] },
+    accelerationgate: { sim: 'all', effs: [{ op: 'accelGate' }] },
+    energyconduit: { sim: 'all', addEnergy: true },
+    zedwithoutasound: { sim: 'all', unitAct: { label: '1 energy + 1 Chaos power: swap with a Shadow Clone', energy: 1, power: 1, domain: 'Chaos', exhaust: false, effs: [{ op: 'zedSwap' }],
+      req: function (G, u) { return G.units.some(function (v) { return v.ctrl === u.ctrl && v.c.name === 'Shadow Clone' && v.loc !== u.loc; }) ? null : 'Needs a Shadow Clone elsewhere.'; } } },
     // Lux
     luxcrownguard: { sim: 'all', spellEnergy: true },
     dragunder: { sim: 'all' },   // the "2 less from anywhere other than hand" discount is not used (it is only ever played from hand here)
@@ -1774,6 +1914,7 @@ var RT = (function () {
     if (sc.moveFx) (c.P.trig.move = c.P.trig.move || []).push({ effs: sc.moveFx });
     if (sc.dianaPredict) c.P.dianaPredict = true;
     if (sc.spellEnergy) c.P.spellEnergy = true;
+    ['vilemaw', 'revealEnergy', 'restorer', 'trashCost', 'forbiddenTech', 'copyBest', 'dragonDiscount', 'gemDragon', 'addEnergy'].forEach(function (k) { if (sc[k] != null) c.P[k] = sc[k]; });
     if (sc.onDiscard) c.P.onDiscard = true;
     if (sc.rocket) c.P.rocket = true;
     if (sc.kw) Object.assign(c.P.kw, sc.kw);
@@ -2079,6 +2220,9 @@ var RT = (function () {
   // A unit was just played: Vex stuns it, Star Spring may send another unit home.
   async function unitEntered(G, pi, u, from) {
     var pp = G.players[pi], dm = cardDomains(u.c);
+    if ((u.c.tags || []).indexOf('Dragon') >= 0) G.units.filter(function (v) { return v.ctrl === pi && !v.dead && v.c.P.gemDragon; }).forEach(function (v) {   // Gentle Gemdragon
+      var rr = pp.runes.filter(function (r) { return r.ex; }).slice(0, 2); rr.forEach(function (r) { r.ex = false; }); if (rr.length) log(G, v.c.name + ': ready ' + rr.length + ' rune' + (rr.length > 1 ? 's' : '') + '.', pi);
+    });
     // Rek'Sai, Breacher: friendly units played from anywhere other than a hand have Accelerate.
     if (from !== 'hand' && u.ex && !u.token && G.units.some(function (b) { return b.ctrl === pi && b.c.P.grantAccelerate; }) && canPay(pp, 1, 1, dm) &&
         (await confirm(G, pi, "Rek'Sai, Breacher", u.c.name + ' has Accelerate: pay 1 energy + 1 ' + dm.join('/') + ' power to have it enter ready?', true))) {
@@ -2187,6 +2331,7 @@ var RT = (function () {
     var p = G.players[pi], top = p.deck.splice(0, n);
     if (!top.length) return;
     log(G, title + ': revealed ' + top.map(function (x) { return x.c.name; }).join(', ') + '.', pi);
+    top.forEach(function (x) { if (x.c.P.revealEnergy) { p.pool = (p.pool || 0) + x.c.P.revealEnergy; log(G, x.c.name + ' is revealed: add ' + x.c.P.revealEnergy + ' energy.', pi); } });
     var playable = top.filter(function (x) {
       var c = x.c; if (c.type === 'Battlefield' || c.type === 'Legend' || c.P.counter) return false;
       return canPay(p, Math.max(0, (c.energy || 0) - reduce), c.power || 0, cardDomains(c));
@@ -3031,7 +3176,7 @@ var RT = (function () {
   async function checkDeaths(G) {
     await flushPending(G);
     for (var guard = 0; guard < 50; guard++) {
-      var dying = G.units.filter(function (u) { return u.damage > 0 && (u.damage >= might(u) || u.lethal || G.decreeTurn === G.turnNo); });
+      var dying = G.units.filter(function (u) { var dm = u.damage - (u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0); return dm > 0 && (dm >= might(u) || u.lethal || G.decreeTurn === G.turnNo); });
       if (!dying.length) break;
       for (var i = 0; i < dying.length; i++) { if (dying[i].dead || G.units.indexOf(dying[i]) < 0) continue; log(G, dying[i].c.name + ' dies.', dying[i].ctrl); await killUnit(G, dying[i]); }
     }
@@ -3293,6 +3438,7 @@ var RT = (function () {
     for (var i = 0; i < p.hand.length; i++) if (p.hand[i].iid === iid) return { card: p.hand[i], from: 'hand', idx: i };
     if (p.champion && p.champion.iid === iid) return { card: p.champion, from: 'champion' };
     for (var j = 0; j < p.hidden.length; j++) if (p.hidden[j].card.iid === iid) return { card: p.hidden[j].card, from: 'hidden', loc: p.hidden[j].loc, h: p.hidden[j] };
+    for (var t = 0; t < p.trash.length; t++) if (p.trash[t].iid === iid && p.trash[t].c.P.trashCost) return { card: p.trash[t], from: 'trash' };   // [Legion]: play from the trash
     return null;
   }
   function playEffects(c) {
@@ -3361,7 +3507,13 @@ var RT = (function () {
     if (k == null) return;
     opts2[k].fn(); log(G, src.c.name + ' readies ' + opts2[k].label + '.', pi);
   }
-  function legendActs(G, pi) { var L = G.players[pi].legend; return (L.c && L.c.P.legendActs) || []; }
+  var FORGE_ACT = { label: 'Forge of the Fluft: exhaust, attach an Equipment you control to a unit you control', energy: 0, exhaust: true, timing: null, effs: [{ op: 'forgeAttach' }],
+    req: function (G, pi) { return G.players[pi].gear.some(function (g) { return g.c.P.equip; }) && unitsOf(G, pi).length ? null : 'Needs an unattached Equipment and a unit.'; } };
+  function legendActs(G, pi) {
+    var L = G.players[pi].legend, a = (L.c && L.c.P.legendActs) || [];
+    if (G.bfs.some(function (b, i) { return b.ctrl === pi && bfNorm(G, i) === 'forgeofthefluft'; })) a = a.concat([FORGE_ACT]);
+    return a;
+  }
   // Yasuo's legend: best unit at base to move onto a battlefield it takes or wins (only on your own turn, outside a showdown).
   function yasuoPlan(G, pi) {
     if (G.active !== pi || G.showdownAt != null) return null;
@@ -3422,7 +3574,9 @@ var RT = (function () {
     var extraAny = extraAnyPower(G, pi, c, opts);
     payAnyPower(G, pi, extraAny, 'extra cost'); p.payingSpell = false;
     if (p.discountNext && p.discountNext.turn === G.turnNo) { p.discountNext = null; log(G, 'Astral Heron discount used on ' + c.name + '.', pi); }
+    await bigCardHooks(G, pi, c);
     if (f.from === 'hand') p.hand.splice(p.hand.indexOf(card), 1);
+    else if (f.from === 'trash') { p.trash.splice(p.trash.indexOf(card), 1); log(G, c.name + ' is played from the trash (Legion).', pi); }
     else if (f.from === 'hidden') {
       p.hidden.splice(p.hidden.indexOf(f.h), 1); log(G, p.name + ' reveal' + (pi === 0 ? '' : 's') + ' a hidden card at ' + bfName(G, f.loc) + ': ' + c.name + '.', pi);
       unitsOf(G, pi).filter(function (u) { return u.c.P.hiddenPlayMight; }).forEach(function (u) { u.temp += 2; log(G, u.c.name + ' gets +2 Might this turn.', pi); });
@@ -3620,7 +3774,7 @@ var RT = (function () {
     }
   }
   // Cards worth mentioning as a missed showdown play: units (Ambush/hidden) or spells that change a fight.
-  var FIGHT_OPS = { might: 1, assault: 1, stun: 1, deal: 1, kill: 1, tobase: 1, tohand: 1, dread: 1, swapIt: 1, fight: 1, engarde: 1, shroud: 1, buff: 1, multiDeal: 1, dealAllBf: 1 };
+  var FIGHT_OPS = { kiBarrier: 1, might: 1, assault: 1, stun: 1, deal: 1, kill: 1, tobase: 1, tohand: 1, dread: 1, swapIt: 1, fight: 1, engarde: 1, shroud: 1, buff: 1, multiDeal: 1, dealAllBf: 1 };
   function combatRelevant(c) {
     if (c.type === 'Unit') return true;
     return (c.P.spell || []).some(function (e) { return FIGHT_OPS[e.op] && !(e.op === 'might' && e.n < 0 && e.t && e.t.sel === 'friendly'); });
@@ -3633,6 +3787,7 @@ var RT = (function () {
     log(G, '⚔ Combat at ' + bfName(G, bi) + ': ' + attackers.map(function (u) { return u.c.name; }).join(', ') + ' vs ' + defenders.map(function (u) { return u.c.name; }).join(', ') + '.', pi);
     var bn = norm(G.bfs[bi].c.name);
     if (bn === 'thresholdofthegray') { A.pool = (A.pool || 0) + 1; D.pool = (D.pool || 0) + 1; log(G, 'Threshold of the Gray: both players add 1 energy.', pi); }
+    G.combatAtt = attackers;
     for (i = 0; i < attackers.length; i++) {
       await fireUnit(G, attackers[i], 'attack');
       var dz = kwOf(attackers[i]).disarm;
@@ -4335,7 +4490,7 @@ var RT = (function () {
       keys: ['Lillia - Fae Fawn', 'Irelia - Fervent', 'Sprite Fountain', 'Smoke and Mirrors', 'Frigid Jewel', 'Ravenbloom Student'],
       tips: ['Move Lillia every turn: she leaves a Sprite behind.', 'The legend costs 1 less per Temporary unit: use it when you already have Sprites.', 'Sprites die at the start of your turn: attack with them first.'],
       ai: { key: { 'Lillia - Fae Fawn': 3, 'Irelia - Fervent': 3, 'Sprite Fountain': 2, 'Frigid Jewel': 1.5 }, attack: 'aggro', reserve: 1, hideEager: true, moveDraw: true } },
-    khazix: { style: 'Tempo / XP', source: 'riftwatch.gg (CCS $50k Invitational 11th, Sam Suied)',
+    khazix: { style: 'Tempo / XP', source: "riftwatch.gg (Budapest Showdown 37th, YBE dwdr)",
       plan: 'Body/Chaos tempo: win combats for XP (Kha\'Zix, Mutating Horror gains 2 XP and +2 Might against a lone enemy), spend XP on buffs or to rescue an exhausted unit. Void Assault moves your unit in and an enemy out to steal a battlefield; Punch First, Vex and Rengar push damage.',
       keys: ['Kha\'Zix - Mutating Horror', 'Void Assault', 'Punch First', 'Vex - Apathetic', 'Rengar - Trophy Hunter', 'The Good Stuff'],
       tips: ['Attack lone enemy units with Kha\'Zix for +2 Might and 2 XP.', 'Void Assault: move a unit onto a battlefield and send its lone defender home.', 'Spend 1 XP to buff a unit before a fight.'],
@@ -4355,12 +4510,12 @@ var RT = (function () {
       keys: ['Pack of Wonders', 'Treasure Trove', 'Rift Herald', 'Baron Nashor', 'Mordekaiser - Dominating', 'Tideturner'],
       tips: ['Kill Treasure Trove with Pack of Wonders or its own ability for a card and a rune.', 'Return Tideturner or Trifarian Captain with Pack of Wonders to replay its play effect.', 'Baron Nashor can\'t be chosen by enemy spells: land it once you have 10 energy.'],
       ai: { key: { 'Pack of Wonders': 2, 'Treasure Trove': 2, 'Rift Herald': 2, 'Baron Nashor': 3, 'Mordekaiser - Dominating': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
-    leblanc: { style: 'Deathknell synergy', source: 'riftbound.gg/leblanc-deceiver-guide',
+    leblanc: { style: 'Deathknell synergy', source: "riftwatch.gg (Manila Showdown 15th, MtyAlley Angelo)",
       plan: 'Build around Deathknell: units that give value when they die. LeBlanc - Fragmented and Karthus (Deathknells trigger twice) are the engine; Baited Hook kills your own unit to pull a bigger one from the deck. Snowball the mid-game or out-value the opponent.',
       keys: ['Karthus - Eternal', 'LeBlanc - Fragmented', 'Baited Hook', 'Mirror Image', 'Ruined Rex', 'Glasc Mixologist'],
       tips: ['Get Karthus on the board before your big Deathknell units die.', 'Use Baited Hook on a unit whose Deathknell you want anyway.', 'Mirror Image can copy an enemy unit to fight the original.'],
       ai: { key: { 'Karthus - Eternal': 3, 'Ruined Rex': 1, 'Glasc Mixologist': 1 }, attack: 'aggro', reserve: 0, reinforce: true } },
-    rengar: { style: 'Aggro', source: 'riftbound.gg/rengar-pridestalker-guide',
+    rengar: { style: 'Aggro', source: "riftwatch.gg (Manila Showdown 10th, Justin Cu)",
       plan: 'Seize the lead early and never give it back. Win the first showdowns with cheap units like Inferna (3 Might when attacking) and Irresistible Faefolk (drags a defender in), use Ambush to hide how much Might you really have, and keep drawing with Kai\'Sa, Kinkou Initiate and Nidalee.',
       keys: ['Inferna', 'Irresistible Faefolk', 'Pit Rookie', 'Kai\'Sa, Survivor', 'Punch First', 'Rengar, Trophy Hunter'],
       tips: ['Attack every turn early — Rengar has few comeback tools.', 'Play a unit before attacking: the legend gives +1 Might.', 'Hold Ambush units to surprise a defender or an attacker.'],
@@ -4370,56 +4525,56 @@ var RT = (function () {
       keys: ['Irelia, Fervent', 'Stellacorn Herder', 'Tideturner', 'Discipline', 'Defy', 'Zhonya\'s Hourglass'],
       tips: ['Keep 1–2 runes open for Defy or Discipline once your key units are out.', 'Move Stellacorn Herder back and forth to keep drawing.', 'Target your own exhausted units with spells to ready them through the legend.'],
       ai: { key: { 'Irelia, Fervent': 3, 'Tideturner': 1 }, attack: 'safe', reserve: 2, moveDraw: true, reinforce: true } },
-    akali: { style: 'Value / protect', source: 'riftbound.gg/akali-rogue-assassin-guide',
-      plan: 'Draw cards and keep key units alive. Use Shuriken Flip early so you don\'t fall behind, then land Stellacorn Herder and Irelia, Fervent when they\'re safe (bigger lists add Astral Heron to hold a battlefield). Defy, Discipline and Zhonya\'s Hourglass protect them; every removal they eat puts you further ahead.',
-      keys: ['Stellacorn Herder', 'Irelia, Fervent', 'Shuriken Flip', 'Discipline', 'Defy', 'Zhonya\'s Hourglass'],
-      tips: ['Don\'t fall behind on board early — Shuriken Flip is your catch-up tool.', 'Keep runes up to protect your must-remove units.', 'Akali\'s legend can pull a unit out of a losing showdown.'],
-      ai: { key: { 'Irelia, Fervent': 2, 'Shuriken Flip': 1.5 }, attack: 'normal', reserve: 2, moveDraw: true, reinforce: true } },
-    jayce: { style: 'Ramp / big threats', source: 'riftbound.gg/jayce-defender-of-tomorrow-guide',
-      plan: 'Ramp and draw, then cheat big units into play. Dazzling Aurora (end of turn: play the top unit of your deck for free) and Promising Future put Elder Dragon on the board early to take a battlefield. Gutter Palace is a backup win condition in long games.',
-      keys: ['Dazzling Aurora', 'Promising Future', 'Elder Dragon', 'Catalyst of Aeons', 'Mobilize', 'Platewyrm Egg'],
-      tips: ['Ramp with Mobilize and Catalyst of Aeons early.', 'Land Dazzling Aurora as soon as you can — it wins long games.', 'Elder Dragon\'s damage kills anything it touches; aim it at their best units.'],
-      ai: { key: { 'Promising Future': 3, 'Elder Dragon': 3, 'Catalyst of Aeons': 2, 'Mobilize': 1.5, 'Platewyrm Egg': 1.5 }, attack: 'normal', reserve: 0, reinforce: true } },
+    akali: { style: 'Value / protect', source: "riftwatch.gg (Manila Showdown 6th, lovestorm)",
+      plan: "Calm/Fury midrange: Kai'Sa, Jhin and Ferrous Forerunner pressure early, Shuriken Flip and Falling Star clear blockers, and Defy, Discipline and Guardian Angel keep Akali and Jhin alive. Vilemaw ambushes in late; Long Swords make every unit a threat.",
+      keys: ["Akali - Deadly Weapon", "Jhin - Murderous Artist", "Kai'Sa - Survivor", "Shuriken Flip", "Falling Star", "Vilemaw"],
+      tips: ["Don't fall behind on board early: Shuriken Flip and Falling Star are your catch-up tools.", "Jhin adds energy and power every time he moves: move him every turn.", "Akali's legend can pull a unit out of a losing showdown."],
+      ai: { key: {"Jhin - Murderous Artist": 2, "Kai'Sa - Survivor": 1.5, "Shuriken Flip": 1.5, "Vilemaw": 1.5}, attack: 'normal', reserve: 2, moveDraw: true, reinforce: true } },
+    jayce: { style: 'Ramp / big threats', source: "riftwatch.gg (Budapest Showdown 26th, JSTR kanister)",
+      plan: "Body/Mind dragon ramp: Herald of Scales makes Dragons 2 cheaper, Gentle Gemdragon readies 2 runes for every Dragon you play, and Catalyst of Aeons, Platewyrm Egg, Energy Conduit and Acceleration Gate ramp into Elder Dragon and The Empyrean. Temporal Breach takes extra turns once the board is yours.",
+      keys: ["Herald of Scales", "Gentle Gemdragon", "Elder Dragon", "Catalyst of Aeons", "Acceleration Gate", "Platewyrm Egg"],
+      tips: ["Play Herald of Scales before your Dragons: they cost 2 less.", "Every Dragon you play readies 2 runes while Gentle Gemdragon is out.", "Acceleration Gate readies 4 runes: it's a big ramp turn."],
+      ai: { key: {"Herald of Scales": 2.5, "Gentle Gemdragon": 2.5, "Elder Dragon": 3, "Catalyst of Aeons": 2, "Platewyrm Egg": 1.5}, attack: 'normal', reserve: 0, reinforce: true } },
     masteryi: { style: 'Hold with a lone defender', source: 'riftbound.gg/master-yi-wuju-bladesman-guide',
       plan: 'Seize a battlefield early and hold it with a single unit: Master Yi gives a lone defender +2 Might, so cheap units like Lonely Poro and Scuttle Crab beat early attackers. The opponent either lets you score, or spends cards to break through. Then develop bigger threats like Ruin Runner and retake battlefields.',
       keys: ['Master Yi - Tempered', 'Lonely Poro', 'Scuttle Crab', 'Ruin Runner', 'Charm', 'Punch First'],
       tips: ['Defend each battlefield with exactly one unit to get the +2.', 'Play a 2-cost unit on turn 2 every game.', 'Charm can drag a unit into your defender or pull a defender away.'],
       ai: { key: { 'Master Yi - Tempered': 2, 'Ruin Runner': 2, 'Lonely Poro': 1, 'Scuttle Crab': 1 }, attack: 'normal', reserve: 1, holdLone: true } },
-    azir: { style: 'Equipment → Sand Soldiers', source: 'riftbound.gg/azir-emperor-of-the-sands-guide',
+    azir: { style: 'Equipment → Sand Soldiers', source: "riftwatch.gg (Budapest Showdown 34th, Patrizio Spadoni)",
       plan: 'Play cheap Equipment every turn so Azir\'s legend can make a Sand Soldier, and build a wide board while controlling the opponent with stuns and removal (Back Off, Hidden Blade). Late game, Arise! makes a Sand Soldier per Equipment, two of them ready to conquer immediately.',
       keys: ['Arise!', 'Guards!', 'Back Off', 'Hidden Blade', 'Discipline', 'Defy'],
       tips: ['Play an Equipment every turn, then use the legend for a Sand Soldier.', 'Save Arise! for when you control many Equipment.', 'Stun the attacker that threatens your Sand Soldiers.'],
       ai: { key: { 'Arise!': 3, 'Back Off': 1, 'Hidden Blade': 1 }, attack: 'normal', reserve: 1, equipAlways: true, reinforce: true } },
-    vex: { style: 'Hold / control', source: 'riftbound.gg/vex-gloomist-guide',
-      plan: 'Get set on a battlefield and control whatever the opponent sends at it. Vex, Apathetic stuns units played while she\'s on a battlefield; Astral Heron makes your support cards cheap. Use Back Off, Switcheroo and Star-Crossed on big attackers, and Boots of Swiftness or Ride The Wind to threaten the other battlefield.',
-      keys: ['Vex - Apathetic', 'Astral Heron', 'Steel Paws', 'Back Off', 'Switcheroo', 'Star-Crossed'],
-      tips: ['Holding draws a card each turn through the legend — keep units on your battlefield.', 'Get Vex, Apathetic onto a battlefield early.', 'Stun or bounce big attackers instead of trading.'],
-      ai: { key: { 'Vex - Apathetic': 3, 'Astral Heron': 2, 'Back Off': 1 }, attack: 'safe', reserve: 2, reinforce: true } },
-    reksai: { style: 'Aggro tokens', source: 'riftbound.gg tier list (heading to Radiance)',
+    vex: { style: 'Hold / control', source: "riftwatch.gg (Manila Showdown 5th, Arcturus Gabriel Mendenilla)",
+      plan: "Calm/Chaos hold control: get set on a battlefield and control what the opponent sends at it. Vex, Apathetic stuns units played while she's on a battlefield; Astral Heron and Sneaky Deckhand make support cheap; Tornado Warrior and Steel Paws hold the line. Back Off, Switcheroo, Defy and Discipline handle attacks; Guardian Angel keeps key units alive.",
+      keys: ["Vex - Apathetic", "Astral Heron", "Tornado Warrior", "Steel Paws", "Back Off", "Switcheroo"],
+      tips: ["Holding draws a card each turn through the legend: keep units on your battlefield.", "Get Vex, Apathetic onto a battlefield early.", "Stun or bounce big attackers instead of trading."],
+      ai: { key: {"Vex - Apathetic": 3, "Astral Heron": 2, "Tornado Warrior": 1.5, "Back Off": 1}, attack: 'safe', reserve: 2, reinforce: true } },
+    reksai: { style: 'Aggro tokens', source: "riftwatch.gg (Manila Showdown 28th, TD YouJulzz)",
       plan: 'A proactive deck that plays on its own turn: flood the board with tokens (Noxian Emissary, Forge of the Future), remove blockers cheaply (Cull the Weak, Imperial Decree), and conquer — Rek\'Sai\'s legend plays cards off the top of your deck every time you conquer. Strong when the opponent can\'t remove the tokens; predictable otherwise.',
       keys: ['Noxian Emissary', 'Forge of the Future', 'Void Rush', 'Cleave', 'Blood Rush', 'Rek\'Sai - Breacher'],
       tips: ['Conquer every turn you can — the legend refunds you in cards.', 'Assault spells (Cleave, Blood Rush) turn small tokens into attackers.', 'Cull the Weak is great when you have tokens and they don\'t.'],
       ai: { key: { 'Noxian Emissary': 1.5, 'Forge of the Future': 1.5, 'Void Rush': 2, 'Rek\'Sai - Breacher': 1.5 }, attack: 'aggro', reserve: 0, conquerReserve: 3 } },
-    riven: { style: 'Hold / exhaust synergy', source: 'riftbound.gg/riven-the-exile-guide',
-      plan: 'Units you play to battlefields you control enter ready, and Riven\'s cards reward exhausting your own units (Riven, Broken Blade buffs, stuns or readies itself; Reckless Innovator makes Gold or draws). Settle on one battlefield, stun attackers, and use Blade of the Exile (Ganking) or Charm to threaten the other.',
-      keys: ['Riven - Broken Blade', 'Blade of the Exile', 'Reckless Innovator', 'Astral Heron', 'Stellacorn Herder', 'Blitzcrank - Impassive'],
-      tips: ['Hold one battlefield and stun whatever attacks it.', 'Equip Blade of the Exile to Riven for +3 Might and Ganking.', 'Moving Stellacorn Herder draws a card each time.'],
-      ai: { key: { 'Blade of the Exile': 2, 'Astral Heron': 2, 'Reckless Innovator': 1 }, attack: 'normal', reserve: 1, moveDraw: true, reinforce: true } },
-    evelynn: { style: 'Hidden cards', source: 'riftbound.gg/evelynn-agonys-embrace-guide',
-      plan: 'Hide cards on battlefields you hold and reveal them on your own turn: Evelynn\'s legend draws a card the first time each turn you play from face down. The opponent either attacks into a battlefield full of surprises or lets you hold and grow. Gold tokens (Pyke, Treasure Hunter, Gutter Guardian) pay for hiding.',
-      keys: ['Evelynn - Entrancing', 'Pyke - Returned', 'Switcheroo', 'Gutter Guardian', 'Hold \'Em', 'Edge of Night'],
-      tips: ['Hide a card every turn you can afford it.', 'Reveal hidden cards on your turn to draw from the legend.', 'Keep a hidden Switcheroo where the opponent wants to attack.'],
-      ai: { key: { 'Evelynn - Entrancing': 1.5, 'Pyke - Returned': 1.5, 'Gutter Guardian': 1 }, attack: 'normal', reserve: 1, hideEager: true, reinforce: true } },
-    mordekaiser: { style: 'Brute force', source: 'riftbound.gg/mordekaiser-iron-revenant-guide',
-      plan: 'Win through big units. Mordekaiser\'s legend banishes units or gear from your trash to pay power for more units, so trade early units freely. Trifarian Captain and Spectral Matron dig and recur; Mordekaiser, Dominating and Brynhir Thundersong are the finishers.',
-      keys: ['Mordekaiser - Dominating', 'Brynhir Thundersong', 'Trifarian Captain', 'Spectral Matron', 'Realm of Death', 'Vanguard Captain'],
-      tips: ['Trade early units — they fuel the legend\'s power later.', 'Play Brynhir Thundersong before a big attack so they can\'t respond.', 'Mordekaiser, Dominating can discard to kill their best unit.'],
-      ai: { key: { 'Mordekaiser - Dominating': 3, 'Trifarian Captain': 1.5, 'Spectral Matron': 1.5 }, attack: 'aggro', reserve: 0 } },
-    orianna: { style: 'Gear into units', source: 'riftbound.gg/orianna-lady-of-clockwork-guide',
-      plan: 'Play strong gear and turn the biggest one into a unit each turn with Orianna\'s legend (Might = its Energy cost). Orianna, Exquisite only deals damage with a gear nearby, so keep gear on her battlefield. Protect your gear from removal and hold a battlefield.',
-      keys: ['The Ball', 'Hunting Blind', 'Resplendent Rostrum', 'Orianna - Exquisite', 'Command: Attack', 'Frigid Jewel'],
-      tips: ['Turn your most expensive gear into a unit each turn.', 'Deploy The Ball or Hunting Blind where Orianna, Exquisite fights.', 'Expect gear removal — keep a counter if you can.'],
-      ai: { key: { 'The Ball': 2.5, 'Hunting Blind': 2, 'Resplendent Rostrum': 2, 'Orianna - Exquisite': 1.5 }, attack: 'safe', reserve: 1, reinforce: true } },
+    riven: { style: 'Hold / exhaust synergy', source: "riftwatch.gg (Manila Showdown 4th, Rey Andrian Perez)",
+      plan: "Calm/Chaos: units you play to battlefields you control enter ready, and Riven's cards reward exhausting your own units (Reckless Innovator makes Gold or draws). Hold a battlefield with Astral Heron and Blitzcrank, protect it with Defy, Discipline and Rebuke, and use Blade of the Exile (Ganking); Forge of the Fluft lets the legend attach it for free.",
+      keys: ["Riven - Deserter", "Blade of the Exile", "Reckless Innovator", "Astral Heron", "Blitzcrank - Impassive", "Baron Nashor"],
+      tips: ["Hold one battlefield and protect it.", "Equip Blade of the Exile for +Might and Ganking; with Forge of the Fluft the legend attaches it for free.", "Astral Heron makes your next support card cheaper."],
+      ai: { key: {"Blade of the Exile": 2, "Astral Heron": 2, "Reckless Innovator": 1, "Baron Nashor": 1.5}, attack: 'normal', reserve: 1, moveDraw: true, reinforce: true } },
+    evelynn: { style: 'Hidden cards', source: "riftwatch.gg (Manila Showdown 1st, Andre Ryan See)",
+      plan: "Body/Chaos hidden cards: hide cards at battlefields you hold and reveal them on your own turn (Evelynn's legend draws the first time each turn you play from face down). Gutter Guardian and Pyke, Returned make Gold to pay for hiding; Rengar, Trophy Hunter, Vex and K'Sante pressure the board, and Hold 'Em, Switcheroo and Star-Crossed blow out attacks.",
+      keys: ["Evelynn - Entrancing", "Pyke - Returned", "Rengar - Trophy Hunter", "Gutter Guardian", "Hold 'Em", "Switcheroo"],
+      tips: ["Hide a card every turn you can afford it.", "Reveal hidden cards on your turn to draw from the legend.", "Keep a hidden Switcheroo or Hold 'Em where the opponent wants to attack."],
+      ai: { key: {"Evelynn - Entrancing": 1.5, "Pyke - Returned": 1.5, "Rengar - Trophy Hunter": 1.5, "Gutter Guardian": 1}, attack: 'normal', reserve: 1, hideEager: true, reinforce: true } },
+    mordekaiser: { style: 'Brute force', source: "riftwatch.gg (Budapest Showdown 18th, Papagathangelou Michail)",
+      plan: "Fury/Order big units: Mordekaiser's legend banishes units or gear from your trash to pay power, so trade early units freely. Trifarian Captain and Honest Broker dig; Jarvan IV, Harnessed Dragon and Rift Herald hit hard; Forbidden Technique and Meticulous Restorationist come back from the trash whenever you play a 7+ cost card. Mordekaiser, Dominating finishes.",
+      keys: ["Mordekaiser - Dominating", "Jarvan IV - Royal Heir", "Trifarian Captain", "Harnessed Dragon", "Realm of Death", "Rift Herald"],
+      tips: ["Trade early units: they fuel the legend's power later.", "Playing a 7+ cost card lets Meticulous Restorationist and Forbidden Technique come back from the trash.", "Jarvan IV pulls another unit into his attack."],
+      ai: { key: {"Mordekaiser - Dominating": 3, "Jarvan IV - Royal Heir": 2, "Trifarian Captain": 1.5, "Harnessed Dragon": 1.5}, attack: 'aggro', reserve: 0 } },
+    orianna: { style: 'Gear into units', source: "riftwatch.gg (Manila Showdown 51st, AKB HAVATITE)",
+      plan: "Calm/Mind gear into units: play strong gear (The Ball, Frigid Jewel, Brutalizer) and turn the biggest one into a unit each turn with Orianna's legend. Orianna, Exquisite only deals damage with a gear nearby, so keep gear on her battlefield. Defy, Discipline and Stupefy protect the board; Irelia and Thousand-Tailed Watcher add threats.",
+      keys: ["The Ball", "Frigid Jewel", "Orianna - Exquisite", "Brutalizer", "Irelia - Fervent", "Consult the Past"],
+      tips: ["Turn your most expensive gear into a unit each turn.", "Keep a gear at Orianna, Exquisite's battlefield so she deals damage.", "Expect gear removal: keep Defy up if you can."],
+      ai: { key: {"The Ball": 2.5, "Frigid Jewel": 2, "Orianna - Exquisite": 1.5, "Irelia - Fervent": 1.5}, attack: 'safe', reserve: 1, reinforce: true } },
     seraphine: { style: 'Token swarm', source: 'riftbound.gg/seraphine-starry-eyed-songstress-guide',
       plan: 'Flood the board with Recruit tokens and exhaust three units at once to trigger Seraphine: her legend makes a spell cost 2 less, and Seraphine, Inspiring draws when you exhaust three. Raucous Anthem is the finisher; Encore and Concert Poster keep the tokens coming.',
       keys: ['Seraphine - Inspiring', 'Encore', 'Concert Poster', 'Raucous Anthem', 'Vanguard Captain', 'Eclipse'],
@@ -4440,16 +4595,16 @@ var RT = (function () {
       keys: ["Jayce - Hammer in Hand", "Elder Dragon", "Volibear - Furious", "Platewyrm Egg", "Mobilize", "Minotaur Reckoner"],
       tips: ["Turn 1: Mobilize (channel 1 rune exhausted) or Platewyrm Egg (empower it next turn for +2 energy per use).", "Turn 2: Jayce - Hammer in Hand (5 Might, Mighty) -> exhaust legend to channel a rune. Choose Ganking or Assault 2 when he readies.", "Minotaur Reckoner or Rengar - Trophy Hunter (each Mighty -> legend rune). Reckoner stops units moving back to base."],
       ai: { key: {"Jayce - Hammer in Hand": 4, "Elder Dragon": 4, "Volibear - Furious": 4, "Platewyrm Egg": 3, "Mobilize": 3, "Minotaur Reckoner": 3}, attack: "safe", reserve: 0 } },
-    kaisa: { style: "Control / Removal", source: "riftbound.gg/?p=4894",
-      plan: "Fury/Mind spell control, the top Riven counter in Radiance: kill every unit that reaches a battlefield with cheap damage (Hextech Ray, Falling Star, Void Seeker, Singularity), using the legend's free rune for spells. Then land Thousand-Tailed Watcher or The Empyrean to win the resource war. Brynhir Thundersong is banned from Nov 23.",
-      keys: ["Thousand-Tailed Watcher", "Singularity", "Void Seeker", "Falling Star", "Hextech Ray", "The Empyrean"],
-      tips: ["Turn 1: Watchful Sentry or Plundering Poro to take an empty battlefield; or hold Hextech Ray.", "Use Kai'Sa's legend every turn: it adds 1 any rune for a spell.", "Singularity: 6 damage to two units (two-for-one)."],
-      ai: { key: {"Thousand-Tailed Watcher": 4, "Singularity": 3, "Void Seeker": 3, "Falling Star": 3, "Hextech Ray": 3, "The Empyrean": 3}, attack: "safe", reserve: 2, reinforce: true } },
-    ezreal: { style: 'Gear / control', source: 'riftbound.gg (Convergence IV 6th of 272)',
-      plan: 'Chaos/Mind control: answer threats with Stupefy, Gust, Star-Crossed, Singularity and An Offer You Can\'t Refuse, grind value with Treasure Trove and Pack of Wonders, and use Ezreal\'s legend to draw once you have chosen enemy units or gear twice in a turn. Vex, Apathetic and Thousand-Tailed Watcher hold the battlefields.',
-      keys: ['Vex - Apathetic', 'Thousand-Tailed Watcher', 'The List', 'Treasure Trove', 'Pack of Wonders', 'Singularity'],
-      tips: ['Target two enemy units or gear with spells in one turn, then exhaust Ezreal to draw.', 'Name the opponent\'s champion tag with The List.', 'Kill Treasure Trove yourself when you need the card and the rune.'],
-      ai: { key: { 'Vex - Apathetic': 3, 'Thousand-Tailed Watcher': 3, 'The List': 2, 'Treasure Trove': 2, 'Fizz - Trickster': 1 }, attack: 'safe', reserve: 2, reinforce: true } },
+    kaisa: { style: "Control / Removal", source: "riftwatch.gg (Budapest Showdown 8th, CC Jey)",
+      plan: "Fury/Mind spell control: kill every unit that reaches a battlefield with cheap damage (Hextech Ray, Falling Star, Sky Splitter, Void Seeker, Singularity), using the legend's free rune for spells. Then land Thousand-Tailed Watcher or The Empyrean and take extra turns with Temporal Breach and Time Warp.",
+      keys: ["Thousand-Tailed Watcher", "Sky Splitter", "Falling Star", "Hextech Ray", "The Empyrean", "Time Warp"],
+      tips: ["Turn 1: Plundering Poro to take an empty battlefield, or hold Hextech Ray.", "Use Kai'Sa's legend every turn: it adds 1 any rune for a spell.", "Singularity: 6 damage to two units (two-for-one)."],
+      ai: { key: {"Thousand-Tailed Watcher": 4, "Singularity": 3, "Void Seeker": 3, "Falling Star": 3, "Hextech Ray": 3, "The Empyrean": 3, "Sky Splitter": 2}, attack: "safe", reserve: 2, reinforce: true } },
+    ezreal: { style: 'Gear / control', source: "riftwatch.gg (Budapest Showdown 51st, Mateusz Gadzina)",
+      plan: "Chaos/Mind control: answer threats with Stupefy, Gust, Star-Crossed, Deadly Flourish, Wages of Pain and Singularity, grind value with Treasure Trove and Pack of Wonders, and use Ezreal's legend to draw once you have chosen enemy units or gear twice in a turn. Vex, Fizz and Thousand-Tailed Watcher hold the battlefields.",
+      keys: ["Vex - Apathetic", "Thousand-Tailed Watcher", "The List", "Treasure Trove", "Pack of Wonders", "Deadly Flourish"],
+      tips: ["Target two enemy units or gear with spells in one turn, then exhaust Ezreal to draw.", "Name the opponent's champion tag with The List.", "Kill Treasure Trove yourself when you need the card and the rune."],
+      ai: { key: {"Vex - Apathetic": 3, "Thousand-Tailed Watcher": 3, "The List": 2, "Treasure Trove": 2, "Fizz - Trickster": 1}, attack: 'safe', reserve: 2, reinforce: true } },
     settkingpin: { style: 'Buff aggro (Kingpin)', source: 'riftwatch.gg (Stuttgart Regional 23rd of 315)',
       plan: 'Body/Order buff aggro built around Sett, Kingpin: every buffed friendly unit at his battlefield gives him +1 Might, and he has Tank. Buff cheap units with Pit Rookie, Pillaged Armory, Showstopper and Valley of Idols, push with Fiora, Victorious and Rengar, and let the legend save buffed units that would die.',
       keys: ['Sett - Kingpin', 'Fiora - Victorious', 'Pit Rookie', 'Pillaged Armory', 'Showstopper', 'Call to Glory'],
@@ -4566,6 +4721,7 @@ var RT = (function () {
     var n = 0, ok = c.P.spell.every(function (e) {
       if (e.op === 'might') { if (e.n > 0 && (e.t.sel === 'friendly' || e.t.sel === 'any')) n += e.n; return true; }
       if (e.op === 'engarde') { n += 2; return true; }
+      if (e.op === 'kiBarrier') { n += 3; return true; }   // Ki Barrier: the AI treats preventing 7 damage like a +3 trick
       if (e.op === 'shroud') { n += 1; return true; }
       return e.op === 'draw' || e.op === 'spendBuffCost';
     });
@@ -4816,7 +4972,7 @@ var RT = (function () {
   // Candidate first moves: the heuristic's best few cards and abilities, the legend, and "stop playing now".
   function aiCandidates(G, pi) {
     var p = G.players[pi], out = [];
-    p.hand.concat(p.champion ? [p.champion] : [], p.hidden.map(function (h) { return h.card; })).forEach(function (card) {
+    p.hand.concat(p.champion ? [p.champion] : [], p.hidden.map(function (h) { return h.card; }), p.trash.filter(function (x) { return x.c.P.trashCost; })).forEach(function (card) {
       var ch = aiCardChoice(G, pi, card);
       if (ch) out.push({ value: ch.value, kind: 'card', iid: card.iid, opts: ch.opts, name: card.c.name });
     });
@@ -4944,7 +5100,7 @@ var RT = (function () {
         if ((r3 && r3.ok === false) || G.log.length === before3) return;
         await wait(); continue;
       }
-      p.hand.concat(p.champion ? [p.champion] : [], p.hidden.map(function (h) { return h.card; })).forEach(function (card) {
+      p.hand.concat(p.champion ? [p.champion] : [], p.hidden.map(function (h) { return h.card; }), p.trash.filter(function (x) { return x.c.P.trashCost; })).forEach(function (card) {
         var ch = aiCardChoice(G, pi, card);
         if (ch && (!best || ch.value > best.value)) best = { value: ch.value, card: card, opts: ch.opts };
       });
