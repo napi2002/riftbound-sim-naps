@@ -188,6 +188,14 @@
    "area": "Decks",
    "title": "Fan-favourite decks: Lux, Ahri, Teemo, Jinx",
    "detail": "From riftbound.gg's fan-favourites list, using each champion's best tournament list on riftwatch. Lux (MFG $2k 11th), Ahri (Pittsburgh 11th, The Arena's Greatest -> Abandoned Hall), Teemo (Sydney 6th, Nocturne -> Rebuke x2 + Thousand-Tailed Watcher), Jinx (Lille, Stacked Deck -> Switcheroo, Ferrous Forerunner, Piercing Light). Newly scripted: all four legends, Lux Crownguard, The Ruination, Vanguard Armory, Vilemaw's Lair, Ahri Inquisitive, Chakram Dancer, Heart of Dark Ice, Teemo Strategist, Bone Skewer (approximate), Guerilla Warfare, Jinx Rebel, Piercing Light, Super Mega Death Rocket!. Tested."
+  },
+  {
+   "date": "2026-12-06",
+   "area": "Research",
+   "title": "Tier list rerun: 33 decks",
+   "detail": "21,120 games adding Yasuo, Lux, Ahri, Teemo and Jinx (all sim only, no real data). Adjusted: Ahri S (59.8%, raw sim 53.0%), Jinx A (54.5%), Yasuo B (52.6%), Lux B (52.2%), Teemo C (45.6%, raw sim 19.2%).",
+   "rho_real": 0.63,
+   "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
   }
  ]
 }
