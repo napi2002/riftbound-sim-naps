@@ -176,6 +176,18 @@
    "detail": "15,120 games with Lillia, Kha'Zix and Draven and the Sprite Fountain fix (Ornn sim 51.5% -> 61.3%, Diana 39% -> 45%). New decks: Draven A (57.3%, sim only), Lillia A (54.2%, real 58%), Kha'Zix B (51.7%, real 52%).",
    "rho_real": 0.65,
    "real": "post-ban, Budapest + Manila (adjusted, leave-one-out)"
+  },
+  {
+   "date": "2026-12-06",
+   "area": "Decks",
+   "title": "Yasuo added",
+   "detail": "Haven Online Challenger #3 16th (Aug 2026). Banned cards replaced from its sideboard: Stellacorn Herder x2 -> Vex x2, Stacked Deck x3 -> Back Off x2 + Mystic Reversal, Zhonya's x2 -> Adaptatron x2. Scripted: the legend's move to or from base, Yasuo Remorseful, Last Breath, Wind and Ghosts, Adaptatron. Mystic Reversal is simulated as a counter."
+  },
+  {
+   "date": "2026-12-06",
+   "area": "Decks",
+   "title": "Fan-favourite decks: Lux, Ahri, Teemo, Jinx",
+   "detail": "From riftbound.gg's fan-favourites list, using each champion's best tournament list on riftwatch. Lux (MFG $2k 11th), Ahri (Pittsburgh 11th, The Arena's Greatest -> Abandoned Hall), Teemo (Sydney 6th, Nocturne -> Rebuke x2 + Thousand-Tailed Watcher), Jinx (Lille, Stacked Deck -> Switcheroo, Ferrous Forerunner, Piercing Light). Newly scripted: all four legends, Lux Crownguard, The Ruination, Vanguard Armory, Vilemaw's Lair, Ahri Inquisitive, Chakram Dancer, Heart of Dark Ice, Teemo Strategist, Bone Skewer (approximate), Guerilla Warfare, Jinx Rebel, Piercing Light, Super Mega Death Rocket!. Tested."
   }
  ]
 }

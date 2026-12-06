@@ -127,6 +127,21 @@ async function fresh(opts) {
   await RT.endTurn(G); G.active = 1; await RT.endTurn(G);
   const sprites = G.units.filter(x => x.ctrl === 0 && x.c.name === 'Sprite' && !x.dead);
   check('Sprite Fountain dying leaves a new Sprite (Deathknell token survives the Temporary cleanup)', p.gear.every(g => g.c.name !== 'Sprite Fountain') && sprites.length === 1, G);
+  // The Ruination: kill all units (both sides)
+  G = await fresh(); p = G.players[0]; G.players[1].hand = [];
+  p.runes = []; for (let i = 0; i < 12; i++) p.runes.push({ d: i % 2 ? 'Mind' : 'Order', ex: false });
+  unit(G, 0, 'Scuttle Crab', 'base'); unit(G, 1, 'Scuttle Crab', 'base');
+  const ru = { iid: ++iid, c: card('The Ruination') }; p.hand = [ru];
+  await RT.playCard(G, 0, ru.iid, {});
+  check('The Ruination kills all units', G.units.filter(x => !x.dead).length === 0, G);
+  // Jinx, Rebel: when you discard, she readies and gets +1 Might this turn
+  G = await fresh(); p = G.players[0];
+  p.runes = []; for (let i = 0; i < 4; i++) p.runes.push({ d: 'Fury', ex: false });
+  const jx = unit(G, 0, 'Jinx - Rebel', 'base', false); const m0 = RT.might(jx);
+  p.hand = [{ iid: ++iid, c: card('Scuttle Crab') }];
+  const gx = { iid: ++iid, c: card('Get Excited!') }; p.hand.push(gx);
+  await RT.playCard(G, 0, gx.iid, {});
+  check('Jinx, Rebel readies and gets +1 Might when you discard', !jx.ex && RT.might(jx) === m0 + 1, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
