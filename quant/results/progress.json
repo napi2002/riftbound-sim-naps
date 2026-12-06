@@ -224,6 +224,12 @@
    "area": "Decks",
    "title": "Decklists rechecked against Budapest and Manila",
    "detail": "Each legend's best post-ban finish at the Budapest (545 players) and Manila (513) Showdowns, from riftwatch.gg. 14 lists replaced: Evelynn (Manila 1st), Riven (Manila 4th), Vex (Manila 5th), Akali (Manila 6th), Rengar (Manila 10th), LeBlanc (Manila 15th), Rek'Sai (Manila 28th), Kai'Sa (Budapest 8th), Mordekaiser (Budapest 18th), Jayce (Budapest 26th), Azir (Budapest 34th), Kha'Zix (Budapest 37th), Ezreal (Budapest 51st), Orianna (Manila 51st). Already on their best list: Ornn, Irelia, Master Yi, Lillia, Kennen, Pack Kennen, Diana, Draven, Sett. 22 new cards scripted (Jhin, Vilemaw, Gem Jammer, Ki Barrier, Shimmering Swimmer, Undertitan, Lacerate, Meticulous Restorationist, Undying Legion (Legion: playable from the trash, AI only), Jarvan IV, Forbidden Technique, Divining Shells, Shady Spectacles (copies Might only), Herald of Scales, Dune Drake, Gentle Gemdragon, Show of Strength, Acceleration Gate, Energy Conduit, Zed, Forge of the Fluft, Sandswept Tomb (approximate)). Guides for Vex, Akali, Rek'Sai, Mordekaiser, Jayce and Orianna removed (written for the old lists); plans rewritten. The China event (S5 Qingdao Regional Open, about 1,240 players) could not be read: riftdecks.com and mobalytics block automated access."
+  },
+  {
+   "date": "2026-12-06",
+   "area": "Engine",
+   "title": "Sprite Fountain: one Sprite on play, Deathknell on any death",
+   "detail": "Playing Sprite Fountain made two Sprites: the play effect was read from the card text and also added by a hand-written script. Now one. Its Deathknell (another Sprite) only fired in the Temporary cleanup; it now also fires when the gear is killed by removal (Salvage, Brittle Steel, Stalwart Goatherd, An Offer You Can't Refuse and others). Affects Lillia, Diana, Ornn, Ahri, Teemo and LeBlanc. Tested."
   }
  ]
 }

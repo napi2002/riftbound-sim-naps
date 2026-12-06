@@ -127,6 +127,17 @@ async function fresh(opts) {
   await RT.endTurn(G); G.active = 1; await RT.endTurn(G);
   const sprites = G.units.filter(x => x.ctrl === 0 && x.c.name === 'Sprite' && !x.dead);
   check('Sprite Fountain dying leaves a new Sprite (Deathknell token survives the Temporary cleanup)', p.gear.every(g => g.c.name !== 'Sprite Fountain') && sprites.length === 1, G);
+  // Sprite Fountain makes exactly one Sprite when played (the parsed play effect must not be doubled by a script)
+  G = await fresh(); p = G.players[0]; G.players[1].hand = [];
+  p.runes = []; for (let i = 0; i < 6; i++) p.runes.push({ d: 'Mind', ex: false });
+  const sf2 = { iid: ++iid, c: card('Sprite Fountain') }; p.hand = [sf2];
+  await RT.playCard(G, 0, sf2.iid, {});
+  check('Sprite Fountain makes one Sprite when played', G.units.filter(x => x.ctrl === 0 && x.c.name === 'Sprite' && !x.dead).length === 1, G);
+  // ... and its Deathknell also fires when an opponent's removal kills it
+  G.active = 1; const o1 = G.players[1]; o1.runes = []; for (let i = 0; i < 6; i++) o1.runes.push({ d: card('Salvage').domain[0], ex: false });
+  const sv = { iid: ++iid, c: card('Salvage') }; o1.hand = [sv];
+  await RT.playCard(G, 1, sv.iid, {});
+  check('Sprite Fountain killed by Salvage leaves a Sprite (Deathknell)', p.gear.length === 0 && G.units.filter(x => x.ctrl === 0 && x.c.name === 'Sprite' && !x.dead).length === 2, G);
   // The Ruination: kill all units (both sides)
   G = await fresh(); p = G.players[0]; G.players[1].hand = [];
   p.runes = []; for (let i = 0; i < 12; i++) p.runes.push({ d: i % 2 ? 'Mind' : 'Order', ex: false });

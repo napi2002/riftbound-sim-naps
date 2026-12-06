@@ -1519,6 +1519,10 @@ var RT = (function () {
     p.trash.splice(p.trash.indexOf(r), 1); p.hand.push(r); log(G, r.c.name + ' returns from the trash to hand.', pi);
   }
   // Meticulous Restorationist / Forbidden Technique: when you play a card costing 7+ energy, they may be played from your trash.
+  // A gear died (not by its Temporary cleanup, which handles this itself): [Deathknell] gear effects (Sprite Fountain).
+  async function gearDied(G, q, g) {
+    if (g && g.c.P.gearDeathknell && G.winner == null) await resolveEffects(G, q, g.c.P.gearDeathknell, { src: null, loc: 'base', srcName: g.c.name });
+  }
   async function bigCardHooks(G, pi, c) {
     if ((c.energy || 0) < 7 || G.winner != null) return;
     var p = G.players[pi];
@@ -1734,7 +1738,7 @@ var RT = (function () {
       var k = await choose(G, pi, u.c.name, 'Kill a gear to buff ' + u.c.name + '?', cand.map(function (x) { return x.g.c.name + (x.q === pi ? ' (yours)' : ' (enemy)'); }), true, auto >= 0 ? auto : null);
       if (k == null) return;
       var x = cand[k]; x.pl.gear.splice(x.pl.gear.indexOf(x.g), 1); if (x.g.c.supertype !== 'Token') x.pl.trash.push(x.g);
-      if (!u.buff) u.buff = 1; log(G, u.c.name + ' kills ' + x.g.c.name + ' and is buffed.', pi);
+      if (!u.buff) u.buff = 1; log(G, u.c.name + ' kills ' + x.g.c.name + ' and is buffed.', pi); await gearDied(G, x.pl.pi, x.g);
     },
     // Last Breath: ready a friendly unit; it deals damage equal to its Might to an enemy unit at a battlefield.
     lastBreath: async function (G, pi, e, tg, ctx) {
@@ -2070,6 +2074,7 @@ var RT = (function () {
       var x = all[k];
       if (x.host) x.host.equips.splice(x.host.equips.indexOf(x.g), 1); else x.pl.gear.splice(x.pl.gear.indexOf(x.g), 1);
       if (x.g.c.P.onLeave) await resolveEffects(G, x.pl.pi != null ? x.pl.pi : G.players.indexOf(x.pl), x.g.c.P.onLeave, { src: null, loc: null, srcName: x.g.c.name });
+      await gearDied(G, x.pl.pi != null ? x.pl.pi : G.players.indexOf(x.pl), x.g);
       x.pl.trash.push(x.g);
       log(G, (ctx.srcName || 'Effect') + ' kills ' + x.g.c.name + '.', pi);
     },
@@ -3257,7 +3262,7 @@ var RT = (function () {
       if (k == null) return;
       await applyEffect(G, pi, { op: 'discard', n: 1 }, [], ctx);
       if (k < targets.length) { log(G, (ctx.srcName || 'Effect') + ' kills ' + targets[k].c.name + '.', pi); await killUnit(G, targets[k]); }
-      else { var x = gearT[k - targets.length]; x.pl.gear.splice(x.pl.gear.indexOf(x.g), 1); x.pl.trash.push(x.g); log(G, (ctx.srcName || 'Effect') + ' kills ' + x.g.c.name + '.', pi); }
+      else { var x = gearT[k - targets.length]; x.pl.gear.splice(x.pl.gear.indexOf(x.g), 1); x.pl.trash.push(x.g); log(G, (ctx.srcName || 'Effect') + ' kills ' + x.g.c.name + '.', pi); await gearDied(G, x.pl.pi, x.g); }
     },
     realm: async function (G, pi, e, tg, ctx) {
       var a = ctx.it, b = tg[0]; if (!a || !b || a.dead) return;
@@ -4595,6 +4600,7 @@ var RT = (function () {
       if (x.q !== pi) markEnemyChoice(G, pi);
       if (x.host) x.host.equips.splice(x.host.equips.indexOf(x.g), 1); else G.players[x.q].gear.splice(G.players[x.q].gear.indexOf(x.g), 1);
       if (!x.g.token && x.g.c.supertype !== 'Token') G.players[x.q].trash.push({ iid: x.g.iid, c: x.g.c });
+      await gearDied(G, x.q, x.g);
       log(G, ctx.srcName + ' kills ' + x.g.c.name + '.', pi);
       if (x.g.c.P.onLeave) await resolveEffects(G, x.q, x.g.c.P.onLeave, { src: null, loc: null, srcName: x.g.c.name });
       addGold(G, x.q, 1, ctx.srcName);
@@ -4674,6 +4680,7 @@ var RT = (function () {
       if (x.g.empowered) { x.g.empowered = false; log(G, ctx.srcName + ' disempowers ' + x.g.c.name + '.', pi); return; }
       if (x.host) x.host.equips.splice(x.host.equips.indexOf(x.g), 1); else o.gear.splice(o.gear.indexOf(x.g), 1);
       if (x.g.c.P.onLeave) await resolveEffects(G, opp(pi), x.g.c.P.onLeave, { src: null, loc: null, srcName: x.g.c.name });
+      await gearDied(G, opp(pi), x.g);
       o.trash.push({ iid: x.g.iid, c: x.g.c }); log(G, ctx.srcName + ' kills ' + x.g.c.name + '.', pi);
     }
   });
@@ -4885,7 +4892,7 @@ var RT = (function () {
       aiValue: function (G, pi) { var p = G.players[pi]; if (OFF.porosnax) return -1; return p.hand.length <= 1 ? 2.6 : p.hand.length <= 2 && !G.aiPreAttack ? 2.2 : 0; } }] },   // crack it when low on cards (cost already counted)
     ornnblacksmith: { sim: 'all', play: [{ op: 'lookGear', n: 4 }], holdFx: [{ op: 'lookGear', n: 4 }] },
     aspiringengineer: { sim: 'all', play: [{ op: 'recurGear' }] },
-    spritefountain: { sim: 'all', gearPlayFx: [{ op: 'token', count: 1, ready: true, might: 3, name: 'Sprite', kw: { temporary: true }, here: false }],
+    spritefountain: { sim: 'all',   // its play effect is parsed from the card text
       gearDeathknell: [{ op: 'token', count: 1, ready: true, might: 3, name: 'Sprite', kw: { temporary: true }, here: false }] },
     plazaguardian: { sim: 'all', costMod: function (G, pi) { var p = G.players[pi]; return -(p.gear.length + unitsOf(G, pi).reduce(function (s2, u) { return s2 + u.equips.length; }, 0)); } },
     // Vex
