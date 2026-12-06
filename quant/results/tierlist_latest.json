@@ -52,20 +52,6 @@
    "might": 3.238095238095238
   },
   {
-   "id": "ahri",
-   "name": "Ahri",
-   "list": "Pittsburgh Showdown 11th (Jul 2026) \u00b7 banned battlefield replaced",
-   "sim": 0.53046875,
-   "sim_lo": 0.503077436115438,
-   "sim_hi": 0.5576777224648729,
-   "games": 1280,
-   "adjusted": 0.5975720805229282,
-   "real": null,
-   "real_n": 0,
-   "units": 0.325,
-   "might": 2.5384615384615383
-  },
-  {
    "id": "kaisa",
    "name": "Kai'Sa",
    "list": "Budapest Showdown 10th of 545 \u00b7 post-ban",
@@ -122,20 +108,6 @@
    "might": 2.2
   },
   {
-   "id": "draven",
-   "name": "Draven",
-   "list": "Budapest Showdown 20th of 545 \u00b7 post-ban",
-   "sim": 0.625,
-   "sim_lo": 0.5981410073069995,
-   "sim_hi": 0.6511109253301732,
-   "games": 1280,
-   "adjusted": 0.5709454049964244,
-   "real": null,
-   "real_n": 0,
-   "units": 0.575,
-   "might": 2.782608695652174
-  },
-  {
    "id": "azir",
    "name": "Azir",
    "list": "MFG's $2k Top 8 (Nov 22)",
@@ -178,20 +150,6 @@
    "might": 2.875
   },
   {
-   "id": "jinx",
-   "name": "Jinx",
-   "list": "Lille Regional (Apr 2026, best Jinx) \u00b7 banned cards replaced",
-   "sim": 0.5859375,
-   "sim_lo": 0.5587353185661196,
-   "sim_hi": 0.6126253851219366,
-   "games": 1280,
-   "adjusted": 0.5454030822605559,
-   "real": null,
-   "real_n": 0,
-   "units": 0.55,
-   "might": 3.5
-  },
-  {
    "id": "rengar",
    "name": "Rengar",
    "list": "LDXP Sacramento 8th of 755 \u00b7 post-ban",
@@ -218,6 +176,54 @@
    "real_n": 312,
    "units": 0.225,
    "might": 2.3333333333333335
+  },
+  {
+   "id": "ahri",
+   "name": "Ahri",
+   "list": "Pittsburgh Showdown 11th (Jul 2026) \u00b7 banned battlefield replaced",
+   "sim": 0.53046875,
+   "sim_lo": 0.503077436115438,
+   "sim_hi": 0.5576777224648729,
+   "games": 1280,
+   "adjusted": 0.5299,
+   "real": null,
+   "real_n": 0,
+   "units": 0.325,
+   "might": 2.5384615384615383,
+   "adjusted_model": 0.5975720805229282,
+   "capped": true
+  },
+  {
+   "id": "draven",
+   "name": "Draven",
+   "list": "Budapest Showdown 20th of 545 \u00b7 post-ban",
+   "sim": 0.625,
+   "sim_lo": 0.5981410073069995,
+   "sim_hi": 0.6511109253301732,
+   "games": 1280,
+   "adjusted": 0.5299,
+   "real": null,
+   "real_n": 0,
+   "units": 0.575,
+   "might": 2.782608695652174,
+   "adjusted_model": 0.5709454049964244,
+   "capped": true
+  },
+  {
+   "id": "jinx",
+   "name": "Jinx",
+   "list": "Lille Regional (Apr 2026, best Jinx) \u00b7 banned cards replaced",
+   "sim": 0.5859375,
+   "sim_lo": 0.5587353185661196,
+   "sim_hi": 0.6126253851219366,
+   "games": 1280,
+   "adjusted": 0.5299,
+   "real": null,
+   "real_n": 0,
+   "units": 0.55,
+   "might": 3.5,
+   "adjusted_model": 0.5454030822605559,
+   "capped": true
   },
   {
    "id": "riven",

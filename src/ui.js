@@ -202,7 +202,7 @@
   function realLine(d) {
     var t = RT.tierOf(d.id), r = RT.real(d.id);
     if (t) return '<span class="real">Expected <b>' + Math.round(t.adj * 100) + '%</b> vs the field · ' +
-      (t.real != null ? 'post-ban tournaments <b>' + Math.round(t.real * 100) + '%</b> (' + t.n + ' matches' + (t.n < 100 ? ', small sample' : '') + ')' : 'no post-ban results yet') + '</span>';
+      (t.real != null ? 'post-ban tournaments <b>' + Math.round(t.real * 100) + '%</b> (' + t.n + ' matches' + (t.n < 100 ? ', small sample' : '') + ')' : t.capped ? 'not played at the post-ban Showdowns: simulator only, capped at B' : 'no post-ban results yet') + '</span>';
     if (!r) return '';
     return '<span class="real">Tournaments (pre-ban): <b>' + Math.round(r.wr * 100) + '%</b> win rate · ' + r.n.toLocaleString() + ' matches</span>';
   }

@@ -10,6 +10,7 @@ import csv, json, math, subprocess, sys, pathlib, datetime
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+UNPROVEN_CAP = 0.5299   # top of B (B is 48-53%)
 FEATURES = ['units', 'might']   # chosen among 8 candidate models by leave-one-out error on 2026-12-01 (see progress.json)
 
 def wilson(w, n, z=1.96):
@@ -59,6 +60,13 @@ o[d.id]={name:d.name,label:d.label,units:un/n,might:mi/Math.max(1,un)}}console.l
         rows.append({'id': k, 'name': feat[k]['name'], 'list': feat[k]['label'], 'sim': sim[k], 'sim_lo': lo, 'sim_hi': hi, 'games': N[k],
                      'adjusted': float(a), 'real': real[k][0] if k in real else None, 'real_n': real[k][1] if k in real else 0,
                      'units': feat[k]['units'], 'might': feat[k]['might']})
+    # Legends with no post-ban results did not appear at Budapest or Manila (1000+ players; the source lists legends down to
+    # 16 matches), so nobody was winning with them. The correction is only validated on played decks, and it rewards
+    # low-unit decks because the AI underplays them; a deck the AI already plays well (Ahri, raw sim 53%) gets counted twice.
+    # So sim-only decks are capped at the top of B: they can't reach A or S on simulator evidence alone.
+    for r in rows:
+        if r['real'] is None and r['adjusted'] > UNPROVEN_CAP:
+            r['adjusted_model'] = r['adjusted']; r['adjusted'] = UNPROVEN_CAP; r['capped'] = True
     rows.sort(key=lambda r: -r['adjusted'])
     res = {'date': datetime.date.today().isoformat(), 'commit': commit, 'games': sum(N.values()) // 2, 'ai_level': 8, 'features': FEATURES,
            'real_source': 'post-ban: Budapest Showdown + Riftbound Showdown Manila, 28-29 Nov 2026 (riftbound.gg report)',
@@ -70,13 +78,13 @@ o[d.id]={name:d.name,label:d.label,units:un/n,might:mi/Math.max(1,un)}}console.l
     tier = lambda x: 'S' if x >= .58 else 'A' if x >= .53 else 'B' if x >= .48 else 'C' if x >= .43 else 'D'
     emb = {'date': res['date'], 'source': 'Budapest + Manila Showdowns, 28-29 Nov 2026', 'loo_mae': round(res['adjusted_loo']['mae'], 3),
            'decks': {r['id']: {'tier': tier(r['adjusted']), 'adj': round(r['adjusted'], 3), 'sim': round(r['sim'], 3),
-                               'real': None if r['real'] is None else round(r['real'], 3), 'n': r['real_n'], 'rank': i + 1} for i, r in enumerate(rows)}}
+                               'real': None if r['real'] is None else round(r['real'], 3), 'n': r['real_n'], 'rank': i + 1, 'capped': bool(r.get('capped'))} for i, r in enumerate(rows)}}
     if '--no-embed' not in sys.argv:
         import re
         eng = ROOT / 'src' / 'engine.js'; t = eng.read_text()
         t = re.sub(r'(// TIER_LIST_START\n).*?(\n  // TIER_LIST_END)', lambda m: m.group(1) + '  var TIER_LIST = ' + json.dumps(emb, separators=(',', ':')) + ';' + m.group(2), t, flags=re.S)
         eng.write_text(t)
     print(f"raw: rho {res['raw']['rho']:.2f}, MAE {100 * res['raw']['mae']:.1f} | adjusted (leave-one-out): rho {res['adjusted_loo']['rho']:.2f}, MAE {100 * res['adjusted_loo']['mae']:.1f}")
-    for r in rows: print(f"  {r['id']:12s} sim {100 * r['sim']:5.1f}  adjusted {100 * r['adjusted']:5.1f}  real {'%4.0f%%' % (100 * r['real']) if r['real'] is not None else '   -'}")
+    for r in rows: print(f"  {r['id']:12s} sim {100 * r['sim']:5.1f}  adjusted {100 * r['adjusted']:5.1f}  real {'%4.0f%%' % (100 * r['real']) if r['real'] is not None else '   -'}" + (f"  (capped, model {100 * r['adjusted_model']:.1f})" if r.get('capped') else ''))
 
 if __name__ == '__main__': main()
