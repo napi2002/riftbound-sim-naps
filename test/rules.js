@@ -219,6 +219,13 @@ async function fresh(opts) {
   const mfc = { iid: ++iid, c: card('Moonfall') }; p.hand = [mfc];
   await RT.playCard(G, 0, mfc.iid, {});
   check('Moonfall pulls an enemy from its base on your turn and they fight', mfE.dead && G.log.some(l => /Moonfall moves Scuttle Crab/.test(l.t)), G);
+  // Sea Monkey: pay 1 more as you play it to buff it
+  G = await fresh({ ask: async r => r.type === 'confirm' ? true : pass(r) }); p = G.players[0];
+  p.runes = []; for (let i = 0; i < 3; i++) p.runes.push({ d: 'Body', ex: false });
+  const smk = { iid: ++iid, c: card('Sea Monkey') }; p.hand = [smk];
+  await RT.playCard(G, 0, smk.iid, {});
+  const smu = G.units.find(x => x.c.name === 'Sea Monkey');
+  check('Sea Monkey: paying 1 more energy buffs it', smu && smu.buff === 1 && p.runes.every(r => r.ex), G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();

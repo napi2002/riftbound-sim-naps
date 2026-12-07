@@ -98,9 +98,9 @@ var RT = (function () {
     { id: "sett", name: "Sett", label: "Budapest Showdown 23rd of 545 · post-ban", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
       bfs: ["Monastery of Hirana", "Sunken Temple", "Valley of Idols"],
       list: L("1 Sett - Kingpin; 3 Call to Glory; 1 Elnuk Herd; 3 Fiora - Victorious; 3 First Mate; 1 Hidden Blade; 3 Irresistible Faefolk; 1 Kennen - Keeper of Balance; 3 Kinkou Initiate; 3 Pillaged Armory; 3 Pit Rookie; 1 Portable Portal; 3 Punch First; 2 Rampage; 3 Showstopper; 3 Trifarian Captain; 3 Vi - Peacekeeper") },
-    { id: "fiora", name: "Fiora", label: "Convergence IV 115th of 272", legend: "Fiora - Grand Duelist", champion: "Fiora - Worthy", runes: { Body: 7, Order: 5 },
-      bfs: ["Packed Amphitheater", "Sunken Temple", "Risen Altar"],
-      list: L("3 Pit Rookie; 2 Sett - Brawler; 1 Skystrike Squadron; 2 Portable Portal; 3 Trifarian Captain; 2 Mordekaiser - Dominating; 3 Punch First; 1 Fiora - Worthy; 3 Riposte; 3 Kinkou Initiate; 1 Repulse; 2 Poppy - Paragon; 3 Shepherd's Heirloom; 2 Sacrifice; 3 Rampage; 3 Kayle, Justified; 3 Rengar - Trophy Hunter") },
+    { id: "fiora", name: "Fiora", label: "Qingdao Regional Open 3rd of 1,240 (Dec 2026) · post-ban", legend: "Fiora - Grand Duelist", champion: "Fiora - Victorious", runes: { Body: 6, Order: 6 },
+      bfs: ["Monastery of Hirana", "Sunken Temple", "Valley of Idols"],
+      list: L("1 Fiora - Victorious; 2 Pit Rookie; 3 Sea Monkey; 2 First Mate; 2 Kinkou Initiate; 1 Poppy - Paragon; 1 Rengar - Trophy Hunter; 2 Skystrike Squadron; 2 Vi - Peacekeeper; 2 Harnessed Dragon; 3 Rift Herald; 1 Mordekaiser - Dominating; 3 Pillaged Armory; 1 Portable Portal; 3 Shepherd's Heirloom; 3 Punch First; 2 Hidden Blade; 2 Riposte; 2 Call to Glory; 2 Rampage") },
     { id: "volibear", name: "Volibear", label: "Convergence IV 116th of 272 · post-ban", legend: "Volibear - Relentless Storm", champion: "Volibear - Furious", runes: { Body: 7, Fury: 5 },
       bfs: ["Sigil of the Storm", "Sunken Temple", "The Papertree"],
       list: L("3 Sky Splitter; 2 Kadregrin the Infernal; 1 Volibear - Furious; 3 Mobilize; 2 Deadbloom Predator; 3 Stormbringer; 1 Avalanche; 1 Portable Portal; 2 Seraphic Wyvern; 3 Minotaur Reckoner; 1 Ferrous Forerunner; 3 Punch First; 1 Trinity Force; 3 Elder Dragon; 3 Platewyrm Egg; 3 Jayce, Hammer in Hand; 3 Rengar - Trophy Hunter; 2 Noxus Hopeful") },
@@ -1233,6 +1233,13 @@ var RT = (function () {
     },
     // Jhin, Murderous Artist: when I move, add 1 energy and 1 power of any domain.
     // Yasuo, Windrider: the third time he moves in a turn, score 1 point.
+    // Sea Monkey: you may pay 1 extra energy as you play it; if you did, buff it.
+    seaMonkey: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], u = ctx.src; if (!u || !canPay(p, 1, 0, [])) return;
+      if (!(await confirm(G, pi, ctx.srcName || 'Sea Monkey', 'Pay 1 more energy to buff Sea Monkey (+1 Might)?', true))) return;
+      pay(G, pi, 1, 0, []); log(G, (ctx.srcName || 'Sea Monkey') + ': paid 1 more energy.', pi);
+      await applyEffect(G, pi, { op: 'buff', t: { sel: 'self' } }, [u], ctx);
+    },
     // Pakaa Protector: when I move, reveal the top card: a unit is drawn; otherwise trash it and I get +2 Might this turn.
     pakaa: async function (G, pi, e, tg, ctx) {
       var p = G.players[pi], u = ctx.src; if (!p.deck.length || !u) return;
@@ -1854,6 +1861,7 @@ var RT = (function () {
     jhinmurderousartist: { sim: 'all', moveFx: [{ op: 'jhinAdd' }] },
     yasuowindrider: { sim: 'all', moveFx: [{ op: 'windrider' }] },
     kaynunleashed: { sim: 'all', kaynShield: true },
+    seamonkey: { sim: 'all', play: [{ op: 'seaMonkey' }] },
     pakaaprotector: { sim: 'all', moveFx: [{ op: 'pakaa' }] },
     faeporter: { sim: 'all', moveBfFx: [{ op: 'faePorter' }] },
     thesyren: { sim: 'all', gearActs: [{ label: '1 energy, exhaust: move a friendly unit at a battlefield to your base', energy: 1, effs: [{ op: 'syren' }],
@@ -4685,11 +4693,11 @@ var RT = (function () {
       keys: ["Fiora - Victorious", "Pit Rookie", "Pillaged Armory", "Showstopper", "Trifarian Captain", "Irresistible Faefolk"],
       tips: ["Turn 1: Trifarian Captain (dig for Pit Rookie / First Mate / Pillaged Armory) or Irresistible Faefolk.", "Turn 2: Pit Rookie buffing your turn-1 unit; or Pillaged Armory deployed at the battlefield you want plus Showstopper to buff a base unit and move it there.", "Turn 3: Fiora - Victorious, then buff her (Pit Rookie / Showstopper / Pillaged Armory) to 5 Might: Mighty gives Deflect, Ganking and Shield."],
       ai: { key: {"Fiora - Victorious": 4, "Pit Rookie": 3, "Pillaged Armory": 3, "Showstopper": 3, "Trifarian Captain": 2, "Irresistible Faefolk": 2}, attack: "aggro", reserve: 1 } },
-    fiora: { style: "Midrange / Ramp (Mighty)", source: "riftbound.gg/fiora-grand-duelist-guide/",
-      plan: "Body/Order Mighty midrange: every time a unit becomes Mighty (5+ Might) the legend channels a rune, so Pit Rookie buffs, Kayle - Justified empowers, Shepherd's Heirloom and Punch First double as ramp. Fiora - Worthy readies the newly Mighty unit to attack again; big Deflect bodies (Poppy, Rengar, Mordekaiser) close.",
-      keys: ["Kayle - Justified", "Fiora - Worthy", "Pit Rookie", "Shepherd's Heirloom", "Rengar - Trophy Hunter", "Mordekaiser - Dominating"],
-      tips: ["Turn 1: Trifarian Captain (find Pit Rookie, Kayle - Justified, Shepherd's Heirloom or Portable Portal) or Shepherd's Heirloom (gain 1 XP).", "Turn 2: Kayle - Justified or Kinkou Initiate; or Pit Rookie buffing a unit.", "Empower Kayle - Justified (3 energy, 2 at Risen Altar): +2 each, first empower makes her Mighty and channels a rune."],
-      ai: { key: {"Kayle - Justified": 4, "Fiora - Worthy": 3, "Pit Rookie": 3, "Shepherd's Heirloom": 3, "Rengar - Trophy Hunter": 3, "Mordekaiser - Dominating": 3}, attack: "normal", reserve: 1, reinforce: true } },
+    fiora: { style: "Midrange / Ramp (Mighty)", source: "runesandrift.com (Qingdao Regional Open 3rd, JHM)",
+      plan: "Body/Order Mighty ramp: whenever one of your units becomes Mighty (5+ Might), the legend channels a rune. Buffs make that happen early: Sea Monkey (pay 1 more), Pillaged Armory, Shepherd's Heirloom, Valley of Idols, Pit Rookie and Punch First. The extra runes reach the 8-cost top end early: Rift Herald (7 Might, draws units when it moves) and Harnessed Dragon (kills an enemy unit). Fiora, Victorious gets Deflect, Ganking and Shield while Mighty. Vi ambushes and stuns, and Hidden Blade and Riposte handle threats.",
+      keys: ["Rift Herald", "Harnessed Dragon", "Fiora - Victorious", "Vi - Peacekeeper", "Shepherd's Heirloom", "Pillaged Armory"],
+      tips: ["Every unit that reaches 5 Might channels a rune through the legend: buff early to ramp into Rift Herald and Harnessed Dragon.", "Pay the extra 1 for Sea Monkey when you can: the buff is permanent.", "Call to Glory is free if you spend a buff.", "Keep Fiora, Victorious at 5+ Might so she has Shield, Ganking and Deflect."],
+      ai: { key: {"Rift Herald": 3, "Harnessed Dragon": 3, "Fiora - Victorious": 3, "Vi - Peacekeeper": 2, "Shepherd's Heirloom": 2, "Pillaged Armory": 2}, attack: "normal", reserve: 1, reinforce: true } },
     volibear: { style: "Ramp / Big units", source: "riftbound.gg/volibear-relentless-storm-guide/",
       plan: "Fury/Body ramp: every Mighty unit you play lets the legend channel an extra rune, so Jayce - Hammer in Hand (5 Might for 4) and Minotaur Reckoner snowball into Kadregrin, Volibear - Furious and Elder Dragon. Post-ban Dazzling Aurora is gone, so the deck wins by hard-casting fatties and clearing blockers with Stormbringer and Sky Splitter.",
       keys: ["Jayce - Hammer in Hand", "Elder Dragon", "Volibear - Furious", "Platewyrm Egg", "Mobilize", "Minotaur Reckoner"],

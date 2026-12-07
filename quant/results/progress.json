@@ -266,6 +266,12 @@
    "area": "Engine",
    "title": "Moonfall fixed: pull an enemy unit on your own turn",
    "detail": "Moonfall only offered to move an enemy unit when cast during a showdown at that battlefield, and never from the enemy's base. It now always offers any enemy unit, the move fires its move triggers, and on your own turn the units there fight (after the -2 Might). The AI pulls in a unit it can then beat. Diana went from 43.2% to 50.7% against the field over the same 544 games. Tested."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Decks",
+   "title": "Fiora: Qingdao Regional Open 3rd place list",
+   "detail": "Fiora now plays JHM's list from the Qingdao Regional Open (3rd of 1,240, Dec 5-6 2026, the first post-ban Radiance regional; list from runesandrift.com): Fiora, Victorious as champion, Sea Monkey, Pillaged Armory and Shepherd's Heirloom for early buffs, 3 Rift Herald and 2 Harnessed Dragon on top; battlefields Monastery of Hirana, Sunken Temple, Valley of Idols. Sea Monkey's optional extra 1 energy to buff it is now simulated and tested. The old guide (written for the Kayle list) was removed and the plan rewritten. Against the field over the same 544 games: 85.3% for the new list, against 78.5% for the old one."
   }
  ]
 }
