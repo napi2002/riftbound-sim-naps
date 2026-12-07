@@ -1,19 +1,20 @@
 {
  "meta": {
   "mode": "exploratory",
-  "run_at": "2026-11-30T19:24Z",
+  "run_at": "2026-12-07T19:48Z",
   "engine": "e4157fd",
   "freeze_tag": "engine-freeze-v1",
   "freeze_date": "2026-10-27T11:59:47Z",
-  "snapshots_total": 6,
-  "snapshots_holdout": 1,
+  "snapshots_total": 7,
+  "snapshots_holdout": 2,
   "snapshots_used": [
    "2720",
    "3170",
    "3690",
    "4256",
    "4902",
-   "5534"
+   "5534",
+   "6221"
   ]
  },
  "results": {
@@ -97,11 +98,11 @@
   },
   "H3": {
    "status": "tested",
-   "steps": 5,
-   "beta": -0.000956889871150159,
-   "se_cluster": 0.26757820096713986,
-   "t": -0.003576112955732409,
-   "p": 0.5014014306073835,
+   "steps": 6,
+   "beta": -0.014761206007195217,
+   "se_cluster": 0.2748010509506607,
+   "t": -0.05371597363303216,
+   "p": 0.5210397755882602,
    "walk_forward": "insufficient data (fewer than 7 weekly steps)",
    "threshold_met": false
   },
