@@ -236,6 +236,12 @@
    "area": "Tier list",
    "title": "Rerun with the Budapest/Manila lists and the Sprite Fountain fix",
    "detail": "21,120 games on engine 273c8b3 (33 decks, 20 seed pairs per matchup). Ornn stays first (59.1%), with Master Yi (58.6) and Irelia (58.2) the other S decks. Vex rose to A (57.9) on its Manila list; Riven (48.8) and Azir (54.1) fell. Lux and Volibear dropped to C. Sim-only decks (Ahri, Draven, Jinx, Yasuo) stay capped at 53%. Adjusted fit: leave-one-out rho 0.58, mean error 5.0 points."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Decks",
+   "title": "Yasuo (Windrider) added",
+   "detail": "Second Yasuo deck: GG Boky's Lille Regional Qualifier list (18th of 1,949, 11-2), the best Windrider finish on riftwatch.gg. The banned Stellacorn Herder and Zhonya's Hourglass are replaced from its sideboard (2 Adaptatron, 2 Rebuke, a third Irelia, Fervent). Windrider's 'third move in a turn scores a point' is now simulated and tested, and the AI counts a third move as worth a point when using the legend or Ride the Wind. The sim plays it badly (21.9% raw); adjusted 49.7%, tier B. It has no post-ban tournament results."
   }
  ]
 }
