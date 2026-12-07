@@ -248,6 +248,12 @@
    "area": "AI",
    "title": "Yasuo (Windrider): three-move turns, saving him, Tideturner fix",
    "detail": "The AI now plans Windrider's three-move turn (his own Ganking move, Ride the Wind to move and ready him, the legend, Tideturner), stopping on empty battlefields to conquer them, and after attacking uses the legend to bring him home if the opponent can kill him. Third-move points went from 9 to 34 per 66 games. Rules fix: Tideturner's swap now counts as a move for both units (Windrider, Traveling Merchant), which affects 10 decks. Stacked Deck (banned since Sept 2026) replaced by a third Charm. Tested on 528-game samples: bringing him home +1.4 points; holding Windrider back until a combo turn was worse (-5.7, not kept); playing without the 2-energy reaction reserve was worse (-2, not kept). The combo planner itself made no measurable difference to the win rate."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Decks",
+   "title": "Player-submitted Yasuo (Windrider) movement list added",
+   "detail": "A 3-Windrider list built on move triggers (Pakaa Protector, Fae Porter, Shadow Order Disciple, Traveling Merchant, Akali, Kayn) with Blade of the Exile, The Syren and Vex. Legend, runes and battlefields weren't given and are assumed (Yasuo, Unforgiven; Chaos 8 / Calm 4; Seat of Power, Sunken Temple, Targon's Peak). Now simulated: Fae Porter (pay 1 Chaos to bring a unit along, joins the fight), Pakaa Protector, The Syren (also used for Windrider's third move and to save threatened units), Kayn, Unleashed (no damage after moving twice). Move counts per turn are now tracked for every unit. Against the field over 1,088 games it won 48.7%, against 25.8% for the Lille Windrider list and 43.7% for the original Yasuo (Remorseful) list."
   }
  ]
 }

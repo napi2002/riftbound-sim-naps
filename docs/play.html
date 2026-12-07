@@ -569,6 +569,9 @@ var RT = (function () {
     { id: "yasuowind", name: "Yasuo (Windrider)", label: "Lille Regional Qualifier 18th of 1,949 (Apr 2026) · banned cards replaced from its sideboard", legend: "Yasuo - Unforgiven", champion: "Yasuo - Windrider", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Seat of Power", "Sunken Temple", "Targon's Peak"],
       list: L("1 Yasuo - Windrider; 3 Defy; 3 Discipline; 3 En Garde; 2 Hard Bargain; 2 Heart of Dark Ice; 3 Irelia - Fervent; 3 Lonely Poro; 2 Mask of Foresight; 3 Ride the Wind; 3 Charm; 2 Switcheroo; 1 Teemo - Scout; 3 Tideturner; 2 Traveling Merchant; 2 Adaptatron; 2 Rebuke") },
+    { id: "yasuomove", name: "Yasuo (Windrider, movement)", label: "Player-submitted list (Dec 2026)", legend: "Yasuo - Unforgiven", champion: "Yasuo - Windrider", runes: { Chaos: 8, Calm: 4 },
+      bfs: ["Seat of Power", "Sunken Temple", "Targon's Peak"],
+      list: L("3 Yasuo - Windrider; 3 Akali - Silent; 3 Blade of the Exile; 3 Fae Porter; 3 Pakaa Protector; 3 Ride the Wind; 3 Scuttle Crab; 3 Shadow Order Disciple; 3 The Syren; 3 Tideturner; 3 Traveling Merchant; 3 Vex - Apathetic; 2 Kayn - Unleashed; 2 Last Breath") },
     { id: "yasuo", name: "Yasuo", label: "Haven Online Challenger #3 16th (Aug 2026) · banned cards replaced", legend: "Yasuo - Unforgiven", champion: "Yasuo - Remorseful", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Forbidding Waste", "Targon's Peak", "The Candlelit Sanctum"],
       list: L("1 Yasuo - Remorseful; 3 Steel Paws; 1 Scuttle Crab; 2 Tideturner; 2 Treasure Hunter; 3 Tornado Warrior; 3 Akali - Silent; 2 Vex - Apathetic; 2 Adaptatron; 1 Charm; 3 Defy; 2 Back Off; 1 Mystic Reversal; 1 Twilight Shroud; 3 Discipline; 1 Flash; 1 Not So Fast; 2 Ride the Wind; 1 Switcheroo; 1 Last Breath; 2 Star-Crossed; 1 Wind and Ghosts; 1 Boots of Swiftness") },
@@ -1781,11 +1784,41 @@ var RT = (function () {
     },
     // Jhin, Murderous Artist: when I move, add 1 energy and 1 power of any domain.
     // Yasuo, Windrider: the third time he moves in a turn, score 1 point.
+    // Pakaa Protector: when I move, reveal the top card: a unit is drawn; otherwise trash it and I get +2 Might this turn.
+    pakaa: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], u = ctx.src; if (!p.deck.length || !u) return;
+      var top = p.deck[0];
+      if (top.c.type === 'Unit') { p.deck.shift(); p.hand.push(top); log(G, (ctx.srcName || 'Pakaa Protector') + ' reveals ' + top.c.name + ': drawn.', pi); }
+      else { p.deck.shift(); p.trash.push(top); u.temp += 2; log(G, (ctx.srcName || 'Pakaa Protector') + ' reveals ' + top.c.name + ': trashed, +2 Might this turn.', pi); }
+    },
+    // Fae Porter: when I move to a battlefield, you may pay 1 Chaos power to move another unit you control there too.
+    faePorter: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], me = ctx.src; if (!me || me.loc === 'base' || !canPay(p, 0, 1, ['Chaos'])) return;
+      var cands = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u !== me && u.loc !== me.loc && !u.noMove; });
+      if (!cands.length) return;
+      var en = unitsAt(G, me.loc, opp(pi)).reduce(function (s2, v) { return s2 + might(v, 'def'); }, 0);
+      var have = unitsAt(G, me.loc, pi).reduce(function (s2, v) { return s2 + might(v, 'att'); }, 0);
+      var pick = cands.filter(function (u) { return windNext(G, u); })[0] || (en && have <= en ? cands.slice().sort(function (a, b) { return might(b, 'att') - might(a, 'att'); }).filter(function (u) { return u.loc === 'base'; })[0] : null);
+      G.cardsHint = cands;
+      var k = await choose(G, pi, ctx.srcName || 'Fae Porter', 'Pay 1 Chaos power to move another unit you control here?', cands.map(function (u) { return u.c.name + ' (' + locName(G, u.loc) + ')'; }), true, pick ? cands.indexOf(pick) : null);
+      if (k == null) return;
+      var u = cands[k]; pay(G, pi, 0, 1, ['Chaos']);
+      leaveBonus(G, u); u.movedFrom = u.loc; u.loc = me.loc; u.porterJoin = G.turnNo;
+      log(G, (ctx.srcName || 'Fae Porter') + ': ' + u.c.name + ' moves here too.', pi);
+      updateControl(G);
+      await fireUnit(G, u, 'move'); await fireUnit(G, u, 'moveBf');
+    },
+    // The Syren: move a friendly unit at a battlefield to your base.
+    syren: async function (G, pi, e, tg, ctx) {
+      var mine = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.loc !== 'base' && !u.noMove; }); if (!mine.length) return;
+      var t = syrenTarget(G, pi);
+      G.cardsHint = mine;
+      var k = await choose(G, pi, ctx.srcName || 'The Syren', 'Move which unit to your base?', mine.map(function (u) { return u.c.name + ' (' + locName(G, u.loc) + ')'; }), false, t ? Math.max(0, mine.indexOf(t.u)) : 0);
+      await effectMove(G, mine[k == null ? 0 : k], 'base');
+    },
     windrider: async function (G, pi, e, tg, ctx) {
       var u = ctx.src; if (!u) return;
-      if (u.moveTurn !== G.turnNo) { u.moveTurn = G.turnNo; u.moveN = 0; }
-      u.moveN++;
-      if (u.moveN === 3) addPoints(G, pi, 1, (ctx.srcName || 'Yasuo') + ' moved a third time this turn');
+      if (u.moveTurn === G.turnNo && u.moveN === 3) addPoints(G, pi, 1, (ctx.srcName || 'Yasuo') + ' moved a third time this turn');
     },
     jhinAdd: async function (G, pi, e, tg, ctx) { var p = G.players[pi]; p.pool = (p.pool || 0) + 1; p.poolPower = (p.poolPower || 0) + 1; log(G, (ctx.srcName || 'Jhin') + ': add 1 energy and 1 power.', pi); },
     // Ki Barrier: prevent the next 7 damage to a unit this turn.
@@ -2362,6 +2395,11 @@ var RT = (function () {
     // Budapest/Manila lists (Dec 2026 recheck)
     jhinmurderousartist: { sim: 'all', moveFx: [{ op: 'jhinAdd' }] },
     yasuowindrider: { sim: 'all', moveFx: [{ op: 'windrider' }] },
+    kaynunleashed: { sim: 'all', kaynShield: true },
+    pakaaprotector: { sim: 'all', moveFx: [{ op: 'pakaa' }] },
+    faeporter: { sim: 'all', moveBfFx: [{ op: 'faePorter' }] },
+    thesyren: { sim: 'all', gearActs: [{ label: '1 energy, exhaust: move a friendly unit at a battlefield to your base', energy: 1, effs: [{ op: 'syren' }],
+      aiValue: function (G, pi) { var t = syrenTarget(G, pi); return t ? t.v : -5; } }] },
     vilemaw: { sim: 'all', vilemaw: true },
     gemjammer: { sim: 'all', play: [{ op: 'gemJam' }] },
     sandswepttomb: { sim: 'all' },   // in cardCost (approximate: any spell that can choose a friendly unit, while you have a unit there)
@@ -2485,6 +2523,7 @@ var RT = (function () {
     if (sc.spellEnergy) c.P.spellEnergy = true;
     ['vilemaw', 'revealEnergy', 'restorer', 'trashCost', 'forbiddenTech', 'copyBest', 'dragonDiscount', 'gemDragon', 'addEnergy'].forEach(function (k) { if (sc[k] != null) c.P[k] = sc[k]; });
     if (sc.onDiscard) c.P.onDiscard = true;
+    if (sc.kaynShield) c.P.kaynShield = true;
     if (sc.rocket) c.P.rocket = true;
     if (sc.kw) Object.assign(c.P.kw, sc.kw);
     if (sc.hiddenFx) c.P.trig.playHidden = [{ effs: sc.hiddenFx }];
@@ -3744,6 +3783,7 @@ var RT = (function () {
   }
   async function checkDeaths(G) {
     await flushPending(G);
+    G.units.forEach(function (u) { if (u.damage && u.c.P.kaynShield && u.moveTurn === G.turnNo && u.moveN >= 2) { u.damage = 0; log(G, u.c.name + ' moved twice this turn: no damage taken.', u.ctrl); } });
     for (var guard = 0; guard < 50; guard++) {
       var dying = G.units.filter(function (u) { var dm = u.damage - (u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0); return dm > 0 && (dm >= might(u) || u.lethal || G.decreeTurn === G.turnNo); });
       if (!dying.length) break;
@@ -3765,6 +3805,7 @@ var RT = (function () {
   }
   async function fireUnit(G, u, ev) {
     if (u.dead) return;
+    if (ev === 'move') { if (u.moveTurn !== G.turnNo) { u.moveTurn = G.turnNo; u.moveN = 0; } u.moveN++; }   // moves this turn (Windrider, Kayn)
     await fireTrig(G, u.ctrl, u.c, ev, { src: u, loc: u.loc, srcName: u.c.name });
     // abilities granted by attached Equipment ("When I conquer, ..." on the gear means the equipped unit)
     var eq = (u.equips || []).filter(function (g) { return g.c.P.hostTrig && g.c.P.hostTrig[ev]; });
@@ -4315,7 +4356,8 @@ var RT = (function () {
     updateControl(G);
     for (var i = 0; i < movers.length; i++) { await fireUnit(G, movers[i], 'move'); if (dest !== 'base') await fireUnit(G, movers[i], 'moveBf'); }
     if (dest !== 'base' && G.winner == null) {
-      var here = movers.filter(function (u) { return !u.dead && u.loc === dest; });
+      var here = G.units.filter(function (u) { return !u.dead && u.loc === dest && u.ctrl === pi && (movers.indexOf(u) >= 0 || u.porterJoin === G.turnNo); });
+      here.forEach(function (u) { u.porterJoin = null; });
       var enemies = unitsAt(G, dest, opp(pi));
       if (here.length && enemies.length) await combat(G, pi, dest, here, enemies);
       else if (here.length && G.bfs[dest].ctrl !== pi) await contest(G, pi, dest);
@@ -5055,6 +5097,11 @@ var RT = (function () {
       keys: ['Yasuo - Remorseful', 'Akali - Silent', 'Last Breath', 'Wind and Ghosts', 'Tornado Warrior', 'Ride The Wind'],
       tips: ['Use the legend on an exhausted unit: it can move onto a battlefield again the same turn.', 'Yasuo, Remorseful deals his Might to an enemy when he attacks: attack into their best unit.', 'Wind and Ghosts banishes small units for good.'],
       ai: { key: { 'Yasuo - Remorseful': 3, 'Akali - Silent': 2, 'Last Breath': 2, 'Tornado Warrior': 1.5 }, attack: 'normal', reserve: 2, hideEager: true } },
+    yasuomove: { style: 'Tempo / movement (Windrider)', source: 'Player-submitted list (legend, runes and battlefields assumed: Yasuo, Unforgiven; Chaos 8 / Calm 4; Seat of Power, Sunken Temple, Targon\'s Peak)',
+      plan: 'A unit-heavy Chaos movement deck where every move does something: Pakaa Protector draws units or gets +2 Might, Shadow Order Disciple burns for +1 Might, Traveling Merchant filters, Akali gets +2 Might at a battlefield, and Fae Porter brings a second unit along. Blade of the Exile gives a unit +3 Might and Ganking. Yasuo, Windrider (3 copies) scores a point on his third move in a turn: his own move, Ride the Wind, the legend, The Syren (to base) and Fae Porter all count. Vex stuns units the opponent plays at her battlefield; Kayn takes no damage after moving twice.',
+      keys: ['Yasuo - Windrider', 'Blade of the Exile', 'Vex - Apathetic', 'Ride the Wind', 'Fae Porter', 'The Syren'],
+      tips: ['Windrider\'s cheapest three-move turn: move to a battlefield, Ride the Wind somewhere else (he readies), move again; or end with The Syren back to base for 1 energy.', 'Fae Porter moving to a battlefield can bring Windrider along: that counts as one of his moves.', 'Put Blade of the Exile on a unit without Ganking so it can hop between battlefields.', 'Move Kayn twice before a fight and he takes no damage.'],
+      ai: { key: { 'Yasuo - Windrider': 3, 'Vex - Apathetic': 2, 'Akali - Silent': 1.5, 'Kayn - Unleashed': 1.5 }, attack: 'normal', reserve: 0, windSave: true } },
     yasuowind: { style: 'Tempo / movement (Windrider)', source: 'riftwatch.gg (Lille Regional Qualifier 18th, GG Boky, 11-2; banned Stellacorn Herder, Zhonya\'s Hourglass and Stacked Deck replaced with 2 Adaptatron, 2 Rebuke, a third Irelia and a third Charm from its sideboard)',
       plan: 'Calm/Chaos movement deck. Early on, cheap units (Lonely Poro, Teemo, Traveling Merchant, Tideturner) take battlefields one at a time while Defy and Hard Bargain protect them. Yasuo, Windrider is the finisher: he has Ganking, and the third time he moves in a turn you score a point. A three-move turn is his own move, Ride the Wind (move and ready, so he can move again) and the legend (to or from base); Tideturner\'s swap also counts. Stop on empty battlefields along the way to conquer them too. Lone attackers get bigger from Mask of Foresight and En Garde.',
       keys: ['Yasuo - Windrider', 'Ride the Wind', 'Irelia - Fervent', 'Tideturner', 'Mask of Foresight', 'Hard Bargain'],
@@ -6045,6 +6092,22 @@ var RT = (function () {
   // Yasuo, Windrider: plan a turn of three moves (his third move scores a point). Move sources: his own move (Ganking),
   // Ride the Wind (move + ready = two moves), the Yasuo legend (to or from base), Tideturner from hand (swaps him to base).
   // Each stop at an empty battlefield we don't hold also conquers it.
+  // The Syren's target: Windrider for his third move (a point), else a unit the opponent can kill where it stands (after attacking).
+  function syrenTarget(G, pi) {
+    if (G.active !== pi || G.showdownAt != null) return null;
+    if (G.windHint && G.windHint.u.ctrl === pi && G.windHint.u.loc !== 'base' && G.units.indexOf(G.windHint.u) >= 0) return { u: G.windHint.u, v: 9 };
+    var w = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.loc !== 'base' && windNext(G, u); })[0];
+    if (w) return { u: w, v: 5 };
+    if (G.aiPreAttack) return null;
+    var threat = G.units.filter(function (u) { return u.ctrl === opp(pi) && !u.dead; }).reduce(function (s2, u) { return s2 + might(u, 'att'); }, 0);
+    var best = null;
+    G.units.forEach(function (u) {
+      if (u.ctrl !== pi || u.dead || u.loc === 'base' || u.noMove) return;
+      var def = unitsAt(G, u.loc, pi).reduce(function (s2, v) { return s2 + might(v, 'def'); }, 0);
+      if (threat >= def && unitValue(u) >= 4 && (!best || unitValue(u) > unitValue(best))) best = u;
+    });
+    return best ? { u: best, v: 1.5 } : null;
+  }
   function windDestScore(G, pi, W, d, last) {
     if (d === 'base') return last ? 1 : 0.2;
     var en = unitsAt(G, d, opp(pi)), em = en.reduce(function (s2, v) { return s2 + might(v, 'def'); }, 0);
@@ -6067,7 +6130,9 @@ var RT = (function () {
     var rtw = function () { return p.hand.filter(function (x) { return x.c.type === 'Spell' && x.c.P.spell.length === 1 && x.c.P.spell[0].op === 'moveUnit' && x.c.P.spell[0].ready && x.c.P.spell[0].t.sel === 'friendly' && canPlay(G, pi, x.iid, false).ok; }); };
     var tide = function () { return p.hand.filter(function (x) { return norm(x.c.name) === 'tideturner' && canPlay(G, pi, x.iid, false).ok; }); };
     // can three moves be reached with the energy we have?
-    var E = energyAvail(p), n = W.ex ? 0 : 1, r = rtw().length, legend = li >= 0 && canUseLegend(G, pi, li).ok, t = tide().length;
+    var syr = function () { return p.gear.filter(function (g) { return norm(g.c.name) === 'thesyren' && canUseGear(G, pi, g.iid, 0).ok; }); };
+    var E = energyAvail(p), n = W.ex ? 0 : 1, r = rtw().length, legend = li >= 0 && canUseLegend(G, pi, li).ok, t = tide().length, sy = syr().length;
+    if (sy && E >= 1) { n += 1; E -= 1; }
     while (r > 0 && E >= 2) { n += 2; E -= 2; r--; }
     if (legend && E >= 2) { n += 1; E -= 2; }
     if (t > 0 && E >= 2) n += 1;
@@ -6086,6 +6151,9 @@ var RT = (function () {
         d = W.loc === 'base' ? windBest(G, pi, W, G.bfs.map(function (b, i) { return i; }), last) : 'base'; if (d == null) break;
         G.windHint = { u: W, dest: d };
         try { await useLegend(G, pi, li, null); } finally { G.windHint = null; }
+      } else if (W.loc !== 'base' && syr().length) {
+        G.windHint = { u: W, dest: 'base' };
+        try { await useGear(G, pi, syr()[0].iid, 0); } finally { G.windHint = null; }
       } else if (W.loc !== 'base' && tide().length) {
         G.windHint = { u: W, dest: 'base' };
         try { await playCard(G, pi, tide()[0].iid, { targets: [W.uid] }); } finally { G.windHint = null; }
@@ -6268,7 +6336,7 @@ var RT = (function () {
       G.units.forEach(function (u) { if (u.ctrl === pi && u.empowered) out.push(u.c.name); });
       return out;
     },
-    canUseGear: canUseGear, useGear: recorded('gear', useGear), seraphineReady: seraphineReady, deploySpots: deploySpots,  roostSpots: roostSpots, energyAvail: energyAvail, hideSpots: hideSpots, hideCard: recorded('hide', hideCard), canEquip: canEquip, equipGear: recorded('equip', equipGear), equipCostText: equipCostText, canUseUnit: canUseUnit, useUnit: recorded('unit', useUnit), canFlow: canFlow, playFlow: recorded('flow', playFlow), legendActs: legendActs, canUseLegend: canUseLegend, useLegend: recorded('legend', useLegend), canMove: canMove, moveUnits: recorded('move', moveUnits), unitsAt: unitsAt, might: might, kwOf: kwOf,
+    checkDeaths: checkDeaths, canUseGear: canUseGear, useGear: recorded('gear', useGear), seraphineReady: seraphineReady, deploySpots: deploySpots,  roostSpots: roostSpots, energyAvail: energyAvail, hideSpots: hideSpots, hideCard: recorded('hide', hideCard), canEquip: canEquip, equipGear: recorded('equip', equipGear), equipCostText: equipCostText, canUseUnit: canUseUnit, useUnit: recorded('unit', useUnit), canFlow: canFlow, playFlow: recorded('flow', playFlow), legendActs: legendActs, canUseLegend: canUseLegend, useLegend: recorded('legend', useLegend), canMove: canMove, moveUnits: recorded('move', moveUnits), unitsAt: unitsAt, might: might, kwOf: kwOf,
     equipBonus: equipBonus, describeEffect: describeEffect, cardCost: cardCost, aiTurn: aiTurn, deckCoverage: deckCoverage, cardDomains: cardDomains
   };
 })();

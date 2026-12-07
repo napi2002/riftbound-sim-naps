@@ -181,6 +181,36 @@ async function fresh(opts) {
   p.hand = [{ iid: ++iid, c: card('Ride The Wind') }];
   await RT.aiTurn(G, 0);
   check('AI uses Ride the Wind to give Windrider three moves and score', G.log.some(l => /moved a third/.test(l.t)), G);
+  // Pakaa Protector: a non-unit on top is trashed and it gets +2 Might; a unit on top is drawn
+  G = await fresh(); p = G.players[0]; G.units = G.units.filter(x => x.ctrl !== 1);
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });
+  const pk = unit(G, 0, 'Pakaa Protector', 'base'); const pm = RT.might(pk);
+  p.deck.unshift({ iid: ++iid, c: card('Defy') }); const hand0 = p.hand.length;
+  await RT.moveUnits(G, 0, [pk.uid], 0);
+  const ok1 = RT.might(pk) === pm + 2 && p.trash.some(x => x.c.name === 'Defy');
+  pk.ex = false; p.deck.unshift({ iid: ++iid, c: card('Scuttle Crab') });
+  await RT.moveUnits(G, 0, [pk.uid], 'base');
+  check('Pakaa Protector: trashes a non-unit for +2 Might, draws a unit', ok1 && p.hand.some(x => x.c.name === 'Scuttle Crab'), G);
+  // Fae Porter brings another unit along (pay 1 Chaos power), and it counts as that unit's move
+  G = await fresh({ ask: async r => r.type === 'choice' ? (r.auto != null ? r.auto : 0) : (r.auto != null ? r.auto : (r.cands ? r.cands[0] : true)) }); p = G.players[0]; G.units = G.units.filter(x => x.ctrl !== 1);
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });
+  p.runes = [{ d: 'Chaos', ex: false }];
+  const fp = unit(G, 0, 'Fae Porter', 'base'); const yb = unit(G, 0, 'Yasuo - Windrider', 'base', false);
+  yb.moveTurn = G.turnNo; yb.moveN = 2;
+  await RT.moveUnits(G, 0, [fp.uid], 0);
+  check('Fae Porter brings Windrider along (his third move scores)', yb.loc === 0 && G.log.some(l => /moved a third/.test(l.t)), G);
+  // The Syren moves a unit at a battlefield to base; Kayn takes no damage after moving twice
+  G = await fresh(); p = G.players[0]; G.units = G.units.filter(x => x.ctrl !== 1);
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });
+  p.runes = [{ d: 'Chaos', ex: false }];
+  const sy = { iid: ++iid, c: card('The Syren'), ex: false, loc: 'base' }; p.gear.push(sy);
+  const ys = unit(G, 0, 'Yasuo - Windrider', 0); ys.moveTurn = G.turnNo; ys.moveN = 2;
+  await RT.useGear(G, 0, sy.iid, 0);
+  check('The Syren moves Windrider to base (third move scores)', ys.loc === 'base' && G.log.some(l => /moved a third/.test(l.t)), G);
+  const ky = unit(G, 0, 'Kayn - Unleashed', 0); ky.moveTurn = G.turnNo; ky.moveN = 2; ky.damage = 9;
+  const kz = unit(G, 0, 'Kayn - Unleashed', 1); kz.moveTurn = G.turnNo; kz.moveN = 1; kz.damage = 9;
+  await RT.checkDeaths(G);
+  check('Kayn, Unleashed takes no damage after moving twice (dies after one move)', !ky.dead && ky.damage === 0 && kz.dead, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
