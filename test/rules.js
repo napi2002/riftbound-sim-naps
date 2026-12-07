@@ -211,6 +211,14 @@ async function fresh(opts) {
   const kz = unit(G, 0, 'Kayn - Unleashed', 1); kz.moveTurn = G.turnNo; kz.moveN = 1; kz.damage = 9;
   await RT.checkDeaths(G);
   check('Kayn, Unleashed takes no damage after moving twice (dies after one move)', !ky.dead && ky.damage === 0 && kz.dead, G);
+  // Moonfall on your own turn: pull an enemy unit (even from its base) to your battlefield, -2 Might, then they fight
+  G = await fresh({ ask: async r => r.type === 'choice' ? (r.auto != null ? r.auto : 0) : (r.auto != null ? r.auto : (r.cands ? r.cands[0] : true)) }); p = G.players[0];
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });
+  p.runes = []; for (let i = 0; i < 6; i++) p.runes.push({ d: i % 2 ? 'Mind' : 'Chaos', ex: false });
+  unit(G, 0, 'Vex - Apathetic', 0); const mfE = unit(G, 1, 'Scuttle Crab', 'base');
+  const mfc = { iid: ++iid, c: card('Moonfall') }; p.hand = [mfc];
+  await RT.playCard(G, 0, mfc.iid, {});
+  check('Moonfall pulls an enemy from its base on your turn and they fight', mfE.dead && G.log.some(l => /Moonfall moves Scuttle Crab/.test(l.t)), G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();

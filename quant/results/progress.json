@@ -260,6 +260,12 @@
    "area": "Tier list",
    "title": "Rerun after the Tideturner fix; player Windrider list added",
    "detail": "Full 22,440-game run on engine fce2140 plus the new list's 1,360 games on da01c8d (its new cards are used by no other deck). Rankings barely moved: Ornn, Master Yi and Irelia stay S. Both Windrider lists land in B: the Lille list 50.6% adjusted (25.5% raw), the player list 49.5% adjusted (51.1% raw). The adjustment puts the stronger sim deck slightly lower because it leans on deck features (unit count, Might) learned from decks with real results; with no tournament data for either list, the raw sim numbers are the better comparison between them."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Engine",
+   "title": "Moonfall fixed: pull an enemy unit on your own turn",
+   "detail": "Moonfall only offered to move an enemy unit when cast during a showdown at that battlefield, and never from the enemy's base. It now always offers any enemy unit, the move fires its move triggers, and on your own turn the units there fight (after the -2 Might). The AI pulls in a unit it can then beat. Diana went from 43.2% to 50.7% against the field over the same 544 games. Tested."
   }
  ]
 }

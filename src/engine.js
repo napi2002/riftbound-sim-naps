@@ -1499,22 +1499,30 @@ var RT = (function () {
       if (!spots.length) return;
       var loc = ctx.loc != null && spots.indexOf(ctx.loc) >= 0 ? ctx.loc : G.showdownAt != null && spots.indexOf(G.showdownAt) >= 0 ? G.showdownAt : null;
       if (loc == null) {
-        var best = spots.slice().sort(function (a, b) { return unitsAt(G, b, opp(pi)).length - unitsAt(G, a, opp(pi)).length; })[0];
+        var best = spots.slice().sort(function (a, b) { return (moonPull(G, pi, b) ? 10 : 0) + unitsAt(G, b, opp(pi)).length - (moonPull(G, pi, a) ? 10 : 0) - unitsAt(G, a, opp(pi)).length; })[0];
         var k = await choose(G, pi, ctx.srcName || 'Moonfall', 'Choose a battlefield where you have units:', spots.map(function (i) { return bfName(G, i); }), false, spots.indexOf(best));
         loc = spots[k == null ? 0 : k];
       }
-      // only pull an enemy into a fight we are already in (a showdown here), and only one we can then beat
-      if (G.showdownAt === loc) {
-        var mine = unitsAt(G, loc, pi).reduce(function (s, u) { return s + might(u); }, 0);
-        var foes = G.units.filter(function (u) { return u.ctrl !== pi && u.loc !== loc && u.loc !== 'base' && !u.dead && u.c.P.untargetable !== 'always'; });
-        var cand = foes.filter(function (u) { return Math.max(0, might(u) - 2) <= 2; }).sort(function (a, b) { return unitValue(b) - unitValue(a); });
-        var labels = foes.map(function (u) { return u.c.name + ' (' + bfName(G, u.loc) + ')'; });
-        var pk = foes.length ? await choose(G, pi, ctx.srcName || 'Moonfall', 'Move an enemy unit to ' + bfName(G, loc) + '?', labels, true, cand.length && mine > 2 ? foes.indexOf(cand[0]) : null) : null;
-        if (pk != null && foes[pk]) { foes[pk].loc = loc; updateControl(G); log(G, (ctx.srcName || 'Moonfall') + ' moves ' + foes[pk].c.name + ' to ' + bfName(G, loc) + '.', pi); }
+      // You may move up to one enemy unit (from anywhere, its base included) to that battlefield.
+      var foes = G.units.filter(function (u) { return u.ctrl !== pi && u.loc !== loc && !u.dead && u.c.P.untargetable !== 'always'; });
+      if (foes.length) {
+        var pick = moonPull(G, pi, loc);
+        G.cardsHint = foes;
+        var pk = await choose(G, pi, ctx.srcName || 'Moonfall', 'Move an enemy unit to ' + bfName(G, loc) + '?', foes.map(function (u) { return u.c.name + ' (' + locName(G, u.loc) + ')'; }), true, pick ? foes.indexOf(pick) : null);
+        if (pk != null && foes[pk]) {
+          var f = foes[pk]; leaveBonus(G, f); f.movedFrom = f.loc; f.loc = loc; updateControl(G);
+          log(G, (ctx.srcName || 'Moonfall') + ' moves ' + f.c.name + ' to ' + bfName(G, loc) + '.', pi);
+          await fireUnit(G, f, 'move'); await fireUnit(G, f, 'moveBf');
+        }
       }
       var en = unitsAt(G, loc, opp(pi));
       en.forEach(function (u) { u.temp -= 2; });
       log(G, (ctx.srcName || 'Moonfall') + ': enemy units at ' + bfName(G, loc) + ' get -2 Might this turn (' + en.length + ').', pi);
+      // On your own turn (not in a showdown), units of both players at the battlefield fight.
+      if (G.active === pi && G.showdownAt == null && G.winner == null) {
+        var mineH = unitsAt(G, loc, pi), foesH = unitsAt(G, loc, opp(pi));
+        if (mineH.length && foesH.length) await combat(G, pi, loc, mineH, foesH);
+      }
     },
     seatDraw: async function (G, pi, e, tg, ctx) {
       var n = G.bfs.filter(function (b, i) { return b.ctrl === pi && i !== ctx.loc; }).length;
@@ -1740,9 +1748,10 @@ var RT = (function () {
     akshanSteal: function (G, pi) { return G.players[opp(pi)].gear.length && canPay(G.players[pi], 0, 2, ['Body']) ? 2 : 0; },
     voidAssault: function (G, pi) { return G.bfs.some(function (b, i) { return b.ctrl !== pi && unitsAt(G, i, opp(pi)).length <= 1; }) && G.active === pi ? 3 : 0.5; },
     moonfall: function (G, pi) {
-      var at = G.showdownAt;
-      if (at != null && unitsAt(G, at, pi).length) { var n = unitsAt(G, at, opp(pi)).length; return n ? 1.5 * n + (trickFlips(G, pi, at, 2 * n) ? 3 : 0) : 0; }
-      return G.bfs.some(function (b, i) { return unitsAt(G, i, pi).length && unitsAt(G, i, opp(pi)).length; }) ? 1 : 0;
+      var at = G.showdownAt, best = 0;
+      if (at != null && unitsAt(G, at, pi).length) { var n = unitsAt(G, at, opp(pi)).length, pl = moonPull(G, pi, at); return (n ? 1.5 * n + (trickFlips(G, pi, at, 2 * n) ? 3 : 0) : 0) + (pl ? unitValue(pl) : 0); }
+      G.bfs.forEach(function (b, i) { if (!unitsAt(G, i, pi).length) return; var pl = moonPull(G, pi, i); var v = pl ? unitValue(pl) + 1 : unitsAt(G, i, opp(pi)).length ? 1 : 0; if (v > best) best = v; });
+      return best;
     },
     recur: function (G, pi, e) { return Math.min(e.n, G.players[pi].trash.filter(function (x) { return x.c.type === 'Unit'; }).length) * 1.6; },
     reanimate: function (G, pi) { var u = G.players[pi].trash.filter(function (x) { return x.c.type === 'Unit'; }); return u.length ? Math.max.apply(null, u.map(function (x) { return (x.c.energy || 0) + (x.c.might || 0); })) : -5; },
@@ -5556,6 +5565,17 @@ var RT = (function () {
       if (threat >= def && unitValue(u) >= 4 && (!best || unitValue(u) > unitValue(best))) best = u;
     });
     return best ? { u: best, v: 1.5 } : null;
+  }
+  // Moonfall: the enemy unit worth pulling to battlefield loc, if after -2 Might to every enemy there we win the fight.
+  function moonPull(G, pi, loc) {
+    var mine = unitsAt(G, loc, pi).reduce(function (s2, u) { return s2 + (dealsDamage(u) ? might(u, G.active === pi ? 'att' : 'def') : 0); }, 0);
+    if (!mine) return null;
+    var here = unitsAt(G, loc, opp(pi)), hereM = here.reduce(function (s2, u) { return s2 + Math.max(0, might(u, 'def') - 2); }, 0);
+    var fights = G.showdownAt === loc || (G.active === pi && G.showdownAt == null);
+    if (!fights) return null;
+    var cand = G.units.filter(function (u) { return u.ctrl !== pi && u.loc !== loc && !u.dead && u.c.P.untargetable !== 'always' && Math.max(0, might(u, 'def') - 2) + hereM < mine; })
+      .sort(function (a, b) { return unitValue(b) - unitValue(a); });
+    return cand[0] || null;
   }
   function windDestScore(G, pi, W, d, last) {
     if (d === 'base') return last ? 1 : 0.2;
