@@ -164,6 +164,23 @@ async function fresh(opts) {
   const w2 = wind();
   mv.push((await RT.moveUnits(G, 0, [yw.uid], 'base')).ok);
   check('Yasuo, Windrider scores 1 point on his third move in a turn (not before)', mv.every(Boolean) && w2 === 0 && wind() === 1, G);
+  // Tideturner's swap is a move for Windrider (third move scores)
+  G = await fresh(); p = G.players[0]; G.units = G.units.filter(x => x.ctrl !== 1);
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });
+  const yt = unit(G, 0, 'Yasuo - Windrider', 'base');
+  await RT.moveUnits(G, 0, [yt.uid], 0); yt.ex = false; await RT.moveUnits(G, 0, [yt.uid], 1);
+  p.runes = []; for (let i = 0; i < 4; i++) p.runes.push({ d: 'Calm', ex: false });
+  const tt = { iid: ++iid, c: card('Tideturner') }; p.hand = [tt];
+  await RT.playCard(G, 0, tt.iid, { targets: [yt.uid] });
+  check("Tideturner's swap counts as Windrider's third move", yt.loc === 'base' && G.log.some(l => /moved a third/.test(l.t)), G);
+  // The AI finds a three-move turn: Windrider ready at base + Ride the Wind + energy
+  G = await fresh(); p = G.players[0]; G.units = G.units.filter(x => x.ctrl !== 1); G.players[1].hand = [];
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });
+  const ya = unit(G, 0, 'Yasuo - Windrider', 'base');
+  p.runes = []; for (let i = 0; i < 4; i++) p.runes.push({ d: i % 2 ? 'Calm' : 'Chaos', ex: false });
+  p.hand = [{ iid: ++iid, c: card('Ride The Wind') }];
+  await RT.aiTurn(G, 0);
+  check('AI uses Ride the Wind to give Windrider three moves and score', G.log.some(l => /moved a third/.test(l.t)), G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();

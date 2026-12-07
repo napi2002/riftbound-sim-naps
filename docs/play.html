@@ -568,7 +568,7 @@ var RT = (function () {
       list: L("1 Kennen - Storm of Shuriken; 2 Bedeviling Stranger; 1 Edge of Night; 2 Fizz - Trickster; 2 Gust; 1 Hard Bargain; 2 Last Rites; 3 Lightning Rush; 2 Reckless Innovator; 2 Ride the Wind; 1 Salvage; 3 Seal of Discord; 2 Star-Crossed; 2 Switcheroo; 3 Tail-Cloaked Matriarch; 1 The Good Stuff; 1 Tideturner; 3 Tornado Warrior; 3 Traveling Merchant; 3 Trifarian Captain") },
     { id: "yasuowind", name: "Yasuo (Windrider)", label: "Lille Regional Qualifier 18th of 1,949 (Apr 2026) · banned cards replaced from its sideboard", legend: "Yasuo - Unforgiven", champion: "Yasuo - Windrider", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Seat of Power", "Sunken Temple", "Targon's Peak"],
-      list: L("1 Yasuo - Windrider; 2 Charm; 3 Defy; 3 Discipline; 3 En Garde; 2 Hard Bargain; 2 Heart of Dark Ice; 3 Irelia - Fervent; 3 Lonely Poro; 2 Mask of Foresight; 3 Ride the Wind; 1 Stacked Deck; 2 Switcheroo; 1 Teemo - Scout; 3 Tideturner; 2 Traveling Merchant; 2 Adaptatron; 2 Rebuke") },
+      list: L("1 Yasuo - Windrider; 3 Defy; 3 Discipline; 3 En Garde; 2 Hard Bargain; 2 Heart of Dark Ice; 3 Irelia - Fervent; 3 Lonely Poro; 2 Mask of Foresight; 3 Ride the Wind; 3 Charm; 2 Switcheroo; 1 Teemo - Scout; 3 Tideturner; 2 Traveling Merchant; 2 Adaptatron; 2 Rebuke") },
     { id: "yasuo", name: "Yasuo", label: "Haven Online Challenger #3 16th (Aug 2026) · banned cards replaced", legend: "Yasuo - Unforgiven", champion: "Yasuo - Remorseful", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Forbidding Waste", "Targon's Peak", "The Candlelit Sanctum"],
       list: L("1 Yasuo - Remorseful; 3 Steel Paws; 1 Scuttle Crab; 2 Tideturner; 2 Treasure Hunter; 3 Tornado Warrior; 3 Akali - Silent; 2 Vex - Apathetic; 2 Adaptatron; 1 Charm; 3 Defy; 2 Back Off; 1 Mystic Reversal; 1 Twilight Shroud; 3 Discipline; 1 Flash; 1 Not So Fast; 2 Ride the Wind; 1 Switcheroo; 1 Last Breath; 2 Star-Crossed; 1 Wind and Ghosts; 1 Boots of Swiftness") },
@@ -1555,7 +1555,7 @@ var RT = (function () {
   }
   async function moveChosen(G, pi, u, title) {
     var ds = destinations(G, u);
-    var auto = u.ctrl === pi ? ds.indexOf(ds.filter(function (d) { return d !== 'base' && G.bfs[d].ctrl !== pi && !unitsAt(G, d, opp(pi)).length; })[0]) : ds.indexOf('base');
+    var auto = G.windHint && G.windHint.u === u && ds.indexOf(G.windHint.dest) >= 0 ? ds.indexOf(G.windHint.dest) : u.ctrl === pi ? ds.indexOf(ds.filter(function (d) { return d !== 'base' && G.bfs[d].ctrl !== pi && !unitsAt(G, d, opp(pi)).length; })[0]) : ds.indexOf('base');
     var k = await choose(G, pi, title, 'Move ' + u.c.name + ' to:', ds.map(function (d) { return d === 'base' ? (u.ctrl === pi ? 'Your base' : 'Its base') : bfName(G, d); }), false, auto < 0 ? 0 : auto);
     if (k == null) return;
     await effectMove(G, u, ds[k]);
@@ -1667,8 +1667,9 @@ var RT = (function () {
     swapLoc: async function (G, pi, e, tg, ctx) {
       var me = ctx.src, u = tg[0];
       if (!me || !u || me === u) return;
-      var a = me.loc; me.loc = u.loc; u.loc = a; updateControl(G);
+      var a = me.loc; me.movedFrom = me.loc; u.movedFrom = u.loc; me.loc = u.loc; u.loc = a; updateControl(G);
       log(G, me.c.name + ' and ' + u.c.name + ' swap places.', pi);
+      await fireUnit(G, me, 'move'); await fireUnit(G, u, 'move');
     },
     fizz: async function (G, pi, e, tg, ctx) {
       var p = G.players[pi], spells = p.trash.filter(function (x) { return x.c.type === 'Spell' && (x.c.energy || 0) <= 3 && x.c.P.spell.length && !x.c.P.counter && canPay(p, 0, x.c.power || 0, cardDomains(x.c)); });
@@ -3833,6 +3834,7 @@ var RT = (function () {
   }
   function autoChoose(G, pi, e, cands) {
     if (!cands.length) return null;
+    if (G.windHint && (e.op === 'moveUnit' || e.op === 'swapLoc') && cands.indexOf(G.windHint.u) >= 0) return G.windHint.u;
     if (e.op === 'blink') { var bb = cands.slice().sort(function (a, b) { return blinkValue(G, pi, b) - blinkValue(G, pi, a); })[0]; return blinkValue(G, pi, bb) > 0.5 ? bb : null; }
     var enemies = cands.filter(function (u) { return u.ctrl !== pi; });
     var friends = cands.filter(function (u) { return u.ctrl === pi; });
@@ -4085,7 +4087,18 @@ var RT = (function () {
   }
   // Yasuo's legend: best unit at base to move onto a battlefield it takes or wins (only on your own turn, outside a showdown).
   function windNext(G, u) { return norm(u.c.name) === 'yasuowindrider' && u.moveTurn === G.turnNo && u.moveN === 2; }
+  // After attacking: bring Windrider home if the opponent's units can beat him where he stands next turn.
+  function windSave(G, pi) {
+    if (G.active !== pi || G.showdownAt != null || G.aiPreAttack) return null;
+    var W = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && !u.noMove && u.loc !== 'base' && norm(u.c.name) === 'yasuowindrider'; })[0];
+    if (!W) return null;
+    var threat = G.units.filter(function (u) { return u.ctrl === opp(pi) && !u.dead; }).reduce(function (s2, u) { return s2 + might(u, 'att'); }, 0);
+    var def = unitsAt(G, W.loc, pi).reduce(function (s2, u) { return s2 + might(u, 'def'); }, 0);
+    return threat >= def ? { u: W, loc: 'base', v: 3 } : null;
+  }
   function yasuoPlan(G, pi) {
+    if (G.windHint && G.windHint.u.ctrl === pi && G.units.indexOf(G.windHint.u) >= 0) return { u: G.windHint.u, loc: G.windHint.dest, v: 9 };
+    var sv = aiOf(G, pi).windSave && windSave(G, pi); if (sv) return sv;
     if (G.active !== pi || G.showdownAt != null) return null;
     var home = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.loc === 'base' && !u.noMove; }).sort(function (a, b) { return might(b) - might(a); });
     var best = null;
@@ -5042,11 +5055,11 @@ var RT = (function () {
       keys: ['Yasuo - Remorseful', 'Akali - Silent', 'Last Breath', 'Wind and Ghosts', 'Tornado Warrior', 'Ride The Wind'],
       tips: ['Use the legend on an exhausted unit: it can move onto a battlefield again the same turn.', 'Yasuo, Remorseful deals his Might to an enemy when he attacks: attack into their best unit.', 'Wind and Ghosts banishes small units for good.'],
       ai: { key: { 'Yasuo - Remorseful': 3, 'Akali - Silent': 2, 'Last Breath': 2, 'Tornado Warrior': 1.5 }, attack: 'normal', reserve: 2, hideEager: true } },
-    yasuowind: { style: 'Tempo / movement (Windrider)', source: 'riftwatch.gg (Lille Regional Qualifier 18th, GG Boky, 11-2; Stellacorn Herder and Zhonya\'s Hourglass replaced with 2 Adaptatron, 2 Rebuke and a third Irelia from its sideboard)',
-      plan: 'Calm/Chaos movement deck around Yasuo, Windrider: he has Ganking (moves battlefield to battlefield) and the third time he moves in a turn you score a point. Chain his moves with Ride the Wind (move and ready), Tideturner\'s swap and the legend (move a unit to or from base, even exhausted). Lone attackers get bigger from Mask of Foresight and En Garde, and Irelia, Fervent is a second Deflect threat. Hard Bargain and Defy counter removal; Rebuke and Switcheroo break blockers.',
+    yasuowind: { style: 'Tempo / movement (Windrider)', source: 'riftwatch.gg (Lille Regional Qualifier 18th, GG Boky, 11-2; banned Stellacorn Herder, Zhonya\'s Hourglass and Stacked Deck replaced with 2 Adaptatron, 2 Rebuke, a third Irelia and a third Charm from its sideboard)',
+      plan: 'Calm/Chaos movement deck. Early on, cheap units (Lonely Poro, Teemo, Traveling Merchant, Tideturner) take battlefields one at a time while Defy and Hard Bargain protect them. Yasuo, Windrider is the finisher: he has Ganking, and the third time he moves in a turn you score a point. A three-move turn is his own move, Ride the Wind (move and ready, so he can move again) and the legend (to or from base); Tideturner\'s swap also counts. Stop on empty battlefields along the way to conquer them too. Lone attackers get bigger from Mask of Foresight and En Garde.',
       keys: ['Yasuo - Windrider', 'Ride the Wind', 'Irelia - Fervent', 'Tideturner', 'Mask of Foresight', 'Hard Bargain'],
-      tips: ['Count Windrider\'s moves: base to a battlefield, Ganking to another, then the legend or Ride the Wind for a third move is a free point.', 'Ride the Wind readies him, so he can move again on his own after it.', 'Attack alone where you can: Mask of Foresight and En Garde both reward a single attacker.'],
-      ai: { key: { 'Yasuo - Windrider': 3, 'Irelia - Fervent': 2, 'Tideturner': 1.5 }, attack: 'normal', reserve: 2, hideEager: true } },
+      tips: ['Three-move turn with Windrider ready: move to an empty battlefield, Ride the Wind to another (he readies), then move again. 2 energy.', 'The turn you play him he is exhausted: legend move (2), Ride the Wind (2), then his own move. 9 energy including his cost.', 'Moving to base counts as a move. Being sent to base by an effect does not.', 'Windrider scores once per turn, however many times he moves.', 'After attacking, use the legend to bring him home if the opponent can kill him where he stands.', 'Attack alone where you can: Mask of Foresight and En Garde both reward a single attacker.'],
+      ai: { key: { 'Yasuo - Windrider': 3, 'Irelia - Fervent': 2, 'Tideturner': 1.5 }, attack: 'normal', reserve: 2, hideEager: true, windSave: true } },
     lux: { style: 'Control / big spells', source: 'riftwatch.gg (MFG Riftbound $2k 11th)',
       plan: 'Order/Mind control: trade early with Stupefy, Cull the Weak, Drag Under and Falling Comet while Seals and Vanguard Armory ramp you, then wipe the board with The Ruination (kill all units). Every 5+ cost spell draws a card through the legend, and Lux, Crownguard adds 2 energy for spells. Close with Mordekaiser and Recruit tokens after the wipe.',
       keys: ['The Ruination', 'Mordekaiser - Dominating', 'Lux - Crownguard', 'Vanguard Armory', 'Wages of Pain', 'Falling Comet'],
@@ -5495,7 +5508,7 @@ var RT = (function () {
       return o;
     };
     var NG = cp(G);
-    NG.log = []; NG.events = []; NG.onLog = null; NG.ask = null; NG.human = -1; NG.isClone = true; NG.mightyBusy = false;
+    NG.windHint = null; NG.log = []; NG.events = []; NG.onLog = null; NG.ask = null; NG.human = -1; NG.isClone = true; NG.mightyBusy = false;
     NG.rnd = (function (a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })(seed);
     NG.aiLevel = [2, 2]; NG.probe = null; NG.recordHuman = false; NG.decisions = null;
     return NG;
@@ -6017,8 +6030,10 @@ var RT = (function () {
     wait = wait || function () { return Promise.resolve(); };
     if (G.winner != null) return;
     G.aiPreAttack = true;
+    if (G.winner == null) await aiWindCombo(G, pi, wait);
     await aiPlayLoop(G, pi, wait);
     G.aiPreAttack = false;
+    if (G.winner == null) await aiWindCombo(G, pi, wait);
     if (G.winner == null) await aiLegend(G, pi, wait);
     if (G.winner == null) await aiLoneDefenders(G, pi, wait);
     if (G.winner == null) await (aiLvl(G, pi) >= 6 && !G.isClone ? aiAttackSearch(G, pi, wait) : aiAttack(G, pi, wait));
@@ -6026,6 +6041,58 @@ var RT = (function () {
     if (G.winner == null) await aiLegend(G, pi, wait, true);
     if (G.winner == null) await aiPosition(G, pi, wait);
     if (G.winner == null) await aiHide(G, pi, wait);
+  }
+  // Yasuo, Windrider: plan a turn of three moves (his third move scores a point). Move sources: his own move (Ganking),
+  // Ride the Wind (move + ready = two moves), the Yasuo legend (to or from base), Tideturner from hand (swaps him to base).
+  // Each stop at an empty battlefield we don't hold also conquers it.
+  function windDestScore(G, pi, W, d, last) {
+    if (d === 'base') return last ? 1 : 0.2;
+    var en = unitsAt(G, d, opp(pi)), em = en.reduce(function (s2, v) { return s2 + might(v, 'def'); }, 0);
+    if (!en.length) return G.bfs[d].ctrl !== pi ? 4 : 1;
+    var mm = might(W, 'att') + unitsAt(G, d, pi).reduce(function (s2, v) { return s2 + might(v, 'att'); }, 0);
+    return mm > em + 1 ? 3 : -10;
+  }
+  function windBest(G, pi, W, dests, last) {
+    var b = null; dests.forEach(function (d) { var v = windDestScore(G, pi, W, d, last); if (!b || v > b.v) b = { d: d, v: v }; });
+    return b && b.v > -5 ? b.d : null;
+  }
+  async function aiWindCombo(G, pi, wait) {
+    if (G.isClone && G.probe) return;
+    var W = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && !u.stun && !u.noMove && norm(u.c.name) === 'yasuowindrider'; })[0];
+    if (!W || G.active !== pi || G.showdownAt != null) return;
+    var p = G.players[pi], done = function () { return W.moveTurn === G.turnNo ? W.moveN : 0; };
+    if (done() >= 3) return;
+    var acts = legendActs(G, pi), li = -1;
+    acts.forEach(function (a, i) { if ((actEffects(G, pi, a) || []).some(function (e) { return e.op === 'yasuoMove'; })) li = i; });
+    var rtw = function () { return p.hand.filter(function (x) { return x.c.type === 'Spell' && x.c.P.spell.length === 1 && x.c.P.spell[0].op === 'moveUnit' && x.c.P.spell[0].ready && x.c.P.spell[0].t.sel === 'friendly' && canPlay(G, pi, x.iid, false).ok; }); };
+    var tide = function () { return p.hand.filter(function (x) { return norm(x.c.name) === 'tideturner' && canPlay(G, pi, x.iid, false).ok; }); };
+    // can three moves be reached with the energy we have?
+    var E = energyAvail(p), n = W.ex ? 0 : 1, r = rtw().length, legend = li >= 0 && canUseLegend(G, pi, li).ok, t = tide().length;
+    while (r > 0 && E >= 2) { n += 2; E -= 2; r--; }
+    if (legend && E >= 2) { n += 1; E -= 2; }
+    if (t > 0 && E >= 2) n += 1;
+    if (done() + n < 3) return;
+    for (var step = 0; step < 6 && done() < 3 && !W.dead && G.winner == null; step++) {
+      var before = done(), last = before === 2, d;
+      if (!W.ex && !W.stun) {
+        d = windBest(G, pi, W, destinations(G, W).filter(function (x) { return canMove(G, W, x); }), last);
+        if (d == null) break;
+        await moveUnits(G, pi, [W.uid], d);
+      } else if (rtw().length) {
+        d = windBest(G, pi, W, destinations(G, W), last); if (d == null) break;
+        G.windHint = { u: W, dest: d };
+        try { await playCard(G, pi, rtw()[0].iid, { targets: [W.uid] }); } finally { G.windHint = null; }
+      } else if (li >= 0 && canUseLegend(G, pi, li).ok) {
+        d = W.loc === 'base' ? windBest(G, pi, W, G.bfs.map(function (b, i) { return i; }), last) : 'base'; if (d == null) break;
+        G.windHint = { u: W, dest: d };
+        try { await useLegend(G, pi, li, null); } finally { G.windHint = null; }
+      } else if (W.loc !== 'base' && tide().length) {
+        G.windHint = { u: W, dest: 'base' };
+        try { await playCard(G, pi, tide()[0].iid, { targets: [W.uid] }); } finally { G.windHint = null; }
+      } else break;
+      await wait();
+      if (done() === before) break;
+    }
   }
   function moveDraws(u) { return (u.c.P.trig.move || []).concat(u.c.P.trig.moveBf || []).some(function (t) { return t.effs.some(function (e) { return e.op === 'draw'; }); }); }
   // Master Yi: a battlefield is defended by exactly one unit (it gets +2 Might alone); extras go back to base.

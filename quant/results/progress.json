@@ -242,6 +242,12 @@
    "area": "Decks",
    "title": "Yasuo (Windrider) added",
    "detail": "Second Yasuo deck: GG Boky's Lille Regional Qualifier list (18th of 1,949, 11-2), the best Windrider finish on riftwatch.gg. The banned Stellacorn Herder and Zhonya's Hourglass are replaced from its sideboard (2 Adaptatron, 2 Rebuke, a third Irelia, Fervent). Windrider's 'third move in a turn scores a point' is now simulated and tested, and the AI counts a third move as worth a point when using the legend or Ride the Wind. The sim plays it badly (21.9% raw); adjusted 49.7%, tier B. It has no post-ban tournament results."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "AI",
+   "title": "Yasuo (Windrider): three-move turns, saving him, Tideturner fix",
+   "detail": "The AI now plans Windrider's three-move turn (his own Ganking move, Ride the Wind to move and ready him, the legend, Tideturner), stopping on empty battlefields to conquer them, and after attacking uses the legend to bring him home if the opponent can kill him. Third-move points went from 9 to 34 per 66 games. Rules fix: Tideturner's swap now counts as a move for both units (Windrider, Traveling Merchant), which affects 10 decks. Stacked Deck (banned since Sept 2026) replaced by a third Charm. Tested on 528-game samples: bringing him home +1.4 points; holding Windrider back until a combo turn was worse (-5.7, not kept); playing without the 2-energy reaction reserve was worse (-2, not kept). The combo planner itself made no measurable difference to the win rate."
   }
  ]
 }
