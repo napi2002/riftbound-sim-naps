@@ -153,6 +153,17 @@ async function fresh(opts) {
   const gx = { iid: ++iid, c: card('Get Excited!') }; p.hand.push(gx);
   await RT.playCard(G, 0, gx.iid, {});
   check('Jinx, Rebel readies and gets +1 Might when you discard', !jx.ex && RT.might(jx) === m0 + 1, G);
+  // Yasuo, Windrider: the third move in a turn scores 1 point (base -> bf -> bf (Ganking) -> base)
+  G = await fresh(); p = G.players[0]; G.units = G.units.filter(x => x.ctrl !== 1);
+  const yw = unit(G, 0, 'Yasuo - Windrider', 'base');
+  const wind = () => G.log.filter(l => /moved a third time/.test(l.t)).length;
+  G.bfs.forEach(b => { b.c = card('Seat of Power'); });   // plain battlefields, so no battlefield rule blocks a move
+  const mv = [];
+  mv.push((await RT.moveUnits(G, 0, [yw.uid], 0)).ok); yw.ex = false;
+  mv.push((await RT.moveUnits(G, 0, [yw.uid], 1)).ok); yw.ex = false;
+  const w2 = wind();
+  mv.push((await RT.moveUnits(G, 0, [yw.uid], 'base')).ok);
+  check('Yasuo, Windrider scores 1 point on his third move in a turn (not before)', mv.every(Boolean) && w2 === 0 && wind() === 1, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
