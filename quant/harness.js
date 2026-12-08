@@ -5,7 +5,7 @@
 //
 // Usage: node quant/harness.js --pairs-per-matchup N [--decks a,b,c] [--workers W] [--seed-base S] [--ai-level 0-2]
 //                              [--max-turns T] [--out path.csv] [--check-determinism K] [--focus id]
-// --focus id: only the matchups that include deck id (to rerun one changed deck against the field and splice it into a full run)
+// --focus id[,id...]: only the matchups that include one of these decks (to rerun one changed deck against the field and splice it into a full run)
 // Writes quant/data/sim/<engine short sha>_<N>.csv, one row per game:
 //   commit,seed,first,second,winner_deck,turns,seat0,seat1
 //   first/second = the deck that took the first / second turn; seat0/seat1 = deckA/deckB as passed
@@ -110,9 +110,9 @@ async function checkDeterminism(K, ids, base, maxTurns) {
   if (!N) { console.error('usage: node quant/harness.js --pairs-per-matchup N [--decks a,b,c] [--workers W]'); process.exit(1); }
 
   const jobs = [];
-  const focus = arg('--focus', null);
+  const focusArg = arg('--focus', null), focus = focusArg ? focusArg.split(',') : null;
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) for (let k = 1; k <= N; k++) {
-    if (focus && ids[i] !== focus && ids[j] !== focus) continue;
+    if (focus && focus.indexOf(ids[i]) < 0 && focus.indexOf(ids[j]) < 0) continue;
     const seed = seedFor(base, k);
     jobs.push({ idx: jobs.length, a: ids[i], b: ids[j], seed }, { idx: jobs.length + 1, a: ids[j], b: ids[i], seed });
   }
