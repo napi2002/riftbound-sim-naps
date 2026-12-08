@@ -13,6 +13,10 @@
 //
 // Usage: node quant/optimise.js [--decks a,b] [--rounds R] [--moves M] [--screen N1] [--confirm N2] [--final N3] [--workers W]
 //        [--budget USD --prices file]
+//        [--uniform] every engine deck counts equally (no meta-share weighting)
+//        [--start random --randoms K] ignore the tournament list: score K random legal decks (champion + 39 random
+//        legal cards, even rune split, random battlefields) and hill-climb from the best one
+//        [--tag name] added to the output file name
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -57,12 +61,13 @@ async function main() {
   const ids = arg('--decks') ? arg('--decks').split(',') : RT.DECKS.map(d => d.id);
 
   // meta weights: real share of each engine deck in the latest snapshot, renormalised over the 15
-  const rows = fs.readFileSync(path.join(__dirname, 'data/tidy/deck_week.csv'), 'utf8').trim().split('\n').map(l => l.split(','));
+  const UNI = args.includes('--uniform'), wfile = path.join(__dirname, 'data/tidy/deck_week.csv');
+  const rows = UNI && !fs.existsSync(wfile) ? [['snapshot_id', 'engine_id', 'share'], ['0', 'other', '0']] : fs.readFileSync(wfile, 'utf8').trim().split('\n').map(l => l.split(','));
   const h = rows[0], sidI = h.indexOf('snapshot_id'), engI = h.indexOf('engine_id'), shI = h.indexOf('share');
   const last = Math.max(...rows.slice(1).map(r => +r[sidI])), share = {};
   rows.slice(1).filter(r => +r[sidI] === last && r[engI] !== 'other').forEach(r => { share[r[engI]] = (share[r[engI]] || 0) + +r[shI]; });
-  const tot = RT.DECKS.reduce((s, d) => s + (share[d.id] || 0), 0), wt = {};
-  RT.DECKS.forEach(d => { wt[d.id] = (share[d.id] || 0) / tot; });
+  const tot = RT.DECKS.reduce((s, d) => s + (share[d.id] || 0), 0) || 1, wt = {};
+  RT.DECKS.forEach(d => { wt[d.id] = UNI ? 1 / RT.DECKS.length : (share[d.id] || 0) / tot; });
   const field = RT.DECKS.filter(d => wt[d.id] > 0);
 
   // persistent workers
@@ -133,6 +138,20 @@ async function main() {
     const doms = leg.domain.filter(x => RT.DOMAIN_LIST.includes(x));
     const prev = FROM && JSON.parse(fs.readFileSync(FROM, 'utf8')).results.find(x => x.id === id);
     let cur = prev ? prev.best : s0, log = prev ? prev.log.slice() : [], stale = 0;
+    if (!prev && arg('--start', 'tournament') === 'random') {
+      const K = +arg('--randoms', '24'), rnd = [];
+      for (let tries = 0; rnd.length < K && tries < K * 50; tries++) {
+        const t = { id: d.id, name: d.name, legend: leg.name, champion: s0.champion, runes: {}, bfs: [], list: [[1, s0.champion]] };
+        doms.forEach((x, i) => { t.runes[x] = i ? 12 - Math.floor(12 / doms.length) * (doms.length - 1) : Math.floor(12 / doms.length); });
+        while (t.bfs.length < 3) { const b = pick(bfPool).name; if (!t.bfs.includes(b)) t.bfs.push(b); }
+        let n = 1, guard = 0;
+        while (n < 40 && guard++ < 5000) { const c = pick(pool), e = t.list.find(x => x[1] === c.name); if (e && e[0] >= 3) continue; if (e) e[0]++; else t.list.push([1, c.name]); n++; }
+        if (RT.validateDeck(t).ok) rnd.push(t);
+      }
+      const sc = await score(rnd, N1 * 2, seedBase++), bi = sc.reduce((b, x, i) => x.score > sc[b].score ? i : b, 0);
+      console.log(`  ${id}: ${rnd.length} random decks, best ${(100 * sc[bi].score).toFixed(1)}%, worst ${(100 * Math.min(...sc.map(x => x.score))).toFixed(1)}%`);
+      cur = rnd[bi]; log.push(`random start (best of ${rnd.length}: ${(100 * sc[bi].score).toFixed(1)}%)`);
+    }
     if (BUDGET != null && price(leg.name) + price(d.championCard.name) > BUDGET) { console.log(`  ${id}: legend + champion alone exceed the budget`); continue; }
     while (BUDGET != null && cost(cur) > BUDGET) { // repair: cheapest-first is not the goal; keep the best-scoring cost cut
       const cand = moves(cur, pool, bfPool, doms, true);
@@ -166,7 +185,7 @@ async function main() {
     console.log(`${r.id.padEnd(12)} ${PF ? `$${r.start_cost.toFixed(0)} -> $${r.best_cost.toFixed(0)}  ` : ''}tournament ${(100 * r.start_score).toFixed(1)}  optimised ${(100 * r.best_score).toFixed(1)}  (gain ${(100 * (r.best_score - r.start_score)).toFixed(1)} ± ${(100 * r.gain_se).toFixed(1)})`);
   }
   let commit = 'unknown'; try { commit = cp.execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim(); } catch (e) { /* */ }
-  const out = path.join(__dirname, 'data/sim', `${commit}_optimise${FROM ? '_deep' : ''}${BUDGET != null ? '_budget' + BUDGET : ''}.json`);
+  const out = path.join(__dirname, 'data/sim', `${commit}_optimise${arg('--tag') ? '_' + arg('--tag') : ''}${FROM ? '_deep' : ''}${BUDGET != null ? '_budget' + BUDGET : ''}.json`);
   fs.writeFileSync(out, JSON.stringify({ commit, snapshot_id: last, weights: wt, params: { R, M, N1, N2, N3, BUDGET, prices: PF }, games, seconds: (Date.now() - t0) / 1000, results }, null, 1) + '\n');
   console.log(`done: ${games} games in ${((Date.now() - t0) / 1000).toFixed(0)}s -> ${path.relative(ROOT, out)}`);
   ws.forEach(w => w.kill());
