@@ -274,16 +274,22 @@
    "detail": "Fiora now plays JHM's list from the Qingdao Regional Open (3rd of 1,240, Dec 5-6 2026, the first post-ban Radiance regional; list from runesandrift.com): Fiora, Victorious as champion, Sea Monkey, Pillaged Armory and Shepherd's Heirloom for early buffs, 3 Rift Herald and 2 Harnessed Dragon on top; battlefields Monastery of Hirana, Sunken Temple, Valley of Idols. Sea Monkey's optional extra 1 energy to buff it is now simulated and tested. The old guide (written for the Kayle list) was removed and the plan rewritten. Against the field over the same 544 games: 85.3% for the new list, against 78.5% for the old one."
   },
   {
-    "date": "2026-12-08",
-    "area": "Decks",
-    "title": "Eight more Manila top-100 decks: Jhin, Zed, Mel, Vi, Pyke, Poppy, Jarvan IV, Viktor",
-    "detail": "Added the eight legends from the Manila Showdown top 100 (513 players) that had no deck yet: Jhin (25th), Zed (27th), Mel (52nd), Vi (53rd), Pyke (56th), Poppy (63rd), Jarvan IV (75th) and Viktor (83rd), lists from riftwatch.gg. Budapest's top 100 had no missing legends, and Qingdao below the top 8 is not public. New simulated cards: the Jhin, Zed, Mel, Vi, Poppy and Jarvan IV legends; Jhin, Meticulous Killer; Curtain Call; Orb of Regret; Death Mark; Katarina, Reckless; Mischievous Marai; Mel, Defiant Soul; Applied Researchers; Shock Blast; Rebuttal; Ravenbloom Conservatory; Hextech Gauntlets; Lost to the Sands; Seal of Rage; Seal of Strength; Downwell; Lingering Animus; Mindsplitter; Enthralling Protector; Gemhand Hunter; Keeper's Verdict; Jarvan IV, Martial Paragon; Demacian Standard; Qiyana, Victorious; Unsung Hero; Viktor, Leader; Burn Away; Facebreaker. Approximations: Forecaster's Vision for Mechs, Amateur Demolitionist's Bomb, Rebuttal's steal option, Demacian Standard's return to hand and Jarvan IV's Action for Deploy gear are not simulated; Rengar, Pouncing uses Ambush anywhere. Five new rules tests."
+   "date": "2026-12-08",
+   "area": "Decks",
+   "title": "Eight more Manila top-100 decks: Jhin, Zed, Mel, Vi, Pyke, Poppy, Jarvan IV, Viktor",
+   "detail": "Added the eight legends from the Manila Showdown top 100 (513 players) that had no deck yet: Jhin (25th), Zed (27th), Mel (52nd), Vi (53rd), Pyke (56th), Poppy (63rd), Jarvan IV (75th) and Viktor (83rd), lists from riftwatch.gg. Budapest's top 100 had no missing legends, and Qingdao below the top 8 is not public. New simulated cards: the Jhin, Zed, Mel, Vi, Poppy and Jarvan IV legends; Jhin, Meticulous Killer; Curtain Call; Orb of Regret; Death Mark; Katarina, Reckless; Mischievous Marai; Mel, Defiant Soul; Applied Researchers; Shock Blast; Rebuttal; Ravenbloom Conservatory; Hextech Gauntlets; Lost to the Sands; Seal of Rage; Seal of Strength; Downwell; Lingering Animus; Mindsplitter; Enthralling Protector; Gemhand Hunter; Keeper's Verdict; Jarvan IV, Martial Paragon; Demacian Standard; Qiyana, Victorious; Unsung Hero; Viktor, Leader; Burn Away; Facebreaker. Approximations: Forecaster's Vision for Mechs, Amateur Demolitionist's Bomb, Rebuttal's steal option, Demacian Standard's return to hand and Jarvan IV's Action for Deploy gear are not simulated; Rengar, Pouncing uses Ambush anywhere. Five new rules tests."
   },
   {
-    "date": "2026-12-08",
-    "area": "Tier list",
-    "title": "Tier list: the eight new Manila decks added",
-    "detail": "Ran the eight new decks (Jhin, Zed, Mel, Vi, Pyke, Poppy, Jarvan IV, Viktor) against the whole field and each other (12,320 games, 20 seed pairs per matchup, both seats) and merged them with the Dec 7 run of the other decks, 36,120 games in all. All eight land in B: none has real tournament win-rate data, so Jhin (model 58.2), Viktor (59.0), Mel (56.5) and Poppy (55.1) are capped at 53.0, the cap for sim-only decks; Vi 52.9, Pyke 50.4, Zed 49.9, Jarvan IV 49.4. Leave-one-out fit against real results: rho 0.55, MAE 5.0."
+   "date": "2026-12-08",
+   "area": "Tier list",
+   "title": "Tier list: the eight new Manila decks added",
+   "detail": "Ran the eight new decks (Jhin, Zed, Mel, Vi, Pyke, Poppy, Jarvan IV, Viktor) against the whole field and each other (12,320 games, 20 seed pairs per matchup, both seats) and merged them with the Dec 7 run of the other decks, 36,120 games in all. All eight land in B: none has real tournament win-rate data, so Jhin (model 58.2), Viktor (59.0), Mel (56.5) and Poppy (55.1) are capped at 53.0, the cap for sim-only decks; Vi 52.9, Pyke 50.4, Zed 49.9, Jarvan IV 49.4. Leave-one-out fit against real results: rho 0.55, MAE 5.0."
+  },
+  {
+   "date": "2026-12-08",
+   "area": "Decks",
+   "title": "Optimised Ezreal (search A)",
+   "detail": "Hill-climb from the Budapest Ezreal list against a uniform 43-deck field, ignoring meta weights. Two swaps were accepted: -1 Pack of Wonders +1 Trinket Peddler, and -1 Stupefy +1 Thousand-Tailed Watcher. Fresh-seed score 42.9% vs 38.0% for the tournament list (gain 4.9 ± 0.8). A random-start search (B) is still running."
   }
  ]
 }
