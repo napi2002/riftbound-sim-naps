@@ -226,6 +226,32 @@ async function fresh(opts) {
   await RT.playCard(G, 0, smk.iid, {});
   const smu = G.units.find(x => x.c.name === 'Sea Monkey');
   check('Sea Monkey: paying 1 more energy buffs it', smu && smu.buff === 1 && p.runes.every(r => r.ex), G);
+  // Manila decks: Jhin, Meticulous Killer costs 1 power after a 4+ energy spell; Viktor, Leader makes Recruits; Lingering Animus
+  G = await fresh(); p = G.players[0];
+  const jmk = card('Jhin - Meticulous Killer');
+  const c0 = RT.cardCost(jmk, false, G, 0); p.bigSpellTurn = G.turnNo; const c1 = RT.cardCost(jmk, false, G, 0);
+  check('Jhin, Meticulous Killer costs 0 energy + 1 power after a 4+ energy spell', c0.energy > 0 && c1.energy === 0 && c1.power === 1, G);
+  G = await fresh(); p = G.players[0]; G.units = [];
+  unit(G, 0, 'Viktor - Leader', 'base'); const vv = unit(G, 0, 'Noxus Hopeful', 0);
+  await RT.killUnitForTest(G, vv);
+  check('Viktor, Leader: a friendly unit dies -> a Recruit enters your base', G.units.some(u => u.c.name === 'Recruit' && u.ctrl === 0 && u.loc === 'base'), G);
+  // Jhin legend: four 4+ energy spells banished -> trash them, channel 4, draw 1
+  G = await fresh(); p = G.players[0]; p.legend.c = card('Jhin - Virtuoso');
+  const spells = []; for (let i = 0; i < 4; i++) { const x = { iid: ++iid, c: card('Rocket Barrage') }; p.trash.push(x); spells.push(x); }
+  const r0 = p.runes.length, h0 = p.hand.length;
+  for (const x of spells) { p.lastSpellEnergy = 4; await p.legend.c.P.script.on.playSpell(G, 0, { spellCard: x.c }); }
+  check('Jhin, Virtuoso: four big spells -> back to trash, channel 4, draw 1', p.trash.length >= 4 && !(p.jhinBanished || []).length && p.runes.length > r0 && p.hand.length === h0 + 1, G);
+  // Mel: empowering Applied Researchers empowers the legend; the legend's act gives -2 Might
+  G = await fresh(); p = G.players[0]; p.legend.c = card("Mel - Soul's Reflection"); p.legend.exhausted = false; p.legend.used = {};
+  p.runes = []; for (let i = 0; i < 3; i++) p.runes.push({ d: 'Mind', ex: false });
+  const ar = unit(G, 0, 'Applied Researchers', 'base'); G.active = 0;
+  await RT.useUnit(G, 0, ar.uid);
+  check('Mel: empowering Applied Researchers empowers the legend', ar.empowered && p.legend.empowered, G);
+  // Vi legend: conquer with 3+ excess damage readies a unit
+  G = await fresh({ ask: async r => r.type === 'confirm' ? true : pass(r) }); p = G.players[0]; p.legend.c = card('Vi - Piltover Enforcer'); p.legend.exhausted = false;
+  const vx = unit(G, 0, 'Noxus Hopeful', 'base', false); G.excess = { turn: G.turnNo, pi: 0, bi: 0, n: 4 };
+  await p.legend.c.P.script.on.conquer(G, 0, { loc: 0 });
+  check('Vi, Piltover Enforcer: 3+ excess damage on conquer readies a unit', !vx.ex && p.legend.exhausted, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
