@@ -288,8 +288,8 @@
   {
    "date": "2026-12-08",
    "area": "Decks",
-   "title": "Optimised Ezreal (search A)",
-   "detail": "Hill-climb from the Budapest Ezreal list against a uniform 43-deck field, ignoring meta weights. Two swaps were accepted: -1 Pack of Wonders +1 Trinket Peddler, and -1 Stupefy +1 Thousand-Tailed Watcher. Fresh-seed score 42.9% vs 38.0% for the tournament list (gain 4.9 ± 0.8). A random-start search (B) is still running."
+   "title": "Optimised Ezreal",
+   "detail": "Hill-climb from the Budapest Ezreal list against a uniform 43-deck field, ignoring meta weights. Two swaps were accepted: -1 Pack of Wonders +1 Trinket Peddler, and -1 Stupefy +1 Thousand-Tailed Watcher. Fresh-seed score 42.9% vs 38.0% for the tournament list (gain 4.9 ± 0.8). A second search started from the best of 30 random legal Ezreal decks (screen scores 11.6-34.9%) stalled after one accepted change and finished at 30.4%, well below both, so the optimised Budapest list stands."
   }
  ]
 }
