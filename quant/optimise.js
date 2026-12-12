@@ -17,6 +17,7 @@
 //        [--start random --randoms K] ignore the tournament list: score K random legal decks (champion + 39 random
 //        legal cards, even rune split, random battlefields) and hill-climb from the best one
 //        [--tag name] added to the output file name
+//        [--weights file.json] field weights {engine deck id: weight} (e.g. an event's legend counts); decks not listed get 0
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -61,13 +62,14 @@ async function main() {
   const ids = arg('--decks') ? arg('--decks').split(',') : RT.DECKS.map(d => d.id);
 
   // meta weights: real share of each engine deck in the latest snapshot, renormalised over the 15
-  const UNI = args.includes('--uniform'), wfile = path.join(__dirname, 'data/tidy/deck_week.csv');
+  const UNI = args.includes('--uniform') || !!arg('--weights'), wfile = path.join(__dirname, 'data/tidy/deck_week.csv');
   const rows = UNI && !fs.existsSync(wfile) ? [['snapshot_id', 'engine_id', 'share'], ['0', 'other', '0']] : fs.readFileSync(wfile, 'utf8').trim().split('\n').map(l => l.split(','));
   const h = rows[0], sidI = h.indexOf('snapshot_id'), engI = h.indexOf('engine_id'), shI = h.indexOf('share');
   const last = Math.max(...rows.slice(1).map(r => +r[sidI])), share = {};
   rows.slice(1).filter(r => +r[sidI] === last && r[engI] !== 'other').forEach(r => { share[r[engI]] = (share[r[engI]] || 0) + +r[shI]; });
   const tot = RT.DECKS.reduce((s, d) => s + (share[d.id] || 0), 0) || 1, wt = {};
   RT.DECKS.forEach(d => { wt[d.id] = UNI ? 1 / RT.DECKS.length : (share[d.id] || 0) / tot; });
+  if (arg('--weights')) { const W0 = JSON.parse(fs.readFileSync(arg('--weights'), 'utf8')), t = RT.DECKS.reduce((x, d) => x + (W0[d.id] || 0), 0); RT.DECKS.forEach(d => { wt[d.id] = (W0[d.id] || 0) / t; }); }
   const field = RT.DECKS.filter(d => wt[d.id] > 0);
 
   // persistent workers
