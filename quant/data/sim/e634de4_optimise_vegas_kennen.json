@@ -1,0 +1,297 @@
+{
+ "commit": "e634de4",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8370,
+ "seconds": 626.251,
+ "results": [
+  {
+   "id": "kennen",
+   "start": {
+    "id": "kennen",
+    "name": "Kennen",
+    "legend": "Heart of the Tempest",
+    "champion": "Kennen, Storm of Shuriken",
+    "runes": {
+     "Chaos": 9,
+     "Order": 3
+    },
+    "bfs": [
+     "Minefield",
+     "Ruined Monastery",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Kennen, Storm of Shuriken"
+     ],
+     [
+      2,
+      "Bedeviling Stranger"
+     ],
+     [
+      1,
+      "Edge of Night"
+     ],
+     [
+      2,
+      "Fizz - Trickster"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      1,
+      "Hard Bargain"
+     ],
+     [
+      2,
+      "Last Rites"
+     ],
+     [
+      3,
+      "Lightning Rush"
+     ],
+     [
+      2,
+      "Reckless Innovator"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Salvage"
+     ],
+     [
+      3,
+      "Seal of Discord"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      2,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Tail-Cloaked Matriarch"
+     ],
+     [
+      1,
+      "The Good Stuff"
+     ],
+     [
+      1,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Tornado Warrior"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "kennen",
+    "name": "Kennen",
+    "legend": "Heart of the Tempest",
+    "champion": "Kennen, Storm of Shuriken",
+    "runes": {
+     "Chaos": 9,
+     "Order": 3
+    },
+    "bfs": [
+     "Minefield",
+     "Ruined Monastery",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Kennen, Storm of Shuriken"
+     ],
+     [
+      2,
+      "Bedeviling Stranger"
+     ],
+     [
+      1,
+      "Edge of Night"
+     ],
+     [
+      2,
+      "Fizz - Trickster"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      1,
+      "Hard Bargain"
+     ],
+     [
+      2,
+      "Last Rites"
+     ],
+     [
+      3,
+      "Lightning Rush"
+     ],
+     [
+      2,
+      "Reckless Innovator"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Salvage"
+     ],
+     [
+      3,
+      "Seal of Discord"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      2,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Tail-Cloaked Matriarch"
+     ],
+     [
+      1,
+      "The Good Stuff"
+     ],
+     [
+      1,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Tornado Warrior"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.4477731864095483,
+   "best_score": 0.4477731864095483,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.5,
+    "pyke": 0.5833333333333334,
+    "viktor": 0.4166666666666667,
+    "lux": 0.4583333333333333,
+    "lillia": 0.8333333333333334,
+    "khazix": 0.375,
+    "draven": 0.20833333333333334,
+    "diana": 0.5,
+    "kennenpack": 0.5833333333333334,
+    "leblanc": 0.4166666666666667,
+    "rengar": 0.20833333333333334,
+    "irelia": 0.5,
+    "masteryi": 0.3333333333333333,
+    "azir": 0.375,
+    "vex": 0.3333333333333333,
+    "reksai": 0.2916666666666667,
+    "riven": 0.5,
+    "evelynn": 0.4166666666666667,
+    "seraphine": 0.6666666666666666,
+    "sett": 0.25,
+    "fiora": 0.041666666666666664,
+    "volibear": 0.25,
+    "kaisa": 0.08333333333333333,
+    "ezreal": 0.25,
+    "settkingpin": 0.16666666666666666,
+    "ornn": 0.7083333333333334,
+    "nasus": 0.7916666666666666
+   },
+   "text": "Legend:\n1 Heart of the Tempest\n\nChampion:\n1 Kennen, Storm of Shuriken\n\nMain Deck:\n2 Bedeviling Stranger\n2 Fizz - Trickster\n2 Reckless Innovator\n3 Tail-Cloaked Matriarch\n1 Tideturner\n3 Tornado Warrior\n3 Traveling Merchant\n3 Trifarian Captain\n2 Gust\n1 Hard Bargain\n3 Lightning Rush\n2 Ride The Wind\n1 Salvage\n2 Star-Crossed\n2 Switcheroo\n1 Edge of Night\n2 Last Rites\n3 Seal of Discord\n1 The Good Stuff\n\nBattlefields:\n1 Minefield\n1 Ruined Monastery\n1 Zaun Warrens\n\nRunes:\n9 Chaos Rune\n3 Order Rune"
+  }
+ ]
+}

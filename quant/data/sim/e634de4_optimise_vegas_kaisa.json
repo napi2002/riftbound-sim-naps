@@ -1,0 +1,286 @@
+{
+ "commit": "e634de4",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 13446,
+ "seconds": 754.551,
+ "results": [
+  {
+   "id": "kaisa",
+   "start": {
+    "id": "kaisa",
+    "name": "Kai'Sa",
+    "legend": "Kai'Sa - Daughter of the Void",
+    "champion": "Kai'Sa - Survivor",
+    "runes": {
+     "Fury": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Frozen Fortress",
+     "The Candlelit Sanctum",
+     "Void Gate"
+    ],
+    "list": [
+     [
+      1,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      2,
+      "Bilgewater Tracker"
+     ],
+     [
+      2,
+      "Lecturing Yordle"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      2,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Hextech Ray"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Falling Star"
+     ],
+     [
+      2,
+      "Smoke Screen"
+     ],
+     [
+      2,
+      "Temporal Breach"
+     ],
+     [
+      1,
+      "Void Seeker"
+     ],
+     [
+      1,
+      "Singularity"
+     ],
+     [
+      3,
+      "Sky Splitter"
+     ],
+     [
+      2,
+      "Time Warp"
+     ]
+    ]
+   },
+   "best": {
+    "id": "kaisa",
+    "name": "Kai'Sa",
+    "legend": "Kai'Sa - Daughter of the Void",
+    "champion": "Kai'Sa - Survivor",
+    "runes": {
+     "Fury": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Frozen Fortress",
+     "The Candlelit Sanctum",
+     "Void Gate"
+    ],
+    "list": [
+     [
+      1,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      2,
+      "Bilgewater Tracker"
+     ],
+     [
+      2,
+      "Lecturing Yordle"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Hextech Ray"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Falling Star"
+     ],
+     [
+      2,
+      "Smoke Screen"
+     ],
+     [
+      2,
+      "Temporal Breach"
+     ],
+     [
+      1,
+      "Void Seeker"
+     ],
+     [
+      1,
+      "Singularity"
+     ],
+     [
+      3,
+      "Sky Splitter"
+     ],
+     [
+      2,
+      "Time Warp"
+     ],
+     [
+      1,
+      "Lingering Animus"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [
+    "-1 Bellows Breath, +1 Lingering Animus (+10.6 ± 4.3)"
+   ],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.7122933884297495,
+   "best_score": 0.7306588613406768,
+   "gain_se": 0.021314721439672734,
+   "vs": {
+    "kennen": 0.9166666666666666,
+    "pyke": 0.9166666666666666,
+    "viktor": 0.75,
+    "lux": 0.4583333333333333,
+    "lillia": 1,
+    "khazix": 0.8333333333333334,
+    "draven": 0.75,
+    "diana": 0.7916666666666666,
+    "kennenpack": 0.7916666666666666,
+    "leblanc": 0.7083333333333334,
+    "rengar": 0.625,
+    "irelia": 0.9166666666666666,
+    "masteryi": 0.7916666666666666,
+    "azir": 0.9166666666666666,
+    "vex": 0.6666666666666666,
+    "reksai": 0.6666666666666666,
+    "riven": 0.7083333333333334,
+    "evelynn": 0.9166666666666666,
+    "seraphine": 0.7916666666666666,
+    "sett": 0.625,
+    "fiora": 0.4166666666666667,
+    "volibear": 0.3333333333333333,
+    "kaisa": 0.5833333333333334,
+    "ezreal": 1,
+    "settkingpin": 0.4166666666666667,
+    "ornn": 0.6666666666666666,
+    "nasus": 0.75
+   },
+   "text": "Legend:\n1 Kai'Sa - Daughter of the Void\n\nChampion:\n1 Kai'Sa - Survivor\n\nMain Deck:\n3 Plundering Poro\n2 Bilgewater Tracker\n2 Lecturing Yordle\n3 Noxus Hopeful\n1 Ferrous Forerunner\n3 Thousand-Tailed Watcher\n3 The Empyrean\n1 Lingering Animus\n1 Bellows Breath\n3 Hextech Ray\n3 Stupefy\n3 Falling Star\n2 Smoke Screen\n2 Temporal Breach\n1 Void Seeker\n1 Singularity\n3 Sky Splitter\n2 Time Warp\n\nBattlefields:\n1 Frozen Fortress\n1 The Candlelit Sanctum\n1 Void Gate\n\nRunes:\n6 Fury Rune\n6 Mind Rune"
+  }
+ ]
+}
