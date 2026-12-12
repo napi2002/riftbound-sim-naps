@@ -1,0 +1,297 @@
+{
+ "commit": "d361157",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8586,
+ "seconds": 581.186,
+ "results": [
+  {
+   "id": "irelia",
+   "start": {
+    "id": "irelia",
+    "name": "Irelia",
+    "legend": "Irelia - Blade Dancer",
+    "champion": "Irelia - Fervent",
+    "runes": {
+     "Calm": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Sunken Temple",
+     "Targon's Peak"
+    ],
+    "list": [
+     [
+      1,
+      "Irelia - Fervent"
+     ],
+     [
+      1,
+      "Battle Preparations"
+     ],
+     [
+      3,
+      "Boots of Swiftness"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Defiant Dance"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ],
+     [
+      1,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Find Your Center"
+     ],
+     [
+      1,
+      "Flash"
+     ],
+     [
+      3,
+      "Guardian Angel"
+     ],
+     [
+      2,
+      "Hunker Down"
+     ],
+     [
+      1,
+      "Orianna - Exquisite"
+     ],
+     [
+      1,
+      "Ride The Wind"
+     ],
+     [
+      3,
+      "Scuttle Crab"
+     ],
+     [
+      2,
+      "The Good Stuff"
+     ],
+     [
+      2,
+      "Tideturner"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "irelia",
+    "name": "Irelia",
+    "legend": "Irelia - Blade Dancer",
+    "champion": "Irelia - Fervent",
+    "runes": {
+     "Calm": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Sunken Temple",
+     "Targon's Peak"
+    ],
+    "list": [
+     [
+      1,
+      "Irelia - Fervent"
+     ],
+     [
+      1,
+      "Battle Preparations"
+     ],
+     [
+      3,
+      "Boots of Swiftness"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Defiant Dance"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ],
+     [
+      1,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Find Your Center"
+     ],
+     [
+      1,
+      "Flash"
+     ],
+     [
+      3,
+      "Guardian Angel"
+     ],
+     [
+      2,
+      "Hunker Down"
+     ],
+     [
+      1,
+      "Orianna - Exquisite"
+     ],
+     [
+      1,
+      "Ride The Wind"
+     ],
+     [
+      3,
+      "Scuttle Crab"
+     ],
+     [
+      2,
+      "The Good Stuff"
+     ],
+     [
+      2,
+      "Tideturner"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.39669421487603207,
+   "best_score": 0.39669421487603207,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.5,
+    "pyke": 0.625,
+    "viktor": 0.25,
+    "lux": 0.3333333333333333,
+    "lillia": 0.6666666666666666,
+    "khazix": 0.25,
+    "draven": 0.375,
+    "diana": 0.6666666666666666,
+    "kennenpack": 0.4166666666666667,
+    "leblanc": 0.375,
+    "rengar": 0.25,
+    "irelia": 0.5,
+    "masteryi": 0.20833333333333334,
+    "azir": 0.375,
+    "vex": 0.2916666666666667,
+    "reksai": 0.2916666666666667,
+    "riven": 0.3333333333333333,
+    "evelynn": 0.125,
+    "seraphine": 0.75,
+    "sett": 0.20833333333333334,
+    "fiora": 0.041666666666666664,
+    "volibear": 0.041666666666666664,
+    "kaisa": 0.20833333333333334,
+    "ezreal": 0.7916666666666666,
+    "settkingpin": 0.125,
+    "ornn": 0.4583333333333333,
+    "nasus": 0.625
+   },
+   "text": "Legend:\n1 Irelia - Blade Dancer\n\nChampion:\n1 Irelia - Fervent\n\nMain Deck:\n1 Evelynn - Entrancing\n1 Orianna - Exquisite\n3 Scuttle Crab\n2 Tideturner\n2 Vex - Apathetic\n1 Battle Preparations\n2 Charm\n3 Defiant Dance\n3 Defy\n3 Discipline\n3 Find Your Center\n1 Flash\n2 Hunker Down\n1 Ride The Wind\n1 Twilight Shroud\n3 Boots of Swiftness\n2 Edge of Night\n3 Guardian Angel\n2 The Good Stuff\n\nBattlefields:\n1 Abandoned Hall\n1 Sunken Temple\n1 Targon's Peak\n\nRunes:\n6 Calm Rune\n6 Chaos Rune"
+  }
+ ]
+}

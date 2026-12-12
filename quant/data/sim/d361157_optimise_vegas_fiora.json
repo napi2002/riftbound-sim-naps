@@ -1,0 +1,297 @@
+{
+ "commit": "d361157",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8586,
+ "seconds": 426.9,
+ "results": [
+  {
+   "id": "fiora",
+   "start": {
+    "id": "fiora",
+    "name": "Fiora",
+    "legend": "Fiora - Grand Duelist",
+    "champion": "Fiora - Victorious",
+    "runes": {
+     "Body": 6,
+     "Order": 6
+    },
+    "bfs": [
+     "Monastery of Hirana",
+     "Sunken Temple",
+     "Valley of Idols"
+    ],
+    "list": [
+     [
+      1,
+      "Fiora - Victorious"
+     ],
+     [
+      2,
+      "Pit Rookie"
+     ],
+     [
+      3,
+      "Sea Monkey"
+     ],
+     [
+      2,
+      "First Mate"
+     ],
+     [
+      2,
+      "Kinkou Initiate"
+     ],
+     [
+      1,
+      "Poppy - Paragon"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Skystrike Squadron"
+     ],
+     [
+      2,
+      "Vi - Peacekeeper"
+     ],
+     [
+      2,
+      "Harnessed Dragon"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      1,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Pillaged Armory"
+     ],
+     [
+      1,
+      "Portable Portal"
+     ],
+     [
+      3,
+      "Shepherd's Heirloom"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      2,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Riposte"
+     ],
+     [
+      2,
+      "Call to Glory"
+     ],
+     [
+      2,
+      "Rampage"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "fiora",
+    "name": "Fiora",
+    "legend": "Fiora - Grand Duelist",
+    "champion": "Fiora - Victorious",
+    "runes": {
+     "Body": 6,
+     "Order": 6
+    },
+    "bfs": [
+     "Monastery of Hirana",
+     "Sunken Temple",
+     "Valley of Idols"
+    ],
+    "list": [
+     [
+      1,
+      "Fiora - Victorious"
+     ],
+     [
+      2,
+      "Pit Rookie"
+     ],
+     [
+      3,
+      "Sea Monkey"
+     ],
+     [
+      2,
+      "First Mate"
+     ],
+     [
+      2,
+      "Kinkou Initiate"
+     ],
+     [
+      1,
+      "Poppy - Paragon"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Skystrike Squadron"
+     ],
+     [
+      2,
+      "Vi - Peacekeeper"
+     ],
+     [
+      2,
+      "Harnessed Dragon"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      1,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Pillaged Armory"
+     ],
+     [
+      1,
+      "Portable Portal"
+     ],
+     [
+      3,
+      "Shepherd's Heirloom"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      2,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Riposte"
+     ],
+     [
+      2,
+      "Call to Glory"
+     ],
+     [
+      2,
+      "Rampage"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.7759412304866817,
+   "best_score": 0.7759412304866817,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.7916666666666666,
+    "pyke": 0.875,
+    "viktor": 0.5833333333333334,
+    "lux": 0.4166666666666667,
+    "lillia": 0.8333333333333334,
+    "khazix": 0.7083333333333334,
+    "draven": 0.875,
+    "diana": 0.9166666666666666,
+    "kennenpack": 0.9583333333333334,
+    "leblanc": 0.8333333333333334,
+    "rengar": 0.7083333333333334,
+    "irelia": 0.875,
+    "masteryi": 0.6666666666666666,
+    "azir": 0.875,
+    "vex": 0.75,
+    "reksai": 0.6666666666666666,
+    "riven": 0.9166666666666666,
+    "evelynn": 0.6666666666666666,
+    "seraphine": 0.9166666666666666,
+    "sett": 0.625,
+    "fiora": 0.5,
+    "volibear": 0.7083333333333334,
+    "kaisa": 0.7916666666666666,
+    "ezreal": 0.9166666666666666,
+    "settkingpin": 0.7083333333333334,
+    "ornn": 0.7083333333333334,
+    "nasus": 0.875
+   },
+   "text": "Legend:\n1 Fiora - Grand Duelist\n\nChampion:\n1 Fiora - Victorious\n\nMain Deck:\n2 Pit Rookie\n3 Sea Monkey\n2 First Mate\n2 Kinkou Initiate\n1 Poppy - Paragon\n1 Rengar - Trophy Hunter\n2 Skystrike Squadron\n2 Vi - Peacekeeper\n2 Harnessed Dragon\n3 Rift Herald\n1 Mordekaiser - Dominating\n3 Punch First\n2 Hidden Blade\n2 Riposte\n2 Call to Glory\n2 Rampage\n3 Pillaged Armory\n1 Portable Portal\n3 Shepherd's Heirloom\n\nBattlefields:\n1 Monastery of Hirana\n1 Sunken Temple\n1 Valley of Idols\n\nRunes:\n6 Body Rune\n6 Order Rune"
+  }
+ ]
+}

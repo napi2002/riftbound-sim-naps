@@ -1,0 +1,273 @@
+{
+ "commit": "d361157",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8370,
+ "seconds": 636.662,
+ "results": [
+  {
+   "id": "lillia",
+   "start": {
+    "id": "lillia",
+    "name": "Lillia",
+    "legend": "Lillia - Bashful Bloom",
+    "champion": "Lillia - Fae Fawn",
+    "runes": {
+     "Calm": 7,
+     "Mind": 5
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Dusk Rose Lab",
+     "Seat of Power"
+    ],
+    "list": [
+     [
+      1,
+      "Lillia - Fae Fawn"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      2,
+      "Scuttle Crab"
+     ],
+     [
+      3,
+      "Irelia - Fervent"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Hunker Down"
+     ],
+     [
+      3,
+      "Life from Stone"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ],
+     [
+      2,
+      "Battle Preparations"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Smoke and Mirrors"
+     ],
+     [
+      2,
+      "Consult the Past"
+     ],
+     [
+      3,
+      "Frigid Jewel"
+     ],
+     [
+      2,
+      "Sprite Fountain"
+     ],
+     [
+      1,
+      "Invigorating Bloom"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "lillia",
+    "name": "Lillia",
+    "legend": "Lillia - Bashful Bloom",
+    "champion": "Lillia - Fae Fawn",
+    "runes": {
+     "Calm": 7,
+     "Mind": 5
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Dusk Rose Lab",
+     "Seat of Power"
+    ],
+    "list": [
+     [
+      1,
+      "Lillia - Fae Fawn"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      2,
+      "Scuttle Crab"
+     ],
+     [
+      3,
+      "Irelia - Fervent"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Hunker Down"
+     ],
+     [
+      3,
+      "Life from Stone"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ],
+     [
+      2,
+      "Battle Preparations"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Smoke and Mirrors"
+     ],
+     [
+      2,
+      "Consult the Past"
+     ],
+     [
+      3,
+      "Frigid Jewel"
+     ],
+     [
+      2,
+      "Sprite Fountain"
+     ],
+     [
+      1,
+      "Invigorating Bloom"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.30136593204775025,
+   "best_score": 0.30136593204775025,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.25,
+    "pyke": 0.5,
+    "viktor": 0.125,
+    "lux": 0.5416666666666666,
+    "lillia": 0.5,
+    "khazix": 0.20833333333333334,
+    "draven": 0.125,
+    "diana": 0.375,
+    "kennenpack": 0.5416666666666666,
+    "leblanc": 0.16666666666666666,
+    "rengar": 0.041666666666666664,
+    "irelia": 0.4583333333333333,
+    "masteryi": 0,
+    "azir": 0.16666666666666666,
+    "vex": 0.041666666666666664,
+    "reksai": 0.16666666666666666,
+    "riven": 0.125,
+    "evelynn": 0.20833333333333334,
+    "seraphine": 0.375,
+    "sett": 0.25,
+    "fiora": 0.041666666666666664,
+    "volibear": 0.16666666666666666,
+    "kaisa": 0.16666666666666666,
+    "ezreal": 0.16666666666666666,
+    "settkingpin": 0.20833333333333334,
+    "ornn": 0.25,
+    "nasus": 0.75
+   },
+   "text": "Legend:\n1 Lillia - Bashful Bloom\n\nChampion:\n1 Lillia - Fae Fawn\n\nMain Deck:\n3 Ravenbloom Student\n2 Scuttle Crab\n3 Irelia - Fervent\n2 Charm\n3 Defy\n3 Hunker Down\n3 Life from Stone\n3 Stupefy\n1 Twilight Shroud\n2 Battle Preparations\n3 Discipline\n3 Smoke and Mirrors\n2 Consult the Past\n3 Frigid Jewel\n2 Sprite Fountain\n1 Invigorating Bloom\n\nBattlefields:\n1 Abandoned Hall\n1 Dusk Rose Lab\n1 Seat of Power\n\nRunes:\n7 Calm Rune\n5 Mind Rune"
+  }
+ ]
+}

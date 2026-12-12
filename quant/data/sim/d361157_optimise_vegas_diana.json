@@ -1,0 +1,297 @@
+{
+ "commit": "d361157",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8154,
+ "seconds": 466.336,
+ "results": [
+  {
+   "id": "diana",
+   "start": {
+    "id": "diana",
+    "name": "Diana",
+    "legend": "Diana - Scorn of the Moon",
+    "champion": "Diana - Lunari",
+    "runes": {
+     "Chaos": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Seat of Power",
+     "Targon's Peak"
+    ],
+    "list": [
+     [
+      1,
+      "Diana - Lunari"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      2,
+      "Traveling Merchant"
+     ],
+     [
+      1,
+      "Fizz - Trickster"
+     ],
+     [
+      3,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Hwei - Brooding Painter"
+     ],
+     [
+      2,
+      "The Empyrean"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Abandon"
+     ],
+     [
+      1,
+      "An Offer You Can't Refuse"
+     ],
+     [
+      1,
+      "Flash"
+     ],
+     [
+      1,
+      "Hard Bargain"
+     ],
+     [
+      3,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Smoke Screen"
+     ],
+     [
+      2,
+      "Eclipse"
+     ],
+     [
+      3,
+      "Moonfall"
+     ],
+     [
+      1,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "diana",
+    "name": "Diana",
+    "legend": "Diana - Scorn of the Moon",
+    "champion": "Diana - Lunari",
+    "runes": {
+     "Chaos": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Seat of Power",
+     "Targon's Peak"
+    ],
+    "list": [
+     [
+      1,
+      "Diana - Lunari"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      2,
+      "Traveling Merchant"
+     ],
+     [
+      1,
+      "Fizz - Trickster"
+     ],
+     [
+      3,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Hwei - Brooding Painter"
+     ],
+     [
+      2,
+      "The Empyrean"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Abandon"
+     ],
+     [
+      1,
+      "An Offer You Can't Refuse"
+     ],
+     [
+      1,
+      "Flash"
+     ],
+     [
+      1,
+      "Hard Bargain"
+     ],
+     [
+      3,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Smoke Screen"
+     ],
+     [
+      2,
+      "Eclipse"
+     ],
+     [
+      3,
+      "Moonfall"
+     ],
+     [
+      1,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.4909894398530745,
+   "best_score": 0.4909894398530745,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.4583333333333333,
+    "pyke": 0.5833333333333334,
+    "viktor": 0.4583333333333333,
+    "lux": 0.5,
+    "lillia": 0.75,
+    "khazix": 0.4583333333333333,
+    "draven": 0.5833333333333334,
+    "diana": 0.5,
+    "kennenpack": 0.625,
+    "leblanc": 0.5833333333333334,
+    "rengar": 0.4166666666666667,
+    "irelia": 0.625,
+    "masteryi": 0.25,
+    "azir": 0.5833333333333334,
+    "vex": 0.375,
+    "reksai": 0.5,
+    "riven": 0.4166666666666667,
+    "evelynn": 0.375,
+    "seraphine": 0.6666666666666666,
+    "sett": 0.20833333333333334,
+    "fiora": 0.25,
+    "volibear": 0.16666666666666666,
+    "kaisa": 0.20833333333333334,
+    "ezreal": 0.5833333333333334,
+    "settkingpin": 0.16666666666666666,
+    "ornn": 0.75,
+    "nasus": 0.6666666666666666
+   },
+   "text": "Legend:\n1 Diana - Scorn of the Moon\n\nChampion:\n1 Diana - Lunari\n\nMain Deck:\n3 Ravenbloom Student\n3 Tideturner\n2 Traveling Merchant\n1 Fizz - Trickster\n3 Vex - Apathetic\n3 Hwei - Brooding Painter\n2 The Empyrean\n2 Gust\n3 Stupefy\n1 Abandon\n1 An Offer You Can't Refuse\n1 Flash\n1 Hard Bargain\n3 Ride The Wind\n1 Smoke Screen\n2 Eclipse\n3 Moonfall\n1 Star-Crossed\n3 Sprite Fountain\n\nBattlefields:\n1 Abandoned Hall\n1 Seat of Power\n1 Targon's Peak\n\nRunes:\n6 Chaos Rune\n6 Mind Rune"
+  }
+ ]
+}
