@@ -2570,6 +2570,9 @@ var RT = (function () {
     deathmark: { sim: 'all', effs: [{ op: 'deathMark' }, { op: 'token', count: 1, ready: false, might: 0, name: 'Shadow Clone', kw: {}, here: false }] },
     katarinareckless: { sim: 'all', katarina: true },
     mischievousmarai: { sim: 'all', maraiDeal: true },
+    // Renata Glasc, Mastermind: the score ability (4 energy + 4 Mind power, exhaust, only at a battlefield). Her draw ability is not simulated.
+    renataglascmastermind: { sim: [1, 2], unitAct: { label: 'Score 1 point (4 energy + 4 Mind power)', energy: 4, power: 4, domain: 'Mind', exhaust: true,
+      req: function (G, u) { return u.loc === 'base' ? 'Only while she is at a battlefield.' : null; }, effs: [{ op: 'scorePoint' }] } },
     meldefiantsoul: { sim: 'all', unitAct: { label: 'Empower: discard a spell', energy: 0, power: 0, domain: 'Chaos', exhaust: false, discardSpell: true,
       req: function (G, u) { return u.empowered ? 'Already empowered.' : G.players[u.ctrl].hand.some(function (x) { return x.c.type === 'Spell'; }) ? null : 'No spell to discard.'; }, effs: [{ op: 'melBanish' }] } },
     appliedresearchers: { sim: 'all', researcherDiscount: true, unitAct: { label: 'Empower (3 energy)', energy: 3, power: 0, domain: 'Mind', exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerMel' }] } },
@@ -5101,6 +5104,10 @@ var RT = (function () {
       if (!(await confirm(G, pi, ctx.srcName, 'Pay 4 power (any domain) to score 1 point?', p.points >= 5 || p.runes.length >= 9))) return;
       payAnyPower(G, pi, 4, ctx.srcName); addPoints(G, pi, 1, ctx.srcName);
     },
+    scorePoint: async function (G, pi, e, tg, ctx) { addPoints(G, pi, 1, (ctx.src && ctx.src.c ? ctx.src.c.name : ctx.srcName) || 'ability'); },
+    plazaWin: async function (G, pi, e, tg, ctx) {   // The Grand Plaza: when you hold here with 7+ units here, you win
+      if (ctx.loc != null && unitsAt(G, ctx.loc, pi).length >= 7) { G.winner = pi; log(G, '\u2605 The Grand Plaza: ' + G.players[pi].name + ' hold' + (pi === 0 ? '' : 's') + ' with 7+ units and win' + (pi === 0 ? '' : 's') + '!', pi); }
+    },
     scoreIfEmpowered: async function (G, pi, e, tg, ctx) { if (ctx.src && ctx.src.empowered) addPoints(G, pi, 1, ctx.src.c.name + ' (empowered, conquer)'); },
     getExcited: async function (G, pi, e, tg, ctx) {   // Get Excited!: discard 1, deal its Energy cost to a unit at a battlefield
       var p = G.players[pi]; if (!p.hand.length) return;
@@ -5141,7 +5148,7 @@ var RT = (function () {
       G.units.forEach(function (u) { if (u.ctrl === pi || u.loc === 'base') return; p.hand.forEach(function (x) { var n = x.c.energy || 0; if (n >= might(u) - u.damage) best = Math.max(best, unitValue(u) + 1 - 0.3 * n); }); });
       return best - 0.8;
     },
-    akaliPing: function () { return 0.8; }, tempIfNotTurn: function () { return 0; }, banishPlayTop: function () { return 2; }, nexus: function () { return 0; }
+    akaliPing: function () { return 0.8; }, tempIfNotTurn: function () { return 0; }, banishPlayTop: function () { return 2; }, nexus: function () { return 0; }, scorePoint: function () { return 14; }, plazaWin: function () { return 0; }
   });
   // Realm of Death: enemy -2, friendly +2, then they deal their Mights to each other. Best pair for the AI.
   function realmPick(G, pi) {
@@ -5204,6 +5211,7 @@ var RT = (function () {
     thegoodstuff: { sim: 'all', holdReturn: true },   // "discard 1, then draw 3" is parsed from the card text
     elnukherd: { sim: 'all', play: [{ op: 'herd' }], hiddenFx: [{ op: 'recycleSelf' }] },
     powernexus: { sim: 'all', bfhold: [{ op: 'nexus' }] },
+    thegrandplaza: { sim: 'all', bfhold: [{ op: 'plazaWin' }] },
     nasusascended: { sim: 'all', unitAct: { label: 'Empower (8 energy)', energy: 8, power: 0, domain: 'Calm', exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] },
       conquerFx: [{ op: 'scoreIfEmpowered' }] },
     retreat: { sim: 'all', effs: [{ op: 'tohand', t: T('friendly') }, { op: 'channel', n: 1 }] },

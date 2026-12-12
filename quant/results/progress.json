@@ -290,6 +290,12 @@
    "area": "Decks",
    "title": "Optimised Ezreal",
    "detail": "Hill-climb from the Budapest Ezreal list against a uniform 43-deck field, ignoring meta weights. Two swaps were accepted: -1 Pack of Wonders +1 Trinket Peddler, and -1 Stupefy +1 Thousand-Tailed Watcher. Fresh-seed score 42.9% vs 38.0% for the tournament list (gain 4.9 ± 0.8). A second search started from the best of 30 random legal Ezreal decks (screen scores 11.6-34.9%) stalled after one accepted change and finished at 30.4%, well below both, so the optimised Budapest list stands."
+  },
+  {
+   "date": "2026-12-12",
+   "area": "Rules",
+   "title": "Renata Glasc, Mastermind and The Grand Plaza simulated",
+   "detail": "Two win-condition cards added for a combo search. Renata Glasc, Mastermind: her score ability (4 energy + 4 Mind power, exhaust, only while at a battlefield) scores 1 point; her draw ability is not simulated. The Grand Plaza: when you hold it with 7+ units there, you win. A text search of all 1,077 legal cards found no infinite loop under the current rules and ban list."
   }
  ]
 }
