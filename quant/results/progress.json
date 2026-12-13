@@ -296,6 +296,12 @@
    "area": "Rules",
    "title": "Renata Glasc, Mastermind and The Grand Plaza simulated",
    "detail": "Two win-condition cards added for a combo search. Renata Glasc, Mastermind: her score ability (4 energy + 4 Mind power, exhaust, only while at a battlefield) scores 1 point; her draw ability is not simulated. The Grand Plaza: when you hold it with 7+ units there, you win. A text search of all 1,077 legal cards found no infinite loop under the current rules and ban list."
+  },
+  {
+   "date": "2026-12-13",
+   "area": "Engine",
+   "title": "Fixed a crash when paying costs with no ready runes",
+   "detail": "Paying a cost could try to exhaust a rune when none were left ready (seen with Seraphine's legend discount), which crashed the simulation. Payment now stops when there is nothing left to exhaust."
   }
  ]
 }

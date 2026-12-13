@@ -1297,6 +1297,7 @@ var RT = (function () {
       var exMatch = p.runes.filter(function (r) { return r.ex && isMatch(r); }).length;
       // exhaust matching runes first when they'll be recycled for power anyway
       ready.sort(function (a, b) { return exMatch < power ? (isMatch(b) - isMatch(a)) : (isMatch(a) - isMatch(b)); });
+      if (!ready.length) break; // nothing left to exhaust (e.g. a cost reduction already counted)
       ready[0].ex = true;
     }
     for (var j = 0; j < power; j++) {
