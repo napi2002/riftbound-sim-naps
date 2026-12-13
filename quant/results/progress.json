@@ -314,6 +314,12 @@
    "area": "Decks",
    "title": "Added the Vegas mono-Chaos-rune Kennen deck",
    "detail": "asc-a-turtle's Las Vegas RC Day 2 list: Kennen, Keeper of Balance as champion with all 12 runes Chaos, built around Tentacle tokens (Up from the Deep, Illaoi) plus Baron Nashor and The Harrowing. Illaoi, Prophet of the Great Kraken (Tentacle on play and when she scores, +1 Might per token) and Soulgorger (replay a unit from the trash ignoring its energy cost) are now simulated."
+  },
+  {
+   "date": "2026-12-13",
+   "area": "Rules",
+   "title": "Core Rules audit (October 2026 revision)",
+   "detail": "Re-checked the engine against the full Core Rules. Fixed: Prevent and Kayn's protection now work in combat; a battlefield can only be conquered once per turn (triggers included); a defender left alone on an open battlefield establishes control and conquers; combat heals every unit; burn out repeats when deck and trash are empty; colorless [C] costs take any rune; battlefield control can't change mid-showdown or combat; winning needs 8+ points and more than the opponent; defender triggers and deathknells resolve first; units played onto an open battlefield contest it; legends readied mid-turn can use their ability again; Jayce, Hammer in Hand's keywords are a choice; Deflect uses its value; Weaponmaster only reduces [A]; Flow keeps its domains; Legion on Undying Legion; Gemhand Hunter's Level bonus; Mighty uses current Might; Shield/Assault count against spell damage in combat; Temporary deaths allow saves; extra turns queue; Reaction units and Quick-Draw gear can be played in showdowns; champion tags (not Yordle etc.) decide Chosen Champions. Seven new regression tests."
   }
  ]
 }

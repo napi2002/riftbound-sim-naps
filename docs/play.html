@@ -712,7 +712,7 @@ var RT = (function () {
   /* ---------------- card data + parser ---------------- */
   var CARDS = [], BYNORM = {};
   function loadCards(arr) {
-    CARDS = arr; BYNORM = {};
+    CARDS = arr; BYNORM = {}; CHAMP_TAGS = null;
     arr.forEach(function (c) { BYNORM[norm(c.name)] = c; });
     arr.forEach(function (c) {
       c.P = parseCard(c);
@@ -771,7 +771,13 @@ var RT = (function () {
   function cardDomList(c) { return (c.domain || []).filter(function (d) { return DOMAIN_LIST.indexOf(d) >= 0; }); }
   // 103.2.b: a card is legal if all of its domains are in the legend's identity (no domain = any deck).
   function legalFor(c, legend) { var id = cardDomList(legend); return cardDomList(c).every(function (d) { return id.indexOf(d) >= 0; }); }
-  function sharesTag(c, legend) { return (c.tags || []).some(function (t) { return (legend.tags || []).indexOf(t) >= 0; }); }
+  // Only champion tags count (e.g. "Kennen"), not region/species tags like "Yordle" (103.3.a.2, 133.8.b)
+  var CHAMP_TAGS = null;
+  function champTags() {
+    if (!CHAMP_TAGS) { CHAMP_TAGS = {}; CARDS.forEach(function (c) { if (c.type === 'Legend' || c.supertype === 'Champion') CHAMP_TAGS[c.name.split(/ - |, /)[0]] = true; }); }
+    return CHAMP_TAGS;
+  }
+  function sharesTag(c, legend) { var ct = champTags(); return (c.tags || []).some(function (t) { return ct[t] && (legend.tags || []).indexOf(t) >= 0; }); }
   // 103.3.a.2: champion units with a champion tag matching the legend
   function championsFor(legend) { return CARDS.filter(function (c) { return c.type === 'Unit' && c.supertype === 'Champion' && sharesTag(c, legend); }); }
   function deckPool(legend) {
@@ -1000,7 +1006,7 @@ var RT = (function () {
       var applyKw = function () {
         kws.forEach(function (k) {
           var key = k[0].toLowerCase();
-          if (key === 'assault' || key === 'shield' || key === 'hunt' || key === 'disarm') P.kw[key] = (P.kw[key] || 0) + (k[1] || 1);
+          if (key === 'assault' || key === 'shield' || key === 'hunt' || key === 'disarm' || key === 'deflect') P.kw[key] = (P.kw[key] || 0) + (k[1] || 1);
           else if (key === 'quick-draw') { P.kw.quickdraw = true; P.kw.reaction = true; }
           else P.kw[key] = true;
           if (key === 'equip') P.equip = true;
@@ -1076,6 +1082,7 @@ var RT = (function () {
   function shuffle(a, rnd) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function inst(c) { return { iid: UID++, c: c }; }
   function opp(pi) { return 1 - pi; }
+  function deflectN(u) { var d = kwOf(u).deflect; return d === true ? 1 : (d || 0); }   // Deflect X: X extra power to choose me
   function kwOf(u) {
     var k = u.c.P ? u.c.P.kw : {};
     var lv = u.c.P && u.c.P.levelKw;
@@ -1083,13 +1090,18 @@ var RT = (function () {
     if (u.equips && u.equips.some(function (g) { return g.c.P.grantKw; })) { k = Object.assign({}, k); u.equips.forEach(function (g) { if (g.c.P.grantKw) Object.assign(k, g.c.P.grantKw); }); }
     // Nov 2026 decks: keywords while Mighty (Fiora, Victorious), chosen on becoming ready (Jayce, Hammer in Hand),
     // at three Empowers (Kayle, Justified), and Ganking from friendly gear here (Portable Portal)
-    if (u.c.P.mightyKw && baseMight(u) >= 5) k = Object.assign({}, k, u.c.P.mightyKw);
+    if (u.c.P.mightyKw && baseMight(u) + (u.G ? auraMight(u.G, u) + bfMightBonus(u) : 0) >= 5) k = Object.assign({}, k, u.c.P.mightyKw);
     if (u.turnKw && u.G && u.turnKw.turn === u.G.turnNo) k = Object.assign({}, k, u.turnKw.kw);
     if (u.c.P.empKw && (u.empCount || 0) >= 3) k = Object.assign({}, k, u.c.P.empKw);
     if (u.G && u.loc !== 'base' && u.G.players[u.ctrl].gear.some(function (g) { return g.loc === u.loc && g.c.P.gankHere; })) k = Object.assign({}, k, { ganking: true });
     return u.kwx ? Object.assign({}, k, u.kwx) : k;
   }
   // Might without keyword-based parts (used to decide Mighty-only keywords without recursion)
+  function bfMightBonus(u) {
+    var G0 = u.G; if (!G0 || u.loc === 'base' || !G0.bfs[u.loc]) return 0;
+    var bn = norm(G0.bfs[u.loc].c.name);
+    return (bn === 'trifarianwarcamp' ? 1 : 0) + (bn === 'packedamphitheater' && u.c.supertype === 'Champion' ? 1 : 0);
+  }
   function baseMight(u) {
     return (u.mightOverride != null ? u.mightOverride : (u.c.might || 0)) + u.buff + u.temp + equipBonus(u) + (u.empowered && u.c.P.empoweredMight || 0) +
       (u.c.P.bonusMight && u.G ? u.c.P.bonusMight(u.G, u) : 0);
@@ -2597,7 +2609,7 @@ var RT = (function () {
     mindsplitter: { sim: 'all', play: [{ op: 'mindsplit' }] },
     enthrallingprotector: { sim: 'all', unitAct: { label: 'Spend 2 XP: buff me', energy: 0, power: 0, domain: 'Order', exhaust: false,
       req: function (G, u) { return u.buff ? 'Already buffed.' : G.players[u.ctrl].xp >= 2 ? null : 'Needs 2 XP.'; }, payXp: 2, effs: [{ op: 'buff', t: { sel: 'self' } }] } },
-    gemhandhunter: { sim: 'all', levelBonus: { level: 6, n: 1 } },
+    gemhandhunter: { sim: 'all', bonusMight: function (G, u) { return G.players[u.ctrl].xp >= 6 ? 1 : 0; } },
     keepersverdict: { sim: 'all', effs: [{ op: 'verdict', t: T('enemy', 'bf') }] },
     jarvanivmartialparagon: { sim: 'all', conquerFx: [{ op: 'jarvanChannel' }] },   // "Deploy gear have Action" not simulated
     demacianstandard: { sim: 'all', standardBonus: true },   // "may return to hand when you hold" not used
@@ -2620,7 +2632,7 @@ var RT = (function () {
     undertitan: { sim: 'all', play: [{ op: 'undertitan' }], revealEnergy: 2 },
     lacerate: { sim: [0], effs: [{ op: 'lacerate' }] },
     meticulousrestorationist: { sim: 'all', restorer: true },
-    undyinglegion: { sim: 'all', trashCost: { energy: 3, power: 1 } },
+    undyinglegion: { sim: 'all', trashCost: { energy: 3, power: 1, legion: true } },
     jarvanivroyalheir: { sim: 'all', attackFx: [{ op: 'jarvanRally' }] },
     forbiddentechnique: { sim: 'all', forbiddenTech: true },
     diviningshells: { sim: 'all', gearPlayFx: [{ op: 'vision' }], gearActs: [{ label: 'Kill this, exhaust: give a unit +2 Might this turn', timing: 'reaction', killSelf: true, effs: [{ op: 'might', n: 2, t: T('friendly', 'bf') }],
@@ -2707,7 +2719,7 @@ var RT = (function () {
     // [Flow] N energy (+ rainbow runes): cast again from your trash, then banish. [Repeat] N energy: pay again to repeat.
     c.P.lines.forEach(function (l) {
       var m = l.text.match(/^\[Flow\] (\d+) energy((?: (?:rainbow|fury|calm|mind|body|chaos|order) rune)*)$/);
-      if (m && c.type === 'Spell') { c.P.flow = { energy: +m[1], power: (m[2].match(/rune/g) || []).length }; l.sim = true; }
+      if (m && c.type === 'Spell') { var fd = (m[2].match(/\w+(?= rune)/g) || []); c.P.flow = { energy: +m[1], power: fd.length, doms: fd.filter(function (d) { return d !== 'rainbow'; }).map(function (d) { return d[0].toUpperCase() + d.slice(1); }) }; l.sim = true; }
       var r = l.text.match(/^\[Repeat\] (\d+) energy(?: (\w+) rune)?$/);
       if (r && c.type === 'Spell') { c.P.repeat = { energy: +r[1], power: r[2] ? 1 : 0, domain: r[2] ? r[2][0].toUpperCase() + r[2].slice(1) : null }; l.sim = true; }
     });
@@ -2742,6 +2754,7 @@ var RT = (function () {
     if (sc.kaynShield) c.P.kaynShield = true;
     if (sc.rocket) c.P.rocket = true;
     if (sc.kw) Object.assign(c.P.kw, sc.kw);
+    if (sc.clearKw) sc.clearKw.forEach(function (k) { delete c.P.kw[k]; });
     if (sc.hiddenFx) c.P.trig.playHidden = [{ effs: sc.hiddenFx }];
     if (sc.attackFx) (c.P.trig.attack = c.P.trig.attack || []).push({ effs: sc.attackFx });
     if (sc.holdFx) (c.P.trig.hold = c.P.trig.hold || []).push({ effs: sc.holdFx });
@@ -2932,8 +2945,12 @@ var RT = (function () {
       if (c.type === 'Unit') {
         var ambOk = unitsAt(G, bi, pi).length > 0 || (c.P.ambushAnywhere && unitsAt(G, bi, opp(pi)).length > 0);
         if (c.P.kw.ambush && ambOk && bfNorm(G, bi) !== 'rockfallpath' && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'ambush' });
+        // Reaction units can be played in Closed States on any turn (813.1.c.1)
+        else if (!c.P.kw.ambush && (c.P.kw.reaction || c.P.kw.action) && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'unit' });
         return;
       }
+      // Quick-Draw / Reaction gear (819.1.b)
+      if (c.type === 'Gear') { if ((c.P.kw.reaction || c.P.kw.quickdraw || c.P.kw.action) && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'gear' }); return; }
       if ((c.P.kw.reaction || c.P.kw.action) && c.P.spell.length && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'spell' });
     });
     p.hidden.forEach(function (h) {
@@ -2956,6 +2973,7 @@ var RT = (function () {
         return;
       }
       if (o.kind === 'ambush' || (o.kind === 'hidden' && c.type === 'Unit')) v = winning ? 0 : (c.might || 0) + 1;
+      else if (o.kind === 'gear' && c.P.kw.quickdraw && unitsAt(G, bi, pi).length) v = winning ? 0 : (c.P.equipBonus || 1) + 0.5;
       else {
         var ev = evalEffects(G, pi, c.type === 'Spell' ? c.P.spell : playEffects(c), { src: null, loc: bi });
         v = ev.good ? ev.value : 0;
@@ -3100,14 +3118,16 @@ var RT = (function () {
   }
   function hasEzreal(G, pi) { return G.units.some(function (u) { return u.ctrl === pi && u.c.P.cheaperExtras; }); }
   function bfNorm(G, bi) { return norm(G.bfs[bi].c.name); }
+  // Weaponmaster reduces the Equip cost by [A] only; a cost with no [A] is paid in full (821.1.c.3)
+  function wmRest(power) { var i = power.indexOf('any'); return i < 0 ? power.slice() : power.slice(0, i).concat(power.slice(i + 1)); }
   async function weaponmaster(G, pi, u) {
     var p = G.players[pi], all = [];
     p.gear.forEach(function (g) { if (g.c.P.equip) all.push({ g: g, host: null }); });
     G.units.forEach(function (h) { if (h.ctrl === pi && h !== u) h.equips.forEach(function (g) { if (g.c.P.equip) all.push({ g: g, host: h }); }); });
     var ok = all.filter(function (x) {
       var ec = x.g.c.P.equipCost || { energy: 0, power: [] };
-      var doms = ec.power.slice(1).filter(function (d) { return d !== 'any'; });
-      return energyAvail(p) >= ec.energy && canPay(p, ec.energy, doms.length, doms);
+      var rst = wmRest(ec.power), doms = rst.filter(function (d) { return d !== 'any'; });
+      return energyAvail(p) >= ec.energy && canPay(p, ec.energy, doms.length, doms) && anyPowerAvail(p) >= rst.length;
     });
     if (!ok.length) return;
     // AI: the best unattached Equipment; only take one off another unit if that unit carries 2+ (spread them out).
@@ -3116,7 +3136,7 @@ var RT = (function () {
     var pickX = (free.length ? free : spare).slice().sort(function (a, b) { return score(b) - score(a); })[0];
     G.cardsHint = ok.map(function (q) { return q.g; }); var k = await choose(G, pi, 'Weaponmaster', 'Equip one of your Equipment to ' + u.c.name + ' for 1 power less?', ok.map(function (x) { return x.g.c.name + (x.host ? ' (from ' + x.host.c.name + ')' : ''); }), true, pickX ? ok.indexOf(pickX) : null);
     if (k == null) return;
-    var x = ok[k], ec2 = x.g.c.P.equipCost || { energy: 0, power: [] }, rest = ec2.power.slice(1);
+    var x = ok[k], ec2 = x.g.c.P.equipCost || { energy: 0, power: [] }, rest = wmRest(ec2.power);
     var d2 = rest.filter(function (d) { return d !== 'any'; });
     pay(G, pi, ec2.energy, d2.length, d2);
     payAnyPower(G, pi, rest.filter(function (d) { return d === 'any'; }).length, 'Weaponmaster');
@@ -3770,7 +3790,8 @@ var RT = (function () {
     if (!card || !(card.c.P.flow || card.tempFlow)) return { ok: false, why: 'This card has no Flow.' };
     if (G.winner != null || G.active !== pi) return { ok: false, why: "It's not your turn." };
     var f = card.tempFlow || card.c.P.flow;
-    if (energyAvail(p) < f.energy || p.runes.length < f.power + (f.energy ? 0 : 0) && anyPowerAvail(p) < f.power) return { ok: false, why: 'Flow costs ' + f.energy + ' energy' + (f.power ? ' + ' + f.power + ' power' : '') + '.' };
+    var fdm = f.doms || [];
+    if (energyAvail(p) < f.energy || anyPowerAvail(p) < f.power || (fdm.length && !canPay(p, f.energy, fdm.length, fdm))) return { ok: false, why: 'Flow costs ' + f.energy + ' energy' + (f.power ? ' + ' + f.power + ' power' : '') + '.' };
     return { ok: true };
   }
   async function playFlow(G, pi, iid) {
@@ -3779,8 +3800,9 @@ var RT = (function () {
     if (G.probe) probeHit(G, actDesc(G, 'flow', pi, [iid]));
     var p = G.players[pi], card = p.trash.filter(function (x) { return x.iid === iid; })[0], c = card.c, f = card.tempFlow || c.P.flow;
     card.tempFlow = null;
-    pay(G, pi, f.energy, 0, []);
-    payAnyPower(G, pi, f.power, 'Flow');
+    var fdp = f.doms || [];
+    pay(G, pi, f.energy, fdp.length, fdp);
+    payAnyPower(G, pi, f.power - fdp.length, 'Flow');
     p.trash.splice(p.trash.indexOf(card), 1);
     G.playedThisTurn++; G.playedBy[pi]++;
     log(G, p.name + ' cast' + (pi === 0 ? '' : 's') + ' ' + c.name + ' from the trash (Flow); it will be banished.', pi); zedBanish(G, pi);
@@ -3899,7 +3921,7 @@ var RT = (function () {
       ap.readyRunesEOT = 0;
     }
     G.players.forEach(function (pl) { pl.trash.forEach(function (x) { x.tempFlow = null; }); });
-    if (G.extraTurn === pi) { G.extraTurn = null; log(G, G.players[pi].name + ' take' + (pi === 0 ? '' : 's') + ' an extra turn.', pi); }
+    if (G.extraTurns && G.extraTurns.indexOf(pi) >= 0) { G.extraTurns.splice(G.extraTurns.indexOf(pi), 1); log(G, G.players[pi].name + ' take' + (pi === 0 ? '' : 's') + ' an extra turn.', pi); }
     else G.active = opp(pi);
     if (G.maxTurns && G.turnNo >= G.maxTurns) { G.winner = -1; log(G, 'Turn limit reached.'); return; }
     await startTurn(G);
@@ -3929,7 +3951,7 @@ var RT = (function () {
   async function killUnit(G, u, reason) {
     if (G.units.indexOf(u) < 0) return;
     var owner = G.players[u.ctrl], SL = owner.legend;
-    if (reason !== 'temporary' && !u.token && u.buff && SL.c && SL.c.P.settSave && !SL.exhausted && anyPowerAvail(owner) &&
+    if (!u.token && u.buff && SL.c && SL.c.P.settSave && !SL.exhausted && anyPowerAvail(owner) &&
         (await confirm(G, u.ctrl, SL.c.name, u.c.name + ' would die: pay 1 power and exhaust ' + shortLegend(SL.c) + ' to spend its buff and recall it exhausted instead?', true))) {
       payAnyPower(G, u.ctrl, 1, SL.c.name); SL.exhausted = true; u.buff = 0;
       leaveBonus(G, u); u.loc = 'base'; u.ex = true; u.damage = 0; u.lethal = false;
@@ -3937,7 +3959,7 @@ var RT = (function () {
       updateControl(G);
       return;
     }
-    var ga = reason !== 'temporary' && (u.equips || []).filter(function (g) { return g.c.P.hostSave; })[0];
+    var ga = (u.equips || []).filter(function (g) { return g.c.P.hostSave; })[0];
     if (ga) {
       u.equips.splice(u.equips.indexOf(ga), 1); G.players[ga.owner != null ? ga.owner : u.owner].trash.push({ iid: ga.iid, c: ga.c });
       leaveBonus(G, u); u.loc = 'base'; u.ex = true; u.damage = 0; u.lethal = false;
@@ -4017,7 +4039,7 @@ var RT = (function () {
     await flushPending(G);
     G.units.forEach(function (u) { if (u.damage && u.c.P.kaynShield && u.moveTurn === G.turnNo && u.moveN >= 2) { u.damage = 0; log(G, u.c.name + ' moved twice this turn: no damage taken.', u.ctrl); } });
     for (var guard = 0; guard < 50; guard++) {
-      var dying = G.units.filter(function (u) { var dm = u.damage - (u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0); return dm > 0 && (dm >= might(u) || u.lethal || G.decreeTurn === G.turnNo); });
+      var dying = G.units.filter(function (u) { var dm = u.damage - (u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0), role = G.combatAt != null && u.loc === G.combatAt ? (G.combatAtt && G.combatAtt.indexOf(u) >= 0 ? 'att' : 'def') : undefined; return dm > 0 && (dm >= might(u, role) || u.lethal || G.decreeTurn === G.turnNo); });
       if (!dying.length) break;
       for (var i = 0; i < dying.length; i++) { if (dying[i].dead || G.units.indexOf(dying[i]) < 0) continue; log(G, dying[i].c.name + ' dies.', dying[i].ctrl); await killUnit(G, dying[i]); }
     }
@@ -4092,7 +4114,7 @@ var RT = (function () {
       if (u.ctrl !== pi && u.shrouded) return false;
       if (u.ctrl !== pi && u.c.P.untargetable === 'always') return false;
       if (u.ctrl !== pi && u.c.P.untargetable === 'outOfCombat' && G.showdownAt !== u.loc) return false;
-      if (u.ctrl !== pi && kwOf(u).deflect && anyPowerAvail(p) - (ctx.reserveRunes || 0) < 1) return false;
+      if (u.ctrl !== pi && deflectN(u) && anyPowerAvail(p) - (ctx.reserveRunes || 0) < deflectN(u)) return false;
       return true;
     });
   }
@@ -4200,9 +4222,10 @@ var RT = (function () {
             pick = cands.filter(function (u) { return u.uid === uid && !u.dead; })[0] || null;
           }
           if (pick && pick.ctrl !== pi && (ctx.spell || (ctx.src && ctx.src.c && ctx.src.c.type === 'Unit'))) markEnemyChoice(G, pi);
-          if (pick && pick.ctrl !== pi && kwOf(pick).deflect) {
-            if (!anyPowerAvail(p)) pick = null;
-            else { payAnyPower(G, pi, 1, 'Deflect'); log(G, p.name + ' pay' + (pi === 0 ? '' : 's') + ' 1 power to target ' + pick.c.name + ' (Deflect).', pi); }
+          if (pick && pick.ctrl !== pi && deflectN(pick)) {
+            var dfn = deflectN(pick);
+            if (anyPowerAvail(p) < dfn) pick = null;
+            else { payAnyPower(G, pi, dfn, 'Deflect'); log(G, p.name + ' pay' + (pi === 0 ? '' : 's') + ' ' + dfn + ' power to target ' + pick.c.name + ' (Deflect ' + dfn + ').', pi); }
           }
           if (pick) {
             tg = [pick];
@@ -4300,6 +4323,7 @@ var RT = (function () {
     var p = G.players[pi], f = findInHand(p, iid);
     if (!f) return { ok: false, why: 'Card not found.' };
     var c = f.card.c;
+    if (f.from === 'trash' && c.P.trashCost && c.P.trashCost.legion && !(G.playedBy[pi] > 0)) return { ok: false, why: "[Legion]: play another card this turn first." };
     if (f.from === 'hidden' && f.h.turn === G.turnNo) return { ok: false, why: 'You hid this card this turn; you can play it from a later turn on.' };
     if (G.active !== pi || opts.reaction) {
       var timing = f.from === 'hidden' || c.P.kw.reaction || (opts.reaction && (c.P.kw.action || c.P.kw.ambush));
@@ -4518,7 +4542,7 @@ var RT = (function () {
       p.gear.push(gobj);
       if (c.P.kw.deploy && G.deployedAt != null) { var dl = G.deployedAt; G.deployedAt = null; await fireLegend(G, pi, 'deployGear', { loc: dl }); }
       if (c.P.kw.quickdraw && unitsOf(G, pi).length) {
-        var qh = unitsOf(G, pi).sort(function (a, b) { return might(b) - might(a); });
+        var qh = unitsOf(G, pi).sort(function (a, b) { var sa = G.showdownAt != null && a.loc === G.showdownAt ? 1 : 0, sb = G.showdownAt != null && b.loc === G.showdownAt ? 1 : 0; return sb - sa || might(b) - might(a); });
         var qid = await ask(G, pi, { type: 'target', title: c.name, text: 'Quick-Draw: attach to which unit? (+' + c.P.equipBonus + ' Might)', cands: qh.map(function (u) { return u.uid; }), optional: false, auto: qh[0].uid });
         var qu = qh.filter(function (u) { return u.uid === qid; })[0] || qh[0];
         p.gear.splice(p.gear.indexOf(gobj), 1); qu.equips.push(gobj); gobj.attachTurn = G.turnNo; log(G, c.name + ' attaches to ' + qu.c.name + ' (Quick-Draw).', pi);
@@ -4801,7 +4825,7 @@ var RT = (function () {
   // Jayce, Hammer in Hand: when I become ready, choose Assault 2, Deflect 2 or Ganking this turn.
   async function becameReady(G, u) {
     if (u.dead || !u.c.P.onBecomeReady) return;
-    var modes = [['Assault 2', { assault: 2 }], ['Deflect 2', { deflect: true }], ['Ganking', { ganking: true }]];
+    var modes = [['Assault 2', { assault: 2 }], ['Deflect 2', { deflect: 2 }], ['Ganking', { ganking: true }]];
     var auto = u.loc === 'base' ? 0 : 2;
     var k = await choose(G, u.ctrl, u.c.name, 'I became ready: choose one for this turn', modes.map(function (m) { return m[0]; }), false, auto);
     var m = modes[k == null ? auto : k];
@@ -4994,7 +5018,7 @@ var RT = (function () {
     khazix: function () { return 1; }
   });
   Object.assign(OPS, {
-    extraTurn: async function (G, pi, e, tg, ctx) { G.extraTurn = pi; log(G, (ctx.srcName || 'Effect') + ': ' + G.players[pi].name + ' will take another turn after this one.', pi); },
+    extraTurn: async function (G, pi, e, tg, ctx) { (G.extraTurns = G.extraTurns || []).push(pi); log(G, (ctx.srcName || 'Effect') + ': ' + G.players[pi].name + ' will take another turn after this one.', pi); },
     exhaustFriendly: async function (G, pi) { unitsOf(G, pi).forEach(function (u) { u.ex = true; }); },
     barbara: async function (G, pi, e, tg, ctx) {   // Tomb-Raider Barbara: with 7+ runes, disempower an Empowered enemy gear or kill one
       if (G.players[pi].runes.length < 7) return;
@@ -5192,7 +5216,7 @@ var RT = (function () {
     if (!fs.length || !es.length) { log(G, ctx.srcName + ': needs a friendly and an enemy unit.', pi); return; }
     var eid = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Choose an enemy unit (-2 Might this turn)', cands: es.map(function (u) { return u.uid; }), optional: false, auto: b ? b.e.uid : es[0].uid });
     var en = es.filter(function (u) { return u.uid === eid; })[0] || es[0];
-    if (kwOf(en).deflect) { if (!anyPowerAvail(p)) return; payAnyPower(G, pi, 1, 'Deflect'); log(G, p.name + ' pay' + (pi === 0 ? '' : 's') + ' 1 power to target ' + en.c.name + ' (Deflect).', pi); }
+    if (deflectN(en)) { var dfe = deflectN(en); if (anyPowerAvail(p) < dfe) return; payAnyPower(G, pi, dfe, 'Deflect'); log(G, p.name + ' pay' + (pi === 0 ? '' : 's') + ' ' + dfe + ' power to target ' + en.c.name + ' (Deflect ' + dfe + ').', pi); }
     markEnemyChoice(G, pi);
     var fid = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Choose a friendly unit (+2 Might this turn) to fight it', cands: fs.map(function (u) { return u.uid; }), optional: false, auto: b ? b.f.uid : fs[0].uid });
     var f = fs.filter(function (u) { return u.uid === fid; })[0] || fs[0];
@@ -5282,7 +5306,7 @@ var RT = (function () {
         req: function (G, u) { return u.actTurn === G.turnNo ? 'Already used this turn.' : !unitsOf(G, u.ctrl).some(function (x) { return !x.ex; }) ? 'No ready friendly unit to exhaust.' : !G.units.some(function (x) { return x.ex; }) ? 'No exhausted unit to ready.' : null; },
         effs: [{ op: 'ready', t: T('any') }] } },
     poppyparagon: { sim: 'all', play: [{ op: 'poppy' }] },
-    kaylejustified: { sim: 'all', bonusMight: function (G, u) { return 2 * (u.empCount || 0); }, empKw: { deflect: true, ganking: true },
+    kaylejustified: { sim: 'all', bonusMight: function (G, u) { return 2 * (u.empCount || 0); }, empKw: { deflect: 3, ganking: true },
       unitAct: { label: 'Empower (3 energy; up to three times)', energy: 3, power: 0, domain: 'Order', exhaust: false, empower: true,
         req: function (G, u) { return (u.empCount || 0) >= 3 ? 'Already empowered three times.' : null; }, effs: [{ op: 'kayleEmpower' }] } },
     packedamphitheater: { sim: 'all' },
@@ -5295,7 +5319,7 @@ var RT = (function () {
     avalanche: { sim: 'all', effs: [{ op: 'avalanche', n: 3 }] },
     seraphicwyvern: { sim: 'all', extraChannel: true },
     minotaurreckoner: { sim: 'all', noMoveToBase: true },
-    jaycehammerinhand: { sim: 'all', onBecomeReady: true },
+    jaycehammerinhand: { sim: 'all', onBecomeReady: true, clearKw: ['assault', 'deflect', 'ganking'] },
     thepapertree: { sim: 'all', bfhold: [{ op: 'channelBoth' }] },
     // Kai'Sa
     smokescreen: { sim: 'all', effs: [{ op: 'shrinkOne', n: 4, t: T('any') }] },

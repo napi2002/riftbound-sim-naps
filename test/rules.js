@@ -252,6 +252,29 @@ async function fresh(opts) {
   const vx = unit(G, 0, 'Noxus Hopeful', 'base', false); G.excess = { turn: G.turnNo, pi: 0, bi: 0, n: 4 };
   await p.legend.c.P.script.on.conquer(G, 0, { loc: 0 });
   check('Vi, Piltover Enforcer: 3+ excess damage on conquer readies a unit', !vx.ex && p.legend.exhausted, G);
+  // ---- Dec 2026 audit ----
+  // 438.5 / 467.2.c.5: Prevent reduces combat damage (Ki Barrier-style protection works in combat)
+  G = await fresh(); u = unit(G, 0, 'Stellacorn Herder', 'base'); u.buff = 1; let dv = unit(G, 1, 'Stellacorn Herder', 0); G.bfs[0].ctrl = 1;
+  dv.prevent = { turn: G.turnNo, n: 7 }; await RT.moveUnits(G, 0, [u.uid], 0);
+  check('Prevent stops lethal combat damage (438.5)', !dv.dead && G.units.indexOf(dv) >= 0, G);
+  // 468.5.d / 473.2.c: re-establishing control of a battlefield already scored this turn is not a conquer
+  G = await fresh(); p = G.players[0]; p.scored[0] = true; u = unit(G, 0, 'Stellacorn Herder', 'base'); const ptsS = p.points;
+  await RT.moveUnits(G, 0, [u.uid], 0);
+  check('No second conquer on a battlefield scored this turn (473.2.c)', G.bfs[0].ctrl === 0 && p.points === ptsS && G.log.some(l => /already scored/.test(l.t)), G);
+  // 140-141 / 474: reaching 8 while tied doesn't win
+  G = await fresh(); G.players[0].points = 7; G.players[1].points = 8; G.players[1].deck = []; G.players[1].trash = [{ iid: ++iid, c: card('Scuttle Crab') }];
+  RT.drawForTest(G, 1);
+  check('Tied at 8 points: no winner yet (140-141)', G.players[0].points === 8 && G.winner == null, G);
+  // 151.3: [C] on a colorless card is paid with any rune
+  G = await fresh(); G.players[0].hand = [{ iid: ++iid, c: card('Neeko - Blending In') }];
+  check('Colorless power cost payable with any domain (151.3)', RT.canPlay(G, 0, iid).ok, G);
+  // 801.3.a.2: Jayce's modes are a choice, not static keywords; 809.1.b.3: Deflect keeps its value
+  check("Jayce, Hammer in Hand has no static Assault/Deflect/Ganking (801.3.a.2)", !card('Jayce, Hammer in Hand').P.kw.assault && !card('Jayce, Hammer in Hand').P.kw.ganking, null);
+  check('Deflect 2 is parsed as 2 (809.1.b.3)', card('Ornn - Forge God').P.kw.deflect === 2, null);
+  // 812.1.c: Undying Legion needs another card played this turn before it can come back from the trash
+  G = await fresh(); G.players[0].trash = [{ iid: ++iid, c: card('Undying Legion') }]; G.players[0].runes.forEach((r, i) => { if (i < 4) r.d = 'Fury'; });
+  const ul0 = RT.canPlay(G, 0, iid).ok; G.playedBy[0] = 1; const ul1 = RT.canPlay(G, 0, iid).ok;
+  check('Legion: Undying Legion only after another card this turn (812.1.c)', !ul0 && ul1, G);
   console.log(fails ? fails + ' FAILED' : 'all rules checks OK');
   process.exit(fails ? 1 : 0);
 })();
