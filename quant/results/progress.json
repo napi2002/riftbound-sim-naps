@@ -302,6 +302,12 @@
    "area": "Engine",
    "title": "Fixed a crash when paying costs with no ready runes",
    "detail": "Paying a cost could try to exhaust a rune when none were left ready (seen with Seraphine's legend discount), which crashed the simulation. Payment now stops when there is nothing left to exhaust."
+  },
+  {
+   "date": "2026-12-13",
+   "area": "Decks",
+   "title": "Best deck for the Las Vegas Regional Championship field",
+   "detail": "Every legend's deck (43) was hill-climbed with any legal card against the Vegas RC Day 1 field, weighted by how many players brought each legend. Fiora (77.6%), Volibear (76.0%), Kai'Sa (73.1%), Master Yi (67.3%) and Sett - Kingpin (67.2%) came out on top. Only Ezreal (+7.7), LeBlanc (+6.5) and Nasus (+6.2) gained clearly from card swaps; for the rest the tournament list held. Lowest: Teemo, Jayce and Seraphine."
   }
  ]
 }

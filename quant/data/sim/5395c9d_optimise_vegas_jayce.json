@@ -1,0 +1,289 @@
+{
+ "commit": "5395c9d",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8586,
+ "seconds": 556.313,
+ "results": [
+  {
+   "id": "jayce",
+   "start": {
+    "id": "jayce",
+    "name": "Jayce",
+    "legend": "Jayce - Defender of Tomorrow",
+    "champion": "Jayce, Brilliant Inventor",
+    "runes": {
+     "Body": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Forgotten Monument",
+     "Sigil of the Storm",
+     "The Papertree"
+    ],
+    "list": [
+     [
+      1,
+      "Jayce, Brilliant Inventor"
+     ],
+     [
+      3,
+      "Herald of Scales"
+     ],
+     [
+      3,
+      "Dune Drake"
+     ],
+     [
+      3,
+      "Cloud Drake"
+     ],
+     [
+      3,
+      "Gentle Gemdragon"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Elder Dragon"
+     ],
+     [
+      2,
+      "Retreat"
+     ],
+     [
+      1,
+      "Sabotage"
+     ],
+     [
+      3,
+      "Dredge Up"
+     ],
+     [
+      1,
+      "Premonition"
+     ],
+     [
+      1,
+      "Show of Strength"
+     ],
+     [
+      3,
+      "Temporal Breach"
+     ],
+     [
+      2,
+      "Acceleration Gate"
+     ],
+     [
+      3,
+      "Catalyst of Aeons"
+     ],
+     [
+      1,
+      "Clairvoyance"
+     ],
+     [
+      1,
+      "Garbage Grabber"
+     ],
+     [
+      2,
+      "Energy Conduit"
+     ],
+     [
+      3,
+      "Platewyrm Egg"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "jayce",
+    "name": "Jayce",
+    "legend": "Jayce - Defender of Tomorrow",
+    "champion": "Jayce, Brilliant Inventor",
+    "runes": {
+     "Body": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Forgotten Monument",
+     "Sigil of the Storm",
+     "The Papertree"
+    ],
+    "list": [
+     [
+      1,
+      "Jayce, Brilliant Inventor"
+     ],
+     [
+      3,
+      "Herald of Scales"
+     ],
+     [
+      3,
+      "Dune Drake"
+     ],
+     [
+      3,
+      "Cloud Drake"
+     ],
+     [
+      3,
+      "Gentle Gemdragon"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Elder Dragon"
+     ],
+     [
+      2,
+      "Retreat"
+     ],
+     [
+      1,
+      "Sabotage"
+     ],
+     [
+      3,
+      "Dredge Up"
+     ],
+     [
+      1,
+      "Premonition"
+     ],
+     [
+      1,
+      "Show of Strength"
+     ],
+     [
+      3,
+      "Temporal Breach"
+     ],
+     [
+      2,
+      "Acceleration Gate"
+     ],
+     [
+      3,
+      "Catalyst of Aeons"
+     ],
+     [
+      1,
+      "Clairvoyance"
+     ],
+     [
+      1,
+      "Garbage Grabber"
+     ],
+     [
+      2,
+      "Energy Conduit"
+     ],
+     [
+      3,
+      "Platewyrm Egg"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.241391184573003,
+   "best_score": 0.241391184573003,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.20833333333333334,
+    "pyke": 0.25,
+    "viktor": 0.2916666666666667,
+    "lux": 0.08333333333333333,
+    "lillia": 0.3333333333333333,
+    "khazix": 0.20833333333333334,
+    "draven": 0.16666666666666666,
+    "diana": 0.2916666666666667,
+    "kennenpack": 0.20833333333333334,
+    "leblanc": 0.16666666666666666,
+    "rengar": 0.08333333333333333,
+    "irelia": 0.4583333333333333,
+    "masteryi": 0.08333333333333333,
+    "azir": 0.2916666666666667,
+    "vex": 0.08333333333333333,
+    "reksai": 0.08333333333333333,
+    "riven": 0.125,
+    "evelynn": 0.041666666666666664,
+    "seraphine": 0.3333333333333333,
+    "sett": 0.041666666666666664,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.16666666666666666,
+    "kaisa": 0.08333333333333333,
+    "ezreal": 0.7083333333333334,
+    "settkingpin": 0.125,
+    "ornn": 0.20833333333333334,
+    "nasus": 0.5
+   },
+   "text": "Legend:\n1 Jayce - Defender of Tomorrow\n\nChampion:\n1 Jayce, Brilliant Inventor\n\nMain Deck:\n3 Herald of Scales\n3 Dune Drake\n3 Cloud Drake\n3 Gentle Gemdragon\n3 The Empyrean\n1 Elder Dragon\n2 Retreat\n1 Sabotage\n3 Dredge Up\n1 Premonition\n1 Show of Strength\n3 Temporal Breach\n2 Acceleration Gate\n3 Catalyst of Aeons\n1 Clairvoyance\n1 Garbage Grabber\n2 Energy Conduit\n3 Platewyrm Egg\n\nBattlefields:\n1 Forgotten Monument\n1 Sigil of the Storm\n1 The Papertree\n\nRunes:\n6 Body Rune\n6 Mind Rune"
+  }
+ ]
+}

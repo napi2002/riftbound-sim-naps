@@ -1,0 +1,297 @@
+{
+ "commit": "5395c9d",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.024793388429752067,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005509641873278237,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008264462809917356,
+  "yasuo": 0,
+  "lux": 0.0027548209366391185,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07162534435261708,
+  "khazix": 0.013774104683195593,
+  "draven": 0.011019283746556474,
+  "diana": 0.06336088154269973,
+  "kennenpack": 0.024793388429752067,
+  "leblanc": 0.008264462809917356,
+  "rengar": 0.024793388429752067,
+  "irelia": 0.09917355371900827,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.0440771349862259,
+  "azir": 0.03305785123966942,
+  "vex": 0.10192837465564739,
+  "reksai": 0.030303030303030304,
+  "riven": 0.01652892561983471,
+  "evelynn": 0.008264462809917356,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027548209366391185,
+  "sett": 0.02066115702479339,
+  "fiora": 0.09366391184573003,
+  "volibear": 0.005509641873278237,
+  "kaisa": 0.06060606060606061,
+  "ezreal": 0.005509641873278237,
+  "settkingpin": 0.02066115702479339,
+  "ornn": 0.05785123966942149,
+  "nasus": 0.14049586776859505
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8154,
+ "seconds": 386.754,
+ "results": [
+  {
+   "id": "jarvan",
+   "start": {
+    "id": "jarvan",
+    "name": "Jarvan IV",
+    "legend": "Jarvan IV - Exemplar of Demacia",
+    "champion": "Jarvan IV - Martial Paragon",
+    "runes": {
+     "Body": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Hunters' Circle",
+     "Monastery of Hirana",
+     "Ornn's Forge"
+    ],
+    "list": [
+     [
+      1,
+      "Jarvan IV - Martial Paragon"
+     ],
+     [
+      2,
+      "B.F. Sword"
+     ],
+     [
+      3,
+      "Call to Glory"
+     ],
+     [
+      1,
+      "Concert Poster"
+     ],
+     [
+      3,
+      "Demacian Standard"
+     ],
+     [
+      2,
+      "Kinkou Initiate"
+     ],
+     [
+      3,
+      "Pillaged Armory"
+     ],
+     [
+      2,
+      "Pit Rookie"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      3,
+      "Qiyana - Victorious"
+     ],
+     [
+      3,
+      "Rampage"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      1,
+      "Ruin Runner"
+     ],
+     [
+      1,
+      "Sabotage"
+     ],
+     [
+      1,
+      "Seal of Strength"
+     ],
+     [
+      1,
+      "Shepherd's Heirloom"
+     ],
+     [
+      3,
+      "Skystrike Squadron"
+     ],
+     [
+      2,
+      "Trifarian Captain"
+     ],
+     [
+      3,
+      "Unsung Hero"
+     ],
+     [
+      1,
+      "Vi - Peacekeeper"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "jarvan",
+    "name": "Jarvan IV",
+    "legend": "Jarvan IV - Exemplar of Demacia",
+    "champion": "Jarvan IV - Martial Paragon",
+    "runes": {
+     "Body": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Hunters' Circle",
+     "Monastery of Hirana",
+     "Ornn's Forge"
+    ],
+    "list": [
+     [
+      1,
+      "Jarvan IV - Martial Paragon"
+     ],
+     [
+      2,
+      "B.F. Sword"
+     ],
+     [
+      3,
+      "Call to Glory"
+     ],
+     [
+      1,
+      "Concert Poster"
+     ],
+     [
+      3,
+      "Demacian Standard"
+     ],
+     [
+      2,
+      "Kinkou Initiate"
+     ],
+     [
+      3,
+      "Pillaged Armory"
+     ],
+     [
+      2,
+      "Pit Rookie"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      3,
+      "Qiyana - Victorious"
+     ],
+     [
+      3,
+      "Rampage"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      1,
+      "Ruin Runner"
+     ],
+     [
+      1,
+      "Sabotage"
+     ],
+     [
+      1,
+      "Seal of Strength"
+     ],
+     [
+      1,
+      "Shepherd's Heirloom"
+     ],
+     [
+      3,
+      "Skystrike Squadron"
+     ],
+     [
+      2,
+      "Trifarian Captain"
+     ],
+     [
+      3,
+      "Unsung Hero"
+     ],
+     [
+      1,
+      "Vi - Peacekeeper"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.32426538108356306,
+   "best_score": 0.32426538108356306,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.25,
+    "pyke": 0.7083333333333334,
+    "viktor": 0.25,
+    "lux": 0.20833333333333334,
+    "lillia": 0.5,
+    "khazix": 0.2916666666666667,
+    "draven": 0.25,
+    "diana": 0.375,
+    "kennenpack": 0.375,
+    "leblanc": 0.375,
+    "rengar": 0.16666666666666666,
+    "irelia": 0.5833333333333334,
+    "masteryi": 0.125,
+    "azir": 0.4166666666666667,
+    "vex": 0.16666666666666666,
+    "reksai": 0.375,
+    "riven": 0.25,
+    "evelynn": 0.25,
+    "seraphine": 0.5833333333333334,
+    "sett": 0.041666666666666664,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.125,
+    "kaisa": 0.125,
+    "ezreal": 0.4583333333333333,
+    "settkingpin": 0.20833333333333334,
+    "ornn": 0.16666666666666666,
+    "nasus": 0.5833333333333334
+   },
+   "text": "Legend:\n1 Jarvan IV - Exemplar of Demacia\n\nChampion:\n1 Jarvan IV - Martial Paragon\n\nMain Deck:\n2 Kinkou Initiate\n2 Pit Rookie\n3 Qiyana - Victorious\n1 Rengar - Trophy Hunter\n1 Ruin Runner\n3 Skystrike Squadron\n2 Trifarian Captain\n3 Unsung Hero\n1 Vi - Peacekeeper\n3 Call to Glory\n3 Punch First\n3 Rampage\n1 Sabotage\n2 B.F. Sword\n1 Concert Poster\n3 Demacian Standard\n3 Pillaged Armory\n1 Seal of Strength\n1 Shepherd's Heirloom\n\nBattlefields:\n1 Hunters' Circle\n1 Monastery of Hirana\n1 Ornn's Forge\n\nRunes:\n7 Body Rune\n5 Order Rune"
+  }
+ ]
+}
