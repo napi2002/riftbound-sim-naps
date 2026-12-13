@@ -308,6 +308,12 @@
    "area": "Decks",
    "title": "Best deck for the Las Vegas Regional Championship field",
    "detail": "Every legend's deck (43) was hill-climbed with any legal card against the Vegas RC Day 1 field, weighted by how many players brought each legend. Fiora (77.6%), Volibear (76.0%), Kai'Sa (73.1%), Master Yi (67.3%) and Sett - Kingpin (67.2%) came out on top. Only Ezreal (+7.7), LeBlanc (+6.5) and Nasus (+6.2) gained clearly from card swaps; for the rest the tournament list held. Lowest: Teemo, Jayce and Seraphine."
+  },
+  {
+   "date": "2026-12-13",
+   "area": "Decks",
+   "title": "Added the Vegas mono-Chaos-rune Kennen deck",
+   "detail": "asc-a-turtle's Las Vegas RC Day 2 list: Kennen, Keeper of Balance as champion with all 12 runes Chaos, built around Tentacle tokens (Up from the Deep, Illaoi) plus Baron Nashor and The Harrowing. Illaoi, Prophet of the Great Kraken (Tentacle on play and when she scores, +1 Might per token) and Soulgorger (replay a unit from the trash ignoring its energy cost) are now simulated."
   }
  ]
 }
