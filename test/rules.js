@@ -27,9 +27,9 @@ async function fresh(opts) {
   const eq = { iid: ++iid, c: card('Long Sword') }; u.equips.push(eq); u.damage = 9;
   const before = p.gear.length; await RT.killUnitForTest(G, u);
   check('Equipment returns to base when its unit dies (719.5)', p.gear.length === before + 1 && p.trash.indexOf(eq) < 0, G);
-  // 432.3: burning out with an empty trash still gives the opponent 1 point
-  G = await fresh(); p = G.players[0]; p.deck = []; p.trash = []; const pts = G.players[1].points; RT.drawForTest(G, 0);
-  check('Burn Out with an empty trash scores 1 for the opponent (432.3)', G.players[1].points === pts + 1, G);
+  // 432.3: with deck and trash both empty, burn out repeats (1 point each time) until the opponent wins
+  G = await fresh(); p = G.players[0]; p.deck = []; p.trash = []; RT.drawForTest(G, 0);
+  check('Burn Out with an empty trash repeats until the opponent wins (432.3)', G.winner === 1, G);
   // 345: the attacker acts first in a showdown
   G = await fresh(); const order = [];
   G.ask = async (req, pi) => { if (req.type === 'choice' && /Showdown/.test(req.title)) order.push(pi); return pass(req); };

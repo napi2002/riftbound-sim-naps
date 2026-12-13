@@ -668,12 +668,13 @@ var RT = (function () {
   /* ---------------- resources ---------------- */
   function drawOne(G, pi, silent) {
     var p = G.players[pi];
-    if (!p.deck.length) {
+    // Burn out repeats while deck and trash stay empty, 1 point to the opponent each time (432.3)
+    while (!p.deck.length && G.winner == null) {
       p.deck = shuffle(p.trash.splice(0), G.rnd);
       log(G, p.name + ' burned out: trash shuffled into a new deck, ' + G.players[opp(pi)].name + ' scores 1.', pi);
       addPoints(G, opp(pi), 1, p.name + ' burned out');
-      if (G.winner != null || !p.deck.length) return;
     }
+    if (G.winner != null) return;
     p.hand.push(p.deck.shift());
     p.drawsTurn = (p.drawsTurn || 0) + 1;
     if (p.drawsTurn === 2 && p.gear.some(function (g) { return g.c.P.secondDrawBonus; })) p.jewelPending = (p.jewelPending || 0) + p.gear.filter(function (g) { return g.c.P.secondDrawBonus; }).length;
@@ -713,7 +714,9 @@ var RT = (function () {
     var p = G.players[pi]; if (!legendAutoPower(p)) return false;
     p.legend.exhausted = true; log(G, p.legend.c.name + ' adds 1 power (' + (p.legend.c.P.autoPower === 'gear' ? 'gear' : 'spell') + ').', pi); return true;
   }
+  var ALL_DOMAINS = ['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'];
   function canPay(p, energy, power, domains) {
+    if (!domains.length && power > 0) domains = ALL_DOMAINS;   // [C] on a card with no domain is processed as [A] (151.3)
     var ready = energyAvail(p);
     var match = p.runes.filter(function (r) { return domains.indexOf(r.d) >= 0; }).length + powerGear(p, domains).length + poolPowerFor(p) + legendAutoPower(p) +
       domains.reduce(function (s2, d) { return s2 + ((p.poolDom || {})[d] || 0); }, 0);
@@ -721,6 +724,7 @@ var RT = (function () {
   }
   function pay(G, pi, energy, power, domains) {
     var p = G.players[pi];
+    if (!domains.length && power > 0) domains = ALL_DOMAINS;
     var isMatch = function (r) { return domains.indexOf(r.d) >= 0; };
     while (power > 0 && p.payingUnitOrGear && p.poolPowerUG > 0) { p.poolPowerUG--; power--; }
     while (power > 0 && p.payingSpell && p.poolPowerSpell > 0) { p.poolPowerSpell--; power--; }
@@ -801,11 +805,11 @@ var RT = (function () {
   function addPoints(G, pi, n, why) {
     if (G.winner != null) return;
     var p = G.players[pi];
-    p.points = Math.min(WIN, p.points + n);
+    p.points = p.points + n;   // not capped: a player needs 8+ AND more points than the opponent to win (140-141, 474)
     log(G, '★ ' + p.name + ' +' + n + ' point' + (n > 1 ? 's' : '') + (why ? ' — ' + why : '') + '  (' + p.points + '/' + WIN + ')', pi);
     event(G, { t: 'pts', pi: pi, n: n, why: why || '' });
     if (G.stats) { var st = G.stats[pi]; if (/^conquered/.test(why || '')) st.conquerPts += n; else if (/^held/.test(why || '')) st.holdPts += n; else st.otherPts += n; }
-    if (p.points >= WIN) { G.winner = pi; log(G, p.name + (pi === 0 ? ' win' : ' wins') + '!', pi); }
+    if (p.points >= WIN && p.points > G.players[opp(pi)].points) { G.winner = pi; log(G, p.name + (pi === 0 ? ' win' : ' wins') + '!', pi); }
   }
   function scoreBf(G, pi, bi, how) {
     var p = G.players[pi];
@@ -911,7 +915,7 @@ var RT = (function () {
         var p = G.players[pi], L = p.legend;
         if (!L.exhausted || !energyAvail(p) > 0) return;
         if (!(await confirm(G, pi, L.c.name, 'Pay 1 energy to ready Irelia?', true))) return;
-        pay(G, pi, 1, 0, []); L.exhausted = false; log(G, L.c.name + ' readies.', pi);
+        pay(G, pi, 1, 0, []); L.exhausted = false; L.used = {}; log(G, L.c.name + ' readies.', pi);
       }
     }
   };
@@ -2452,7 +2456,8 @@ var RT = (function () {
     }
     var passes = resume ? resume.passes : 0, side = resume ? resume.side : attacker;
     for (var round = 0; round < 50 && passes < 2 && G.winner == null; round++) {
-      if (!unitsAt(G, bi, attacker).length || (!nonCombat && !unitsAt(G, bi, opp(attacker)).length)) break;
+      // a combat showdown runs until both players pass (347.2.a), even if one side has lost its units
+      if (!unitsAt(G, bi, attacker).length && (nonCombat || !unitsAt(G, bi, opp(attacker)).length)) break;
       if (nonCombat && unitsAt(G, bi, opp(attacker)).length) break;
       var opts = showdownOptions(G, side, bi), pick = null;
       if (opts.length) {
@@ -2480,6 +2485,7 @@ var RT = (function () {
       side = opp(side);
     }
     G.showdownAt = null; G.players.forEach(function (pl) { pl.inShowdown = false; });
+    if (G.combatAt == null) updateControl(G);
   }
   // When a player plays their second card in a turn (Darius).
   async function secondCardTriggers(G, pi) {
@@ -3467,6 +3473,7 @@ var RT = (function () {
   }
   function updateControl(G) {
     G.bfs.forEach(function (b, i) {
+      if (i === G.showdownAt || i === G.combatAt) return;   // control can't change mid-showdown/combat (181, 323.5)
       if (b.ctrl != null && !unitsAt(G, i, b.ctrl).length) b.ctrl = null;
     });
     checkHidden(G);
@@ -3786,7 +3793,7 @@ var RT = (function () {
     var p = G.players[pi], opts2 = [];
     G.units.forEach(function (u) { if (u.ctrl === pi && u.ex && u !== src) opts2.push({ label: u.c.name + ' (unit)', fn: function () { u.ex = false; } }); });
     p.gear.forEach(function (g) { if (g.ex && !g.token) opts2.push({ label: g.c.name + ' (gear)', fn: function () { g.ex = false; } }); });
-    if (p.legend.exhausted) opts2.push({ label: p.legend.c.name + ' (legend)', fn: function () { p.legend.exhausted = false; } });
+    if (p.legend.exhausted) opts2.push({ label: p.legend.c.name + ' (legend)', fn: function () { p.legend.exhausted = false; p.legend.used = {}; } });
     var exr = p.runes.filter(function (r) { return r.ex; })[0];
     if (exr) opts2.push({ label: 'A ' + exr.d + ' rune', fn: function () { exr.ex = false; } });
     if (!opts2.length) return;
@@ -3929,7 +3936,9 @@ var RT = (function () {
       // Played onto a battlefield with enemies outside a showdown (Rengar, Trophy Hunter): it attacks.
       if (loc !== 'base' && opts.showdown == null && !u.dead && G.winner == null && unitsAt(G, loc, opp(pi)).length) await combat(G, pi, loc, [u], unitsAt(G, loc, opp(pi)));
       else if (pitNew && !u.dead && G.winner == null) await contest(G, pi, loc);
-      else if (loc !== 'base' && !u.dead && G.bfs[loc].ctrl == null && !unitsAt(G, loc, opp(pi)).length) { G.bfs[loc].ctrl = pi; log(G, p.name + ' take' + (pi === 0 ? '' : 's') + ' control of ' + bfName(G, loc) + ' (played there, not a conquer).', pi); }
+      // Played onto an open battlefield: it's Contested, a non-combat showdown follows, then control is established (a conquer) (323.10.a, 344.2).
+      // Inside a showdown the surrounding contest resolves control once the showdown ends.
+      else if (loc !== 'base' && opts.showdown == null && !u.dead && G.winner == null && G.bfs[loc].ctrl !== pi && !unitsAt(G, loc, opp(pi)).length) await contest(G, pi, loc);
     } else if (c.type === 'Spell') {
       log(G, p.name + ' cast' + (pi === 0 ? '' : 's') + ' ' + c.name + '.', pi);
       if (sc && sc.onPlayCard) sc.onPlayCard(G, pi, f.from);
@@ -4053,11 +4062,15 @@ var RT = (function () {
     if (mine.length && foes.length) await combat(G, pi, bi, mine, foes);
     else if (mine.length && G.bfs[bi].ctrl !== pi) await conquer(G, pi, bi, mine);
   }
+  // Damage that counts toward lethal: Prevent this turn and Kayn's "can't take damage" reduce it (438.5, 467.2.c.5)
+  function prevented(u) { var G = u.G; if (!G) return 0; if (u.c.P.kaynShield && u.moveTurn === G.turnNo && u.moveN >= 2) return Infinity; return u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0; }
+  function effDamage(u) { return Math.max(0, u.damage - prevented(u)); }
   function assignDamage(total, units, role) {
     var rank = function (u) { var k = kwOf(u); return k.tank ? 0 : k.backline ? 2 : 1; };
     var order = units.slice().sort(function (a, b) { return rank(a) - rank(b) || (might(a, role) - a.damage) - (might(b, role) - b.damage); });
     for (var i = 0; i < order.length && total > 0; i++) {
-      var need = Math.max(1, might(order[i], role) - order[i].damage);
+      var pv = prevented(order[i]); if (pv === Infinity && i < order.length - 1) continue; // can't take damage: assign nothing to it
+      var need = Math.max(1, might(order[i], role) + (pv === Infinity ? 0 : pv) - order[i].damage);
       var d = i === order.length - 1 ? total : Math.min(need, total);
       order[i].damage += d; total -= d;
     }
@@ -4071,8 +4084,10 @@ var RT = (function () {
       var us = sd[0].map(function (u) { return { u: u, name: u.c.name, might: dealsDamage(u) ? might(u, sd[2]) : 0, stunned: !dealsDamage(u), taken: 0 }; });
       return { pi: sd[1], role: sd[2], total: us.reduce(function (s2, x) { return s2 + x.might; }, 0), units: us };
     });
+    G.combatAt = bi;
     try { await combatInner(G, pi, bi, attackers, defenders, rep0); }
     finally {
+      G.combatAt = null;
       G.combatReport = null;
       if (rep0.result) {
         if (!rep0.sides) rep0.sides = rep0.pre;
@@ -4098,6 +4113,8 @@ var RT = (function () {
     var bn = norm(G.bfs[bi].c.name);
     if (bn === 'thresholdofthegray') { A.pool = (A.pool || 0) + 1; D.pool = (D.pool || 0) + 1; log(G, 'Threshold of the Gray: both players add 1 energy.', pi); }
     G.combatAtt = attackers;
+    // defender's triggers go on the chain last, so they resolve first (383.3.d.1, 466.2.d.1)
+    for (i = 0; i < defenders.length; i++) await fireUnit(G, defenders[i], 'defend');
     for (i = 0; i < attackers.length; i++) {
       await fireUnit(G, attackers[i], 'attack');
       var dz = kwOf(attackers[i]).disarm;
@@ -4114,7 +4131,6 @@ var RT = (function () {
     if (G.bfs[bi].ctrl === opp(pi) && D.legend.c && D.legend.c.P.ahriShrink) attackers.forEach(function (u) {
       var d = Math.min(1, might(u, 'att') - 1); if (d > 0 && !u.dead) { u.temp -= d; log(G, D.legend.c.name + ': ' + u.c.name + ' gets -1 Might this turn.', opp(pi)); }
     });
-    for (i = 0; i < defenders.length; i++) await fireUnit(G, defenders[i], 'defend');
     if (bn === 'fortifiedposition') {
       var dfs = unitsAt(G, bi, opp(pi));
       if (dfs.length) {
@@ -4155,10 +4171,10 @@ var RT = (function () {
       assignDamage(aD, def, 'def'); assignDamage(dD, att, 'att');
       [[def, pi], [att, opp(pi)]].forEach(function (sd) { if (hasLethal(G, sd[1])) sd[0].forEach(function (u) { if (u.damage > 0) u.lethal = true; }); });
       report.sides.forEach(function (sd) { sd.units.forEach(function (x) { x.taken = x.u.damage - x.before; }); });
-      var dead = att.filter(function (u) { return u.damage > 0 && (u.damage >= might(u, 'att') || u.lethal || G.decreeTurn === G.turnNo); })
-        .concat(def.filter(function (u) { return u.damage > 0 && (u.damage >= might(u, 'def') || u.lethal || G.decreeTurn === G.turnNo); }));
-      // Combat cleanup heals every surviving unit (468.1.a.1)
-      att.concat(def).forEach(function (u) { if (dead.indexOf(u) < 0) { u.damage = 0; u.lethal = false; } });
+      var dead = def.filter(function (u) { return effDamage(u) > 0 && (effDamage(u) >= might(u, 'def') || u.lethal || G.decreeTurn === G.turnNo); })
+        .concat(att.filter(function (u) { return effDamage(u) > 0 && (effDamage(u) >= might(u, 'att') || u.lethal || G.decreeTurn === G.turnNo); }));
+      // Combat cleanup heals all units, not only the ones in this fight (468.1.a.1)
+      G.units.forEach(function (u) { if (dead.indexOf(u) < 0) { u.damage = 0; u.lethal = false; } });
       for (i = 0; i < dead.length; i++) {
         if (dead[i].dead || G.units.indexOf(dead[i]) < 0) continue;   // already killed by an earlier death trigger
         var SLd = G.players[dead[i].ctrl].legend;
@@ -4183,14 +4199,15 @@ var RT = (function () {
       att.forEach(function (u) { u.loc = 'base'; });
       report.result = 'Both sides survive: the attackers go back to base and ' + D.name + ' keep' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + '.'; report.winner = -1;
       log(G, 'Both sides survive: attackers return to base.', pi);
-    } else if (!att.length && def.length) { report.result = D.name + ' defend' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + ': every attacker died.'; report.winner = opp(pi); await fireLegend(G, opp(pi), 'winCombat', { loc: bi }); log(G, D.name + ' hold' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + '.', opp(pi)); }
+    } else if (!att.length && def.length) { report.result = D.name + ' defend' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + ': every attacker died.'; report.winner = opp(pi); await fireLegend(G, opp(pi), 'winCombat', { loc: bi }); if (G.bfs[bi].ctrl !== opp(pi)) await conquer(G, opp(pi), bi, unitsAt(G, bi, opp(pi))); log(G, D.name + ' hold' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + '.', opp(pi)); }
     else { report.result = 'Everyone died. ' + bfName(G, bi) + ' is now open.'; report.winner = -1; }
-    updateControl(G);
+    G.combatAt = null; updateControl(G);
   }
   async function conquer(G, pi, bi, units) {
     var p = G.players[pi];
     G.bfs[bi].ctrl = pi;
     checkHidden(G);
+    if (p.scored[bi]) { log(G, p.name + ' take' + (pi === 0 ? '' : 's') + ' ' + bfName(G, bi) + ' back (already scored this turn: no conquer).', pi); return; }
     log(G, p.name + ' conquer' + (pi === 0 ? '' : 's') + ' ' + bfName(G, bi) + '.', pi);
     scoreBf(G, pi, bi, 'conquer');
     for (var i = 0; i < units.length; i++) {
@@ -4738,7 +4755,7 @@ var RT = (function () {
     frozenfortress: { sim: 'all' }
   });
   Object.assign(LEGEND_SCRIPTS, {
-    setttheboss: { flags: { settSave: true }, on: { conquer: async function (G, pi) { var L = G.players[pi].legend; if (L.exhausted) { L.exhausted = false; log(G, L.c.name + ' readies (conquer).', pi); } } } },
+    setttheboss: { flags: { settSave: true }, on: { conquer: async function (G, pi) { var L = G.players[pi].legend; if (L.exhausted) { L.exhausted = false; L.used = {}; log(G, L.c.name + ' readies (conquer).', pi); } } } },
     fioragrandduelist: { flags: { legendMighty: true } },
     ornnfirebelowthemountain: { flags: { autoPower: 'gear' }, acts: [{ label: 'Exhaust: add 1 power (any domain) for gear only (playing gear or gear abilities)', energy: 0, exhaust: true, timing: 'reaction', effs: [],
       pay: function (G, pi) { var p = G.players[pi]; p.poolPowerGear = (p.poolPowerGear || 0) + 1; log(G, 'Ornn adds 1 power for gear this turn.', pi); } }] },
