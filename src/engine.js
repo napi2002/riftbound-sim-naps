@@ -12,9 +12,9 @@ var RT = (function () {
   // Tournament lists (riftbound.gg, Radiance, Oct-Nov 2026), made legal for the Nov 23 2026 bans ('post-ban':
   // banned cards swapped for the most-played legal cards of that legend; see quant/results/decklists_2026-11.md).
   var DECKS = [
-    { id: "kennen", name: "Kennen", label: "Budapest Showdown 12th of 545 · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 9, Order: 3 },
-      bfs: ["Minefield", "Ruined Monastery", "Zaun Warrens"],
-      list: L("1 Kennen - Storm of Shuriken; 2 Bedeviling Stranger; 1 Edge of Night; 2 Fizz - Trickster; 2 Gust; 1 Hard Bargain; 2 Last Rites; 3 Lightning Rush; 2 Reckless Innovator; 2 Ride the Wind; 1 Salvage; 3 Seal of Discord; 2 Star-Crossed; 2 Switcheroo; 3 Tail-Cloaked Matriarch; 1 The Good Stuff; 1 Tideturner; 3 Tornado Warrior; 3 Traveling Merchant; 3 Trifarian Captain") },
+    { id: "kennen", name: "Kennen", label: "Las Vegas RC 5th of 373 · ThunderTrees", legend: "Kennen - Heart of the Tempest", champion: "Kennen, Storm of Shuriken", runes: { Chaos: 9, Order: 3 },
+      bfs: ["Trifarian War Camp", "Zaun Warrens", "Minefield"],
+      list: L("1 Kennen, Storm of Shuriken; 3 Traveling Merchant; 2 Bedeviling Stranger; 3 Trifarian Captain; 2 Fizz - Trickster; 1 Ezreal, Prodigy; 3 Tornado Warrior; 2 Vex - Apathetic; 3 Tail-Cloaked Matriarch; 1 Kharox; 2 Gust; 3 Lightning Rush; 1 Rebuke; 1 Ride The Wind; 1 Flash; 1 Switcheroo; 2 Star-Crossed; 3 Seal of Discord; 1 An Offer You Can't Refuse; 2 Boots of Swiftness; 2 Edge of Night") },
     { id: "yasuowind", name: "Yasuo (Windrider)", label: "Lille Regional Qualifier 18th of 1,949 (Apr 2026) · banned cards replaced from its sideboard", legend: "Yasuo - Unforgiven", champion: "Yasuo - Windrider", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Seat of Power", "Sunken Temple", "Targon's Peak"],
       list: L("1 Yasuo - Windrider; 3 Defy; 3 Discipline; 3 En Garde; 2 Hard Bargain; 2 Heart of Dark Ice; 3 Irelia - Fervent; 3 Lonely Poro; 2 Mask of Foresight; 3 Ride the Wind; 3 Charm; 2 Switcheroo; 1 Teemo - Scout; 3 Tideturner; 2 Traveling Merchant; 2 Adaptatron; 2 Rebuke") },
@@ -42,9 +42,9 @@ var RT = (function () {
     { id: "jarvan", name: "Jarvan IV", label: "Manila Showdown 75th of 513 · post-ban", legend: "Jarvan IV, Exemplar of Demacia", champion: "Jarvan IV, Martial Paragon", runes: { Body: 7, Order: 5}, 
       bfs: ["Hunters' Circle", "Monastery of Hirana", "Ornn's Forge"],
       list: L("1 Jarvan IV, Martial Paragon; 2 B.F. Sword; 3 Call to Glory; 1 Concert Poster; 3 Demacian Standard; 2 Kinkou Initiate; 3 Pillaged Armory; 2 Pit Rookie; 3 Punch First; 3 Qiyana, Victorious; 3 Rampage; 1 Rengar, Trophy Hunter; 1 Ruin Runner; 1 Sabotage; 1 Seal of Strength; 1 Shepherd's Heirloom; 3 Skystrike Squadron; 2 Trifarian Captain; 3 Unsung Hero; 1 Vi, Peacekeeper") },
-    { id: "viktor", name: "Viktor", label: "Manila Showdown 83rd of 513 · post-ban", legend: "Viktor, Herald of the Arcane", champion: "Viktor, Leader", runes: { Mind: 5, Order: 7}, 
-      bfs: ["Forbidding Waste", "Rockfall Path", "Seat of Power"],
-      list: L("1 Viktor, Leader; 1 B.F. Sword; 2 Bellows Breath; 1 Burn Away; 3 Carrion Dredger; 3 Cull the Weak; 2 Eclipse; 2 Escaped Grayback; 1 Facebreaker; 2 Hidden Blade; 2 Hunting Dog; 3 Imperial Decree; 1 Kennen, Keeper of Balance; 1 Lacerate; 2 Plundering Poro; 1 Salvage; 2 Shadow's Call; 1 Singularity; 3 Sprite Fountain; 3 Stupefy; 2 Thousand-Tailed Watcher; 1 Vi, Peacekeeper") },
+    { id: "viktor", name: "Viktor", label: "Las Vegas RC Day 1 · TSS housesarebig", legend: "Viktor - Herald of the Arcane", champion: "Viktor - Leader", runes: { Mind: 5, Order: 7 },
+      bfs: ["Vilemaw's Lair", "Rockfall Path", "Threshold of the Gray"],
+      list: L("1 Viktor - Leader; 3 Mordekaiser - Dominating; 3 Rift Herald; 1 Thousand-Tailed Watcher; 3 The Empyrean; 1 Dune Devourer; 1 Chakram Dancer; 3 Escaped Grayback; 3 Plundering Poro; 3 Honest Broker; 1 Bellows Breath; 1 Sacrifice; 3 Temporal Breach; 2 Deathgrip; 2 Stupefy; 3 Hidden Blade; 3 Wages of Pain; 3 Shady Spectacles") },
     { id: "yasuo", name: "Yasuo", label: "Haven Online Challenger #3 16th (Aug 2026) · banned cards replaced", legend: "Yasuo - Unforgiven", champion: "Yasuo - Remorseful", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Forbidding Waste", "Targon's Peak", "The Candlelit Sanctum"],
       list: L("1 Yasuo - Remorseful; 3 Steel Paws; 1 Scuttle Crab; 2 Tideturner; 2 Treasure Hunter; 3 Tornado Warrior; 3 Akali - Silent; 2 Vex - Apathetic; 2 Adaptatron; 1 Charm; 3 Defy; 2 Back Off; 1 Mystic Reversal; 1 Twilight Shroud; 3 Discipline; 1 Flash; 1 Not So Fast; 2 Ride the Wind; 1 Switcheroo; 1 Last Breath; 2 Star-Crossed; 1 Wind and Ghosts; 1 Boots of Swiftness") },
@@ -60,53 +60,53 @@ var RT = (function () {
     { id: "jinx", name: "Jinx", label: "Lille Regional (Apr 2026, best Jinx) · banned cards replaced", legend: "Jinx - Loose Cannon", champion: "Jinx - Rebel", runes: { Chaos: 6, Fury: 6 },
       bfs: ["Grove of the God-Willow", "The Candlelit Sanctum", "Zaun Warrens"],
       list: L("1 Jinx - Rebel; 3 Tideturner; 3 Traveling Merchant; 3 Treasure Hunter; 3 Kai'Sa - Survivor; 3 Noxus Hopeful; 3 Darius - Trifarian; 3 Ferrous Forerunner; 2 Blood Rush; 3 Gust; 1 Switcheroo; 2 Hard Bargain; 2 Piercing Light; 2 Rebuke; 3 Ride the Wind; 1 Super Mega Death Rocket!; 2 Edge of Night") },
-    { id: "lillia", name: "Lillia", label: "Budapest Showdown 5th of 545 · post-ban", legend: "Lillia - Bashful Bloom", champion: "Lillia - Fae Fawn", runes: { Calm: 7, Mind: 5 },
-      bfs: ["Abandoned Hall", "Dusk Rose Lab", "Seat of Power"],
-      list: L("1 Lillia - Fae Fawn; 3 Ravenbloom Student; 2 Scuttle Crab; 3 Irelia - Fervent; 2 Charm; 3 Defy; 3 Hunker Down; 3 Life from Stone; 3 Stupefy; 1 Twilight Shroud; 2 Battle Preparations; 3 Discipline; 3 Smoke and Mirrors; 2 Consult the Past; 3 Frigid Jewel; 2 Sprite Fountain; 1 Invigorating Bloom") },
+    { id: "lillia", name: "Lillia", label: "Las Vegas RC Day 2 · Fatpoe", legend: "Lillia - Bashful Bloom", champion: "Lillia - Fae Fawn", runes: { Calm: 7, Mind: 5 },
+      bfs: ["Seat of Power", "Abandoned Hall", "Dusk Rose Lab"],
+      list: L("1 Lillia - Fae Fawn; 3 Ravenbloom Student; 2 Scuttle Crab; 1 Janna - Savior; 3 Irelia - Fervent; 2 Charm; 3 Defy; 3 Stupefy; 3 Life from Stone; 3 Hunker Down; 3 Discipline; 2 Battle Preparations; 3 Smoke and Mirrors; 1 Back Off; 3 Consult the Past; 3 Frigid Jewel; 1 Sprite Fountain") },
     { id: "khazix", name: "Kha'Zix", label: "Budapest Showdown 37th of 545 · post-ban", legend: "Kha'Zix, Voidreaver", champion: "Kha'Zix, Mutating Horror", runes: { Body: 6, Chaos: 6 },
       bfs: ["Forbidding Waste", "Packed Amphitheater", "Sandswept Tomb"],
       list: L("1 Kha'Zix, Mutating Horror; 1 Evelynn, Entrancing; 3 Irresistible Faefolk; 3 Shadow Order Disciple; 2 Traveling Merchant; 2 Fizz, Trickster; 1 Pyke, Returned; 2 Reckless Innovator; 2 Vex, Apathetic; 2 Rengar, Trophy Hunter; 2 Zed, Without a Sound; 2 Gust; 3 Punch First; 1 Sabotage; 1 Ride the Wind; 1 Switcheroo; 3 Void Assault; 2 Rampage; 2 Star-Crossed; 2 Up from the Deep; 1 Onslaught; 1 The Good Stuff") },
-    { id: "draven", name: "Draven", label: "Budapest Showdown 20th of 545 · post-ban", legend: "Draven - Glorious Executioner", champion: "Draven - Showboat", runes: { Chaos: 8, Fury: 4 },
-      bfs: ["Bandle Scouts' Academy", "Grove of the God-Willow", "Hunters' Circle"],
-      list: L("1 Draven - Showboat; 3 Bedeviling Stranger; 3 Evelynn - Entrancing; 2 Overzealous Fan; 3 Pyke - Returned; 2 Reckless Innovator; 3 Sneaky Deckhand; 3 Kai'Sa - Survivor; 3 Vex - Apathetic; 3 Gust; 1 Falling Star; 3 Rebuke; 2 Switcheroo; 3 Spinning Axe; 3 Boots of Swiftness; 2 Edge of Night") },
-    { id: "diana", name: "Diana", label: "Budapest Showdown 16th · post-ban", legend: "Diana - Scorn of the Moon", champion: "Diana - Lunari", runes: { Chaos: 6, Mind: 6 },
-      bfs: ["Abandoned Hall", "Seat of Power", "Targon's Peak"],
-      list: L("1 Diana - Lunari; 3 Ravenbloom Student; 3 Tideturner; 2 Traveling Merchant; 1 Fizz - Trickster; 3 Vex - Apathetic; 3 Hwei - Brooding Painter; 2 The Empyrean; 2 Gust; 3 Stupefy; 1 Abandon; 1 An Offer You Can't Refuse; 1 Flash; 1 Hard Bargain; 3 Ride the Wind; 1 Smoke Screen; 2 Eclipse; 3 Moonfall; 1 Star-Crossed; 3 Sprite Fountain") },
+    { id: "draven", name: "Draven", label: "Las Vegas RC Day 1 · bloody", legend: "Draven - Glorious Executioner", champion: "Draven, Showboat", runes: { Fury: 6, Chaos: 6 },
+      bfs: ["Startipped Peak", "Bandle Scouts' Academy", "Hunters' Circle"],
+      list: L("1 Draven, Showboat; 3 Tideturner; 3 Bedeviling Stranger; 3 Evelynn - Entrancing; 3 Reckless Innovator; 1 Pyke - Dockside Butcher; 3 Noxus Hopeful; 3 Jhin - Murderous Artist; 3 Vex - Apathetic; 2 Ferrous Forerunner; 1 Cleave; 1 Gust; 2 Falling Star; 3 Rebuke; 2 Switcheroo; 3 Spinning Axe; 2 Boots of Swiftness; 1 Edge of Night") },
+    { id: "diana", name: "Diana", label: "Las Vegas RC Day 2 · DSG Sehnbon", legend: "Diana - Scorn of the Moon", champion: "Diana - Lunari", runes: { Mind: 6, Chaos: 6 },
+      bfs: ["Zaun Warrens", "Ruined Monastery", "Frozen Fortress"],
+      list: L("1 Diana - Lunari; 3 Ravenbloom Student; 1 Lecturing Yordle; 1 Fizz - Trickster; 3 Vex - Apathetic; 3 Vex - Cheerless; 2 Thousand-Tailed Watcher; 3 The Empyrean; 3 Stupefy; 2 Gust; 2 Bellows Breath; 2 Smoke Screen; 2 Flash; 2 Hard Bargain; 2 Temporal Breach; 2 Eclipse; 2 Star-Crossed; 3 Moonfall; 1 An Offer You Can't Refuse") },
     { id: "kennenpack", name: "Kennen (Pack)", label: "Manila Showdown 3rd · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 7, Order: 5 },
       bfs: ["Ruined Monastery", "Sigil of the Storm", "Zaun Warrens"],
       list: L("1 Kennen - Storm of Shuriken; 2 Soaring Scout; 3 Tideturner; 3 Trifarian Captain; 2 Fizz - Trickster; 2 Vanguard Captain; 3 Rift Herald; 2 Mordekaiser - Dominating; 2 Baron Nashor; 2 Gust; 3 Lightning Rush; 2 Sacrifice; 2 Deathgrip; 2 Ride the Wind; 1 Switcheroo; 1 Star-Crossed; 1 The Harrowing; 3 Pack of Wonders; 3 Treasure Trove") },
     { id: "kennenchaos", name: "Kennen (Keeper, mono-Chaos runes)", label: "Las Vegas RC Day 2 · asc-a-turtle", legend: "Heart of the Tempest", champion: "Kennen - Keeper of Balance", runes: { Chaos: 12 },
       bfs: ["Zaun Warrens", "Ruined Monastery", "Minefield"],
       list: L("1 Kennen - Keeper of Balance; 3 Traveling Merchant; 3 Tideturner; 1 Bedeviling Stranger; 3 Carrion Dredger; 3 Hunting Dog; 1 Vex - Apathetic; 3 Illaoi - Prophet of the Great Kraken; 1 Soulgorger; 3 Baron Nashor; 1 Gust; 3 Lightning Rush; 2 Rebuke; 2 Ride the Wind; 2 Switcheroo; 3 Up from the Deep; 3 The Harrowing; 2 Edge of Night") },
-    { id: "leblanc", name: "LeBlanc", label: "Manila Showdown 15th of 513 · post-ban", legend: "LeBlanc, Deceiver", champion: "LeBlanc, Fragmented", runes: { Mind: 4, Order: 8 },
-      bfs: ["Dusk Rose Lab", "Forbidding Waste", "Windswept Hillock"],
-      list: L("1 LeBlanc, Fragmented; 2 Honest Broker; 3 Soaring Scout; 3 Watchful Sentry; 1 Black Rose Dignitary; 1 Chakram Dancer; 3 Karthus, Eternal; 1 Kennen, Keeper of Balance; 3 Glasc Mixologist; 2 Vi, Peacekeeper; 3 Ruined Rex; 2 Thousand-Tailed Watcher; 2 Sacrifice; 3 Cull the Weak; 3 Deathgrip; 2 Hidden Blade; 1 Ki Barrier; 2 Mirror Image; 1 Sprite Fountain; 1 B.F. Sword") },
-    { id: "rengar", name: "Rengar", label: "Manila Showdown 10th of 513 · post-ban", legend: "Rengar, Pridestalker", champion: "Rengar, Trophy Hunter", runes: { Body: 8, Fury: 4 },
-      bfs: ["Sandswept Tomb", "Seat of Power", "Sunken Temple"],
-      list: L("1 Rengar, Trophy Hunter; 1 Gem Jammer; 2 Inferna; 3 Irresistible Faefolk; 3 Pit Rookie; 2 First Mate; 3 Grim Apothecary; 3 Kinkou Initiate; 2 Nidalee, Cat Form; 3 Kai'Sa, Survivor; 3 Noxus Hopeful; 1 Darius, Trifarian; 3 Elnuk Herd; 1 Ferrous Forerunner; 3 Punch First; 2 Sabotage; 2 Thrill of the Hunt; 2 Rampage") },
-    { id: "irelia", name: "Irelia", label: "Budapest Showdown 2nd of 545 · post-ban", legend: "Irelia - Blade Dancer", champion: "Irelia - Fervent", runes: { Calm: 6, Chaos: 6 },
-      bfs: ["Abandoned Hall", "Sunken Temple", "Targon's Peak"],
-      list: L("1 Irelia - Fervent; 1 Battle Preparations; 3 Boots of Swiftness; 2 Charm; 3 Defiant Dance; 3 Defy; 3 Discipline; 2 Edge of Night; 1 Evelynn - Entrancing; 3 Find Your Center; 1 Flash; 3 Guardian Angel; 2 Hunker Down; 1 Orianna - Exquisite; 1 Ride the Wind; 3 Scuttle Crab; 2 The Good Stuff; 2 Tideturner; 1 Twilight Shroud; 2 Vex - Apathetic") },
+    { id: "leblanc", name: "LeBlanc", label: "Las Vegas RC Day 1 · 100T AliEldrazi", legend: "LeBlanc - Deceiver", champion: "LeBlanc - Everywhere At Once", runes: { Mind: 5, Order: 7 },
+      bfs: ["Windswept Hillock", "Forgotten Monument", "Dusk Rose Lab"],
+      list: L("1 LeBlanc - Everywhere At Once; 3 Soaring Scout; 3 Honest Broker; 3 Karthus - Eternal; 3 Black Rose Dignitary; 3 Sprite Queen; 3 The Empyrean; 3 Clocktower Guardian; 3 Rift Herald; 3 Mordekaiser - Dominating; 3 Sacrifice; 2 Deathgrip; 2 Mirror Image; 2 Meticulous Restorationist; 3 Shady Spectacles") },
+    { id: "rengar", name: "Rengar", label: "Las Vegas RC Day 1 · DSG Prismaticism", legend: "Rengar - Pridestalker", champion: "Rengar - Trophy Hunter", runes: { Fury: 5, Body: 7 },
+      bfs: ["Hunters' Circle", "Seat of Power", "Sunken Temple"],
+      list: L("1 Rengar - Trophy Hunter; 3 Pit Rookie; 2 Inferna; 3 Irresistible Faefolk; 3 First Mate; 3 Grim Apothecary; 3 Kinkou Initiate; 1 Nidalee - Cat Form; 3 Noxus Hopeful; 3 Kai'Sa - Survivor; 3 Elnuk Herd; 3 Ferrous Forerunner; 1 Dunebreaker; 3 Punch First; 2 Thrill of the Hunt; 2 Rampage; 1 Long Sword") },
+    { id: "irelia", name: "Irelia", label: "Las Vegas RC Day 2 · lets see lol", legend: "Irelia - Blade Dancer", champion: "Irelia - Fervent", runes: { Calm: 5, Chaos: 7 },
+      bfs: ["Targon's Peak", "Sunken Temple", "Abandoned Hall"],
+      list: L("1 Irelia - Fervent; 3 Tideturner; 3 Scuttle Crab; 3 Reckless Innovator; 1 Vex - Apathetic; 1 Charm; 3 Defy; 1 En Garde; 1 Gust; 2 Hunker Down; 3 Defiant Dance; 1 Twilight Shroud; 1 Meditation; 3 Discipline; 1 Rebuke; 1 Ride The Wind; 1 Battle Preparations; 1 Not So Fast; 1 Switcheroo; 2 Find Your Center; 1 Star-Crossed; 2 Guardian Angel; 1 The Good Stuff; 2 Boots of Swiftness") },
     { id: "akali", name: "Akali", label: "Manila Showdown 6th of 513 · post-ban", legend: "Akali, Rogue Assassin", champion: "Akali, Deadly Weapon", runes: { Calm: 5, Fury: 7 },
       bfs: ["Targon's Peak", "Threshold of the Gray", "Void Gate"],
       list: L("1 Akali, Deadly Weapon; 3 Lonely Poro; 3 Scuttle Crab; 3 Jhin, Murderous Artist; 3 Kai'Sa, Survivor; 2 Blitzcrank, Impassive; 3 Ferrous Forerunner; 2 Vilemaw; 3 Defy; 1 En Garde; 3 Shuriken Flip; 3 Discipline; 3 Falling Star; 1 Not So Fast; 2 Guardian Angel; 3 Long Sword; 1 Sterak's Gage") },
     { id: "jayce", name: "Jayce", label: "Budapest Showdown 26th of 545 · post-ban", legend: "Jayce, Defender of Tomorrow", champion: "Jayce, Brilliant Inventor", runes: { Body: 6, Mind: 6 },
       bfs: ["Forgotten Monument", "Sigil of the Storm", "The Papertree"],
       list: L("1 Jayce, Brilliant Inventor; 3 Herald of Scales; 3 Dune Drake; 3 Cloud Drake; 3 Gentle Gemdragon; 3 The Empyrean; 1 Elder Dragon; 2 Retreat; 1 Sabotage; 3 Dredge Up; 1 Premonition; 1 Show of Strength; 3 Temporal Breach; 2 Acceleration Gate; 3 Catalyst of Aeons; 1 Clairvoyance; 1 Garbage Grabber; 2 Energy Conduit; 3 Platewyrm Egg") },
-    { id: "masteryi", name: "Master Yi", label: "Budapest Showdown 3rd of 545 · post-ban", legend: "Master Yi - Wuju Bladesman", champion: "Master Yi - Tempered", runes: { Body: 7, Calm: 5 },
-      bfs: ["Grove of the God-Willow", "Power Nexus", "Seat of Power"],
-      list: L("1 Master Yi - Tempered; 1 Alpha Strike; 3 Charm; 3 Defy; 3 Discipline; 3 Elnuk Herd; 2 En Garde; 3 First Mate; 3 Lonely Poro; 1 Not So Fast; 1 Onslaught; 3 Pit Rookie; 3 Punch First; 1 Rampage; 3 Rengar - Trophy Hunter; 2 Ruin Runner; 3 Scuttle Crab; 1 Sterak's Gage") },
+    { id: "masteryi", name: "Master Yi", label: "Las Vegas RC Day 2 · Sand Bird", legend: "Master Yi - Wuju Bladesman", champion: "Master Yi - Tempered", runes: { Calm: 5, Body: 7 },
+      bfs: ["Grove of the God-Willow", "Zaun Warrens", "Seat of Power"],
+      list: L("1 Master Yi - Tempered; 3 Pit Rookie; 3 Lonely Poro; 3 Scuttle Crab; 2 First Mate; 1 Stalwart Goatherd; 3 Rengar - Trophy Hunter; 3 Elnuk Herd; 2 Ruin Runner; 3 Charm; 3 Defy; 2 En Garde; 1 Sabotage; 3 Punch First; 3 Discipline; 1 Back Off; 2 Alpha Strike; 1 Rampage") },
     // MFG's Riftbound $2k (22 Nov 2026) Top 8, "Greedy"; counts from riftbound.zone's listing. Measured +3.6 points vs the
     // field over the LDXP Sacramento 38th list (880 games each, same seeds).
-    { id: "azir", name: "Azir", label: "Budapest Showdown 34th of 545 · post-ban", legend: "Azir, Emperor of the Sands", champion: "Azir, Sovereign", runes: { Calm: 7, Order: 5 },
-      bfs: ["Hall of Legends", "Seat of Power", "Trifarian War Camp"],
-      list: L("1 Azir, Sovereign; 1 Vi, Peacekeeper; 3 Defy; 2 Battle Preparations; 2 Deathgrip; 3 Discipline; 3 Hidden Blade; 2 Back Off; 3 Guards!; 3 Arise!; 3 Doran's Shield; 3 Eye of the Herald; 3 Soul Sword; 3 Brutalizer; 2 Hand Hammer; 3 B.F. Sword") },
-    { id: "vex", name: "Vex", label: "Manila Showdown 5th of 513 · post-ban", legend: "Vex, Gloomist", champion: "Vex, Apathetic", runes: { Calm: 6, Chaos: 6 },
-      bfs: ["Bandle Scouts' Academy", "Hunters' Circle", "Startipped Peak"],
-      list: L("1 Vex, Apathetic; 3 Steel Paws; 3 Bedeviling Stranger; 1 Evelynn, Entrancing; 1 Tideturner; 1 Pyke, Returned; 3 Sneaky Deckhand; 3 Tornado Warrior; 1 Irelia, Fervent; 3 Astral Heron; 1 Charm; 3 Defy; 1 Gust; 1 Abandon; 3 Discipline; 1 Rebuke; 2 Switcheroo; 2 Back Off; 2 Guardian Angel; 2 Boots of Swiftness; 2 The Good Stuff") },
-    { id: "reksai", name: "Rek'Sai", label: "Manila Showdown 28th of 513 · post-ban", legend: "Rek'Sai, Void Burrower", champion: "Rek'Sai, Breacher", runes: { Fury: 6, Order: 6 },
-      bfs: ["Forbidding Waste", "Hunters' Circle", "The Candlelit Sanctum"],
-      list: L("1 Rek'Sai, Breacher; 3 Carrion Dredger; 3 Daring Poro; 3 Inferna; 3 Bilgewater Tracker; 3 Faithful Manufactor; 2 Shimmering Swimmer; 3 Noxus Hopeful; 3 Undertitan; 3 Cleave; 3 Cull the Weak; 3 Falling Star; 1 Lacerate; 2 Imperial Decree; 3 Concert Poster; 1 Vanguard Armory") },
+    { id: "azir", name: "Azir", label: "Las Vegas RC 4th of 373 · pieisgood15", legend: "Azir - Emperor of the Sands", champion: "Azir - Sovereign", runes: { Calm: 7, Order: 5 },
+      bfs: ["Trifarian War Camp", "Hall of Legends", "Seat of Power"],
+      list: L("1 Azir - Sovereign; 1 Vi - Peacekeeper; 3 Defy; 3 Discipline; 3 Hidden Blade; 2 Battle Preparations; 2 Deathgrip; 3 Guards!; 2 Back Off; 3 Arise!; 3 Doran's Shield; 3 Eye of the Herald; 3 Soul Sword; 3 Brutalizer; 2 Hand Hammer; 3 B.F. Sword") },
+    { id: "vex", name: "Vex", label: "Las Vegas RC Day 2 · TCR Ch0b1", legend: "Vex - Gloomist", champion: "Vex - Apathetic", runes: { Calm: 5, Chaos: 7 },
+      bfs: ["Startipped Peak", "Bandle Scouts' Academy", "Hunters' Circle"],
+      list: L("1 Vex - Apathetic; 3 Steel Paws; 3 Bedeviling Stranger; 2 Scuttle Crab; 2 Evelynn - Entrancing; 3 Orianna - Exquisite; 3 Tornado Warrior; 1 Kharox; 3 Astral Heron; 1 Charm; 3 Defy; 1 Gust; 2 Discipline; 1 Rebuke; 2 Switcheroo; 2 Star-Crossed; 1 Guardian Angel; 1 The Good Stuff; 3 Boots of Swiftness; 2 Edge of Night") },
+    { id: "reksai", name: "Rek'Sai", label: "Las Vegas RC 3rd of 373 · DSS Ddragon999", legend: "Rek'sai - Void Burrower", champion: "Rek'Sai - Breacher", runes: { Fury: 7, Order: 5 },
+      bfs: ["The Candlelit Sanctum", "Hunters' Circle", "Forbidding Waste"],
+      list: L("1 Rek'Sai - Breacher; 1 Lingering Animus; 3 Inferna; 1 Mischievous Marai; 3 Carrion Dredger; 1 Faithful Manufactor; 3 Bilgewater Tracker; 3 Hunting Dog; 3 Noxus Hopeful; 1 Ferrous Forerunner; 3 Undertitan; 3 Cleave; 1 Blood Rush; 3 Falling Star; 3 Cull the Weak; 1 Hidden Blade; 1 Salvage; 2 Imperial Decree; 3 Concert Poster") },
     { id: "riven", name: "Riven", label: "Manila Showdown 4th of 513 · post-ban", legend: "Riven, The Exile", champion: "Riven, Deserter", runes: { Calm: 6, Chaos: 6 },
       bfs: ["Forge of the Fluft", "Hunters' Circle", "Rakelstake"],
       list: L("1 Riven, Deserter; 3 Bedeviling Stranger; 2 Tideturner; 2 Traveling Merchant; 3 Reckless Innovator; 3 Vex, Apathetic; 2 Blitzcrank, Impassive; 1 Irelia, Fervent; 3 Astral Heron; 1 Baron Nashor; 2 Defy; 2 Gust; 1 Twilight Shroud; 1 An Offer You Can't Refuse; 3 Discipline; 1 Not So Fast; 1 Rebuke; 2 Switcheroo; 3 Blade of the Exile; 3 The Good Stuff") },
@@ -122,30 +122,30 @@ var RT = (function () {
     { id: "seraphine", name: "Seraphine", label: "LDXP Sacramento 106th of 755", legend: "Seraphine - Starry-Eyed Songstress", champion: "Seraphine - Inspiring", runes: { Order: 7, Mind: 5 },
       bfs: ["Vilemaw's Lair", "Void Gate", "Forbidding Waste"],
       list: L("3 Stupefy; 2 Thousand-Tailed Watcher; 3 Cull the Weak; 2 Faithful Manufactor; 2 Hidden Blade; 3 Vanguard Captain; 2 Imperial Decree; 2 Seal of Unity; 1 Seraphine - Inspiring; 3 Concert Poster; 3 Trifarian Captain; 1 Mordekaiser - Dominating; 3 Encore; 3 Bellows Breath; 2 Carrion Dredger; 2 Shadow's Call; 2 Vi - Peacekeeper; 1 Kennen, Keeper of Balance") },
-    { id: "sett", name: "Sett", label: "Budapest Showdown 23rd of 545 · post-ban", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
-      bfs: ["Monastery of Hirana", "Sunken Temple", "Valley of Idols"],
-      list: L("1 Sett - Kingpin; 3 Call to Glory; 1 Elnuk Herd; 3 Fiora - Victorious; 3 First Mate; 1 Hidden Blade; 3 Irresistible Faefolk; 1 Kennen - Keeper of Balance; 3 Kinkou Initiate; 3 Pillaged Armory; 3 Pit Rookie; 1 Portable Portal; 3 Punch First; 2 Rampage; 3 Showstopper; 3 Trifarian Captain; 3 Vi - Peacekeeper") },
-    { id: "fiora", name: "Fiora", label: "Qingdao Regional Open 3rd of 1,240 (Dec 2026) · post-ban", legend: "Fiora - Grand Duelist", champion: "Fiora - Victorious", runes: { Body: 6, Order: 6 },
-      bfs: ["Monastery of Hirana", "Sunken Temple", "Valley of Idols"],
-      list: L("1 Fiora - Victorious; 2 Pit Rookie; 3 Sea Monkey; 2 First Mate; 2 Kinkou Initiate; 1 Poppy - Paragon; 1 Rengar - Trophy Hunter; 2 Skystrike Squadron; 2 Vi - Peacekeeper; 2 Harnessed Dragon; 3 Rift Herald; 1 Mordekaiser - Dominating; 3 Pillaged Armory; 1 Portable Portal; 3 Shepherd's Heirloom; 3 Punch First; 2 Hidden Blade; 2 Riposte; 2 Call to Glory; 2 Rampage") },
+    { id: "sett", name: "Sett", label: "Las Vegas RC 2nd of 373 · 100T Collin K", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 6, Order: 6 },
+      bfs: ["Monastery of Hirana", "Amateur Recital", "Valley of Idols"],
+      list: L("1 Sett - Kingpin; 2 Rengar - Trophy Hunter; 2 Kayle, Justified; 3 Fiora - Victorious; 3 Irresistible Faefolk; 1 Nidalee - Cat Form; 2 Vi - Peacekeeper; 3 Trifarian Captain; 2 Ruin Runner; 3 First Mate; 3 Pit Rookie; 1 Kinkou Initiate; 3 Showstopper; 2 Rampage; 3 Call to Glory; 3 Punch First; 3 Pillaged Armory") },
+    { id: "fiora", name: "Fiora", label: "Las Vegas RC Day 2 · Htpiper151", legend: "Fiora - Grand Duelist", champion: "Fiora - Victorious", runes: { Body: 7, Order: 5 },
+      bfs: ["Forgotten Monument", "Sunken Temple", "Sandswept Tomb"],
+      list: L("1 Fiora - Victorious; 3 Pit Rookie; 1 Portable Portal; 3 Trifarian Captain; 1 First Mate; 3 Kinkou Initiate; 3 Kayle, Justified; 1 Poppy - Paragon; 1 Rengar - Trophy Hunter; 3 Rift Herald; 2 Mordekaiser - Dominating; 3 Elder Dragon; 3 Punch First; 3 Sacrifice; 3 Riposte; 1 Ki Barrier; 2 Rampage; 3 Shepherd's Heirloom") },
     { id: "volibear", name: "Volibear", label: "Convergence IV 116th of 272 · post-ban", legend: "Volibear - Relentless Storm", champion: "Volibear - Furious", runes: { Body: 7, Fury: 5 },
       bfs: ["Sigil of the Storm", "Sunken Temple", "The Papertree"],
       list: L("3 Sky Splitter; 2 Kadregrin the Infernal; 1 Volibear - Furious; 3 Mobilize; 2 Deadbloom Predator; 3 Stormbringer; 1 Avalanche; 1 Portable Portal; 2 Seraphic Wyvern; 3 Minotaur Reckoner; 1 Ferrous Forerunner; 3 Punch First; 1 Trinity Force; 3 Elder Dragon; 3 Platewyrm Egg; 3 Jayce, Hammer in Hand; 3 Rengar - Trophy Hunter; 2 Noxus Hopeful") },
-    { id: "kaisa", name: "Kai'Sa", label: "Budapest Showdown 8th of 545 · post-ban", legend: "Kai'Sa, Daughter of the Void", champion: "Kai'Sa, Survivor", runes: { Fury: 6, Mind: 6 },
-      bfs: ["Frozen Fortress", "The Candlelit Sanctum", "Void Gate"],
-      list: L("1 Kai'Sa, Survivor; 3 Plundering Poro; 2 Bilgewater Tracker; 2 Lecturing Yordle; 3 Noxus Hopeful; 1 Ferrous Forerunner; 3 Thousand-Tailed Watcher; 3 The Empyrean; 2 Bellows Breath; 3 Hextech Ray; 3 Stupefy; 3 Falling Star; 2 Smoke Screen; 2 Temporal Breach; 1 Void Seeker; 1 Singularity; 3 Sky Splitter; 2 Time Warp") },
+    { id: "kaisa", name: "Kai'Sa", label: "Las Vegas RC Day 1 · Cash", legend: "Kai'Sa - Daughter of the Void", champion: "Kai'Sa - Survivor", runes: { Fury: 7, Mind: 5 },
+      bfs: ["Void Gate", "Rockfall Path", "Frozen Fortress"],
+      list: L("1 Kai'Sa - Survivor; 3 Plundering Poro; 3 Thousand-Tailed Watcher; 3 Ferrous Forerunner; 3 The Empyrean; 3 Noxus Hopeful; 2 Lecturing Yordle; 1 Bilgewater Tracker; 2 Time Warp; 3 Falling Star; 1 Bellows Breath; 2 Temporal Breach; 1 Singularity; 3 Hextech Ray; 3 Sky Splitter; 2 Smoke Screen; 3 Stupefy; 1 Brittle Steel") },
     { id: "ezreal", name: "Ezreal", label: "Budapest Showdown 51st of 545 · post-ban", legend: "Ezreal, Prodigal Explorer", champion: "Ezreal, Prodigy", runes: { Chaos: 6, Mind: 6 },
       bfs: ["Frozen Fortress", "Sigil of the Storm", "Vilemaw's Lair"],
       list: L("1 Ezreal, Prodigy; 3 Bewitching Spirit; 3 Fizz, Trickster; 3 Vex, Apathetic; 2 Thousand-Tailed Watcher; 3 Bellows Breath; 3 Gust; 3 Stupefy; 1 Hard Bargain; 1 Eclipse; 2 Star-Crossed; 3 Wages of Pain; 3 Deadly Flourish; 1 Singularity; 1 Unchecked Power; 2 The List; 3 Pack of Wonders; 2 Treasure Trove") },
-    { id: "settkingpin", name: "Sett (Kingpin)", label: "Stuttgart Regional 23rd of 315", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
-      bfs: ["Monastery of Hirana", "Packed Amphitheater", "Valley of Idols"],
-      list: L("1 Sett, Kingpin; 3 Irresistible Faefolk; 3 Pit Rookie; 3 Trifarian Captain; 3 First Mate; 3 Kinkou Initiate; 3 Fiora, Victorious; 3 Rengar, Trophy Hunter; 1 Vi, Peacekeeper; 2 Ruin Runner; 3 Punch First; 3 Showstopper; 3 Call to Glory; 3 Rampage; 3 Pillaged Armory") },
+    { id: "settkingpin", name: "Sett (Kingpin)", label: "Las Vegas RC Day 2 · ASC samdsherman", legend: "Sett - The Boss", champion: "Sett - Kingpin", runes: { Body: 7, Order: 5 },
+      bfs: ["Monastery of Hirana", "Valley of Idols", "Risen Altar"],
+      list: L("1 Sett - Kingpin; 3 Pit Rookie; 1 Portable Portal; 3 Trifarian Captain; 3 Irresistible Faefolk; 3 First Mate; 3 Nidalee - Cat Form; 3 Kayle, Justified; 1 Vi - Peacekeeper; 1 Rengar - Trophy Hunter; 1 Sabotage; 3 Showstopper; 3 Punch First; 3 Call to Glory; 3 Rampage; 3 Pillaged Armory; 2 Arena Bar") },
     { id: "ornn", name: "Ornn", label: "Budapest Showdown 1st of 545 · post-ban", legend: "Ornn - Fire Below the Mountain", champion: "Ornn - Blacksmith", runes: { Calm: 9, Mind: 3 },
       bfs: ["Ornn's Forge", "Seat of Power", "Veiled Temple"],
       list: L("1 Ornn - Blacksmith; 2 Aspiring Engineer; 3 Brutalizer; 2 Charm; 3 Clockwork Keeper; 1 Cloth Armor; 3 Defy; 2 Guardian Angel; 1 Mask of Foresight; 3 Patched Porobot; 3 Pit Crew; 3 Poro Snax; 3 Scuttle Crab; 3 Seal of Focus; 3 Sprite Fountain; 3 Sterak's Gage; 1 Twilight Shroud") },
-    { id: "nasus", name: "Nasus", label: "Jin Ren Shi list (riftdecks.com)", legend: "Nasus - Curator of the Sands", champion: "Nasus - Ascended", runes: { Calm: 5, Mind: 7 },
-      bfs: ["Ripper's Bay", "Rockfall Path", "Sigil of the Storm"],
-      list: L("1 Nasus - Ascended; 3 Steel Paws; 1 Ravenbloom Student; 3 Scuttle Crab; 2 Strigian Oracle; 3 Thousand-Tailed Watcher; 3 The Empyrean; 3 Bellows Breath; 1 Charm; 2 Defy; 2 Life from Stone; 2 Retreat; 2 Stupefy; 1 Twilight Shroud; 3 Discipline; 3 Temporal Breach; 1 Back Off; 3 Find Your Center; 1 Time Warp") }
+    { id: "nasus", name: "Nasus", label: "Las Vegas RC 6th of 373 · ASC weiseguy", legend: "Nasus - Curator of the Sands", champion: "Nasus, Ascended", runes: { Calm: 5, Mind: 7 },
+      bfs: ["Sigil of the Storm", "Rockfall Path", "Frozen Fortress"],
+      list: L("1 Nasus, Ascended; 3 Steel Paws; 3 Ravenbloom Student; 3 Lonely Poro; 1 Tomb-Raider Barbara; 3 Thousand-Tailed Watcher; 3 The Empyrean; 1 Charm; 3 Defy; 3 Stupefy; 3 Life from Stone; 3 Bellows Breath; 3 Discipline; 3 Temporal Breach; 3 Find Your Center; 1 Time Warp") }
   ];
 
   // Real tournament results from riftbound.gg's meta snapshot (2026-11-15, 18526 matches over 14 days of Radiance):
@@ -541,6 +541,7 @@ var RT = (function () {
     // at three Empowers (Kayle, Justified), and Ganking from friendly gear here (Portable Portal)
     if (u.c.P.mightyKw && baseMight(u) + (u.G ? auraMight(u.G, u) + bfMightBonus(u) : 0) >= 5) k = Object.assign({}, k, u.c.P.mightyKw);
     if (u.turnKw && u.G && u.turnKw.turn === u.G.turnNo) k = Object.assign({}, k, u.turnKw.kw);
+    if (u.c.P.empoweredKw && u.empowered) k = Object.assign({}, k, u.c.P.empoweredKw);
     if (u.c.P.empKw && (u.empCount || 0) >= 3) k = Object.assign({}, k, u.c.P.empKw);
     if (u.G && u.loc !== 'base' && u.G.players[u.ctrl].gear.some(function (g) { return g.loc === u.loc && g.c.P.gankHere; })) k = Object.assign({}, k, { ganking: true });
     return u.kwx ? Object.assign({}, k, u.kwx) : k;
@@ -795,6 +796,13 @@ var RT = (function () {
     if (from === 'trash' && c.P.trashCost) { e = c.P.trashCost.energy; pw = c.P.trashCost.power; }
     if (from === 'hidden') { e = 0; pw = 0; }
     if (accel) { e += 1; pw += 1; }
+    // Vex, Cheerless: while she's in combat, friendly spells cost [1][A] less (min 1 energy), enemy spells [1][A] more
+    if (G && c.type === 'Spell' && G.combatAt != null) {
+      G.units.forEach(function (v) {
+        if (v.dead || v.loc !== G.combatAt || norm(v.c.name) !== 'vexcheerless') return;
+        if (v.ctrl === pi) { if (e > 1) e = Math.max(1, e - 1); pw = Math.max(0, pw - 1); } else { e += 1; pw += 1; }
+      });
+    }
     return { energy: e, power: pw, domains: cardDomains(c) };
   }
 
@@ -2189,7 +2197,7 @@ var RT = (function () {
     if (sc.empoweredMight) c.P.empoweredMight = sc.empoweredMight;
     if (sc.combatEnd) c.P.combatEnd = sc.combatEnd;
     if (sc.play) (c.P.trig.play = c.P.trig.play || []).push({ effs: sc.play });
-    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
+    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
     if (sc.defendFx) (c.P.trig.defend = c.P.trig.defend || []).push({ effs: sc.defendFx });
     if (sc.bfhold) (c.P.trig.bfhold = c.P.trig.bfhold || []).push({ effs: sc.bfhold });
     if (sc.deathknell) c.P.trig.deathknell = [{ effs: sc.deathknell }];
@@ -2894,6 +2902,17 @@ var RT = (function () {
     fortifiedposition: { sim: [0] }, thresholdofthegray: { sim: [0] },
     astralheron: { sim: [0], heronDiscount: true },
     stackeddeck: { sim: [1], effs: [{ op: 'lookPick', n: 3 }] },
+    // Vegas RC 2026 cards
+    vexcheerless: { sim: 'all' },
+    shadowfiend: { sim: 'all', unitAct: EMP('Empower (2 energy + 1 Fury power)', 2, 1, 'Fury'), empoweredKw: { assault: 3 } },
+    legionmarauder: { sim: 'all', unitAct: EMP('Empower (1 energy)', 1, 0, 'Colorless'), empoweredMight: 1 },
+    spritequeen: { sim: 'all', play: [{ op: 'token', count: 1, ready: true, might: 3, name: 'Sprite', kw: { temporary: true }, here: false }],
+      beginFx: [{ op: 'token', count: 1, ready: true, might: 3, name: 'Sprite', kw: { temporary: true }, here: false }] },
+    dunebreaker: { sim: [0], entersReadyIf: function (G, pi) { return G.players[pi].hand.length <= 2; } },
+    arenabar: { sim: 'all', gearActs: [{ label: 'Exhaust: buff an exhausted friendly unit', run: function (G, pi) {
+      var c = unitsOf(G, pi).filter(function (u) { return u.ex && !u.buff; }).sort(function (a, b) { return unitValue(b) - unitValue(a); })[0];
+      if (c) { c.buff = 1; log(G, 'Arena Bar buffs ' + c.c.name + '.', pi); } },
+      req: function (G, pi) { return unitsOf(G, pi).some(function (u) { return u.ex && !u.buff; }) ? null : 'No exhausted unbuffed friendly unit.'; } }] },
     steelpaws: { sim: [1, 2], unitAct: EMP('Empower (7 energy)', 7, 0, 'Colorless'), empoweredMight: 7 },
     evelynnentrancing: { sim: [2], hiddenFx: [{ op: 'pullOwnTurn', t: T('enemy', null, { notHere: true }), opt: true }] },
     edgeofnight: { sim: [1], attachFromHidden: true },
@@ -3306,6 +3325,8 @@ var RT = (function () {
     }
     temps = temps.filter(function (u) { return !u.dead; });
     for (var t = 0; t < temps.length; t++) { log(G, temps[t].c.name + ' (Temporary) dies.', pi); await killUnit(G, temps[t], 'temporary'); }
+    var bgs = G.units.filter(function (u) { return u.ctrl === pi && u.c.P.beginFx && !u.dead; });
+    for (var bg = 0; bg < bgs.length && G.winner == null; bg++) await resolveEffects(G, pi, bgs[bg].c.P.beginFx, { src: bgs[bg], srcName: bgs[bg].c.name });
     await checkDeaths(G);
     for (var bi = 0; bi < G.bfs.length && G.winner == null; bi++) {
       if (G.bfs[bi].ctrl !== pi) continue;

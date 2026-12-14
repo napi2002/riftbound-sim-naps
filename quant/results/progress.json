@@ -320,6 +320,12 @@
    "area": "Rules",
    "title": "Core Rules audit (October 2026 revision)",
    "detail": "Re-checked the engine against the full Core Rules. Fixed: Prevent and Kayn's protection now work in combat; a battlefield can only be conquered once per turn (triggers included); a defender left alone on an open battlefield establishes control and conquers; combat heals every unit; burn out repeats when deck and trash are empty; colorless [C] costs take any rune; battlefield control can't change mid-showdown or combat; winning needs 8+ points and more than the opponent; defender triggers and deathknells resolve first; units played onto an open battlefield contest it; legends readied mid-turn can use their ability again; Jayce, Hammer in Hand's keywords are a choice; Deflect uses its value; Weaponmaster only reduces [A]; Flow keeps its domains; Legion on Undying Legion; Gemhand Hunter's Level bonus; Mighty uses current Might; Shield/Assault count against spell damage in combat; Temporary deaths allow saves; extra turns queue; Reaction units and Quick-Draw gear can be played in showdowns; champion tags (not Yordle etc.) decide Chosen Champions. Seven new regression tests."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "Decks",
+   "title": "Las Vegas Regional Championship decklists",
+   "detail": "The Las Vegas RC (373 players) was won by ASC A Turtle with the mono-Chaos-rune Kennen (12-1-2), ahead of Sett (100T Collin K), Rek'Sai, Azir, Kennen, Nasus, Vex and Fiora. 17 legends' suggested decks now use their best-placing Vegas list (Top 8 lists where available, otherwise Day 2, then Day 1). Newly simulated: Vex, Cheerless (spell costs in combat), Shadow Fiend, Legion Marauder, Sprite Queen, Dunebreaker and Arena Bar. The final 373-player legend split is saved as the Vegas field."
   }
  ]
 }
