@@ -1,0 +1,283 @@
+{
+ "commit": "f46607d",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 1018.233,
+ "results": [
+  {
+   "id": "ezreal",
+   "start": {
+    "id": "ezreal",
+    "name": "Ezreal",
+    "legend": "Ezreal - Prodigal Explorer",
+    "champion": "Ezreal, Prodigy",
+    "runes": {
+     "Chaos": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Frozen Fortress",
+     "Sigil of the Storm",
+     "Vilemaw's Lair"
+    ],
+    "list": [
+     [
+      1,
+      "Ezreal, Prodigy"
+     ],
+     [
+      3,
+      "Bewitching Spirit"
+     ],
+     [
+      3,
+      "Fizz - Trickster"
+     ],
+     [
+      3,
+      "Vex - Apathetic"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Gust"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Hard Bargain"
+     ],
+     [
+      1,
+      "Eclipse"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Wages of Pain"
+     ],
+     [
+      3,
+      "Deadly Flourish"
+     ],
+     [
+      1,
+      "Singularity"
+     ],
+     [
+      1,
+      "Unchecked Power"
+     ],
+     [
+      2,
+      "The List"
+     ],
+     [
+      3,
+      "Pack of Wonders"
+     ],
+     [
+      2,
+      "Treasure Trove"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "ezreal",
+    "name": "Ezreal",
+    "legend": "Ezreal - Prodigal Explorer",
+    "champion": "Ezreal, Prodigy",
+    "runes": {
+     "Chaos": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Frozen Fortress",
+     "Sigil of the Storm",
+     "Vilemaw's Lair"
+    ],
+    "list": [
+     [
+      1,
+      "Ezreal, Prodigy"
+     ],
+     [
+      3,
+      "Bewitching Spirit"
+     ],
+     [
+      3,
+      "Fizz - Trickster"
+     ],
+     [
+      3,
+      "Vex - Apathetic"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Gust"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Hard Bargain"
+     ],
+     [
+      1,
+      "Eclipse"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Wages of Pain"
+     ],
+     [
+      3,
+      "Deadly Flourish"
+     ],
+     [
+      1,
+      "Singularity"
+     ],
+     [
+      1,
+      "Unchecked Power"
+     ],
+     [
+      2,
+      "The List"
+     ],
+     [
+      3,
+      "Pack of Wonders"
+     ],
+     [
+      2,
+      "Treasure Trove"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.3648373983739834,
+   "best_score": 0.3648373983739834,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.5833333333333334,
+    "pyke": 0.6666666666666666,
+    "viktor": 0.25,
+    "lux": 0.125,
+    "lillia": 0.9583333333333334,
+    "khazix": 0.3333333333333333,
+    "draven": 0.08333333333333333,
+    "diana": 0.5416666666666666,
+    "kennenpack": 0.5833333333333334,
+    "kennenchaos": 0.25,
+    "leblanc": 0.16666666666666666,
+    "rengar": 0.041666666666666664,
+    "irelia": 0.5416666666666666,
+    "masteryi": 0.375,
+    "azir": 0.7083333333333334,
+    "vex": 0.16666666666666666,
+    "reksai": 0.375,
+    "riven": 0.2916666666666667,
+    "evelynn": 0.375,
+    "seraphine": 0.8333333333333334,
+    "sett": 0.041666666666666664,
+    "fiora": 0.041666666666666664,
+    "volibear": 0,
+    "kaisa": 0.125,
+    "ezreal": 0.5,
+    "settkingpin": 0.20833333333333334,
+    "ornn": 0.25,
+    "nasus": 0.4166666666666667
+   },
+   "text": "Legend:\n1 Ezreal - Prodigal Explorer\n\nChampion:\n1 Ezreal, Prodigy\n\nMain Deck:\n3 Bewitching Spirit\n3 Fizz - Trickster\n3 Vex - Apathetic\n2 Thousand-Tailed Watcher\n3 Bellows Breath\n3 Gust\n3 Stupefy\n1 Hard Bargain\n1 Eclipse\n2 Star-Crossed\n3 Wages of Pain\n3 Deadly Flourish\n1 Singularity\n1 Unchecked Power\n2 The List\n3 Pack of Wonders\n2 Treasure Trove\n\nBattlefields:\n1 Frozen Fortress\n1 Sigil of the Storm\n1 Vilemaw's Lair\n\nRunes:\n6 Chaos Rune\n6 Mind Rune"
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "commit": "f46607d",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 1362.02,
+ "results": [
+  {
+   "id": "lux",
+   "start": {
+    "id": "lux",
+    "name": "Lux",
+    "legend": "Lux - Lady of Luminosity",
+    "champion": "Lux - Crownguard",
+    "runes": {
+     "Order": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Frozen Fortress",
+     "Sigil of the Storm",
+     "Vilemaw's Lair"
+    ],
+    "list": [
+     [
+      1,
+      "Lux - Crownguard"
+     ],
+     [
+      2,
+      "The Empyrean"
+     ],
+     [
+      3,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Cull the Weak"
+     ],
+     [
+      2,
+      "Temporal Breach"
+     ],
+     [
+      3,
+      "Wages of Pain"
+     ],
+     [
+      3,
+      "Drag Under"
+     ],
+     [
+      3,
+      "Falling Comet"
+     ],
+     [
+      2,
+      "Imperial Decree"
+     ],
+     [
+      3,
+      "Sprite Burst"
+     ],
+     [
+      3,
+      "The Ruination"
+     ],
+     [
+      3,
+      "Seal of Unity"
+     ],
+     [
+      3,
+      "Vanguard Armory"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "lux",
+    "name": "Lux",
+    "legend": "Lux - Lady of Luminosity",
+    "champion": "Lux - Crownguard",
+    "runes": {
+     "Order": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Frozen Fortress",
+     "Sigil of the Storm",
+     "Vilemaw's Lair"
+    ],
+    "list": [
+     [
+      1,
+      "Lux - Crownguard"
+     ],
+     [
+      2,
+      "The Empyrean"
+     ],
+     [
+      3,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Cull the Weak"
+     ],
+     [
+      2,
+      "Temporal Breach"
+     ],
+     [
+      3,
+      "Wages of Pain"
+     ],
+     [
+      3,
+      "Drag Under"
+     ],
+     [
+      3,
+      "Falling Comet"
+     ],
+     [
+      2,
+      "Imperial Decree"
+     ],
+     [
+      3,
+      "Sprite Burst"
+     ],
+     [
+      3,
+      "The Ruination"
+     ],
+     [
+      3,
+      "Seal of Unity"
+     ],
+     [
+      3,
+      "Vanguard Armory"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5071702800361333,
+   "best_score": 0.5071702800361333,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.6666666666666666,
+    "pyke": 0.7916666666666666,
+    "viktor": 0.4166666666666667,
+    "lux": 0.5,
+    "lillia": 0.5,
+    "khazix": 0.6666666666666666,
+    "draven": 0.625,
+    "diana": 0.875,
+    "kennenpack": 0.3333333333333333,
+    "kennenchaos": 0.16666666666666666,
+    "leblanc": 0.4583333333333333,
+    "rengar": 0.25,
+    "irelia": 0.5416666666666666,
+    "masteryi": 0.5,
+    "azir": 0.8333333333333334,
+    "vex": 0.5833333333333334,
+    "reksai": 0.375,
+    "riven": 0.8333333333333334,
+    "evelynn": 0.75,
+    "seraphine": 0.5833333333333334,
+    "sett": 0.08333333333333333,
+    "fiora": 0.2916666666666667,
+    "volibear": 0.7083333333333334,
+    "kaisa": 0.5,
+    "ezreal": 0.875,
+    "settkingpin": 0.20833333333333334,
+    "ornn": 0.20833333333333334,
+    "nasus": 0.5833333333333334
+   },
+   "text": "Legend:\n1 Lux - Lady of Luminosity\n\nChampion:\n1 Lux - Crownguard\n\nMain Deck:\n2 The Empyrean\n3 Mordekaiser - Dominating\n3 Bellows Breath\n3 Stupefy\n3 Cull the Weak\n2 Temporal Breach\n3 Wages of Pain\n3 Drag Under\n3 Falling Comet\n2 Imperial Decree\n3 Sprite Burst\n3 The Ruination\n3 Seal of Unity\n3 Vanguard Armory\n\nBattlefields:\n1 Frozen Fortress\n1 Sigil of the Storm\n1 Vilemaw's Lair\n\nRunes:\n6 Order Rune\n6 Mind Rune"
+  }
+ ]
+}

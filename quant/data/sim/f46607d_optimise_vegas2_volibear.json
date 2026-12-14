@@ -1,0 +1,284 @@
+{
+ "commit": "f46607d",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 10752,
+ "seconds": 919.427,
+ "results": [
+  {
+   "id": "volibear",
+   "start": {
+    "id": "volibear",
+    "name": "Volibear",
+    "legend": "Volibear - Relentless Storm",
+    "champion": "Volibear - Furious",
+    "runes": {
+     "Body": 7,
+     "Fury": 5
+    },
+    "bfs": [
+     "Sigil of the Storm",
+     "Sunken Temple",
+     "The Papertree"
+    ],
+    "list": [
+     [
+      3,
+      "Sky Splitter"
+     ],
+     [
+      2,
+      "Kadregrin the Infernal"
+     ],
+     [
+      1,
+      "Volibear - Furious"
+     ],
+     [
+      3,
+      "Mobilize"
+     ],
+     [
+      2,
+      "Deadbloom Predator"
+     ],
+     [
+      3,
+      "Stormbringer"
+     ],
+     [
+      1,
+      "Avalanche"
+     ],
+     [
+      1,
+      "Portable Portal"
+     ],
+     [
+      2,
+      "Seraphic Wyvern"
+     ],
+     [
+      3,
+      "Minotaur Reckoner"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      1,
+      "Trinity Force"
+     ],
+     [
+      3,
+      "Elder Dragon"
+     ],
+     [
+      3,
+      "Platewyrm Egg"
+     ],
+     [
+      3,
+      "Jayce, Hammer in Hand"
+     ],
+     [
+      3,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Noxus Hopeful"
+     ]
+    ]
+   },
+   "best": {
+    "id": "volibear",
+    "name": "Volibear",
+    "legend": "Volibear - Relentless Storm",
+    "champion": "Volibear - Furious",
+    "runes": {
+     "Body": 7,
+     "Fury": 5
+    },
+    "bfs": [
+     "Sigil of the Storm",
+     "Sandswept Tomb",
+     "The Papertree"
+    ],
+    "list": [
+     [
+      3,
+      "Sky Splitter"
+     ],
+     [
+      2,
+      "Kadregrin the Infernal"
+     ],
+     [
+      1,
+      "Volibear - Furious"
+     ],
+     [
+      3,
+      "Mobilize"
+     ],
+     [
+      2,
+      "Deadbloom Predator"
+     ],
+     [
+      3,
+      "Stormbringer"
+     ],
+     [
+      1,
+      "Avalanche"
+     ],
+     [
+      1,
+      "Portable Portal"
+     ],
+     [
+      2,
+      "Seraphic Wyvern"
+     ],
+     [
+      3,
+      "Minotaur Reckoner"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      1,
+      "Trinity Force"
+     ],
+     [
+      3,
+      "Elder Dragon"
+     ],
+     [
+      3,
+      "Platewyrm Egg"
+     ],
+     [
+      3,
+      "Jayce, Hammer in Hand"
+     ],
+     [
+      3,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Noxus Hopeful"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [
+    "bf Sunken Temple -> Sandswept Tomb (+5.2 ± 2.2)"
+   ],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.7024051490514888,
+   "best_score": 0.6938798554652195,
+   "gain_se": 0.015930771074365302,
+   "vs": {
+    "kennen": 0.875,
+    "pyke": 0.8333333333333334,
+    "viktor": 0.5416666666666666,
+    "lux": 0.4166666666666667,
+    "lillia": 0.875,
+    "khazix": 0.75,
+    "draven": 0.625,
+    "diana": 0.9583333333333334,
+    "kennenpack": 0.9583333333333334,
+    "kennenchaos": 0.5416666666666666,
+    "leblanc": 0.7916666666666666,
+    "rengar": 0.5833333333333334,
+    "irelia": 0.8333333333333334,
+    "masteryi": 0.5,
+    "azir": 1,
+    "vex": 0.75,
+    "reksai": 0.6666666666666666,
+    "riven": 0.6666666666666666,
+    "evelynn": 0.625,
+    "seraphine": 0.875,
+    "sett": 0.625,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.5833333333333334,
+    "kaisa": 0.625,
+    "ezreal": 1,
+    "settkingpin": 0.7083333333333334,
+    "ornn": 0.6666666666666666,
+    "nasus": 0.7916666666666666
+   },
+   "text": "Legend:\n1 Volibear - Relentless Storm\n\nChampion:\n1 Volibear - Furious\n\nMain Deck:\n2 Kadregrin the Infernal\n2 Deadbloom Predator\n2 Seraphic Wyvern\n3 Minotaur Reckoner\n1 Ferrous Forerunner\n3 Elder Dragon\n3 Jayce, Hammer in Hand\n3 Rengar - Trophy Hunter\n2 Noxus Hopeful\n3 Sky Splitter\n3 Mobilize\n3 Stormbringer\n1 Avalanche\n3 Punch First\n1 Portable Portal\n1 Trinity Force\n3 Platewyrm Egg\n\nBattlefields:\n1 Sigil of the Storm\n1 Sandswept Tomb\n1 The Papertree\n\nRunes:\n7 Body Rune\n5 Fury Rune"
+  }
+ ]
+}
