@@ -1,0 +1,304 @@
+{
+ "commit": "5736837",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 13944,
+ "seconds": 1490.189,
+ "results": [
+  {
+   "id": "mel",
+   "start": {
+    "id": "mel",
+    "name": "Mel",
+    "legend": "Mel - Soul's Reflection",
+    "champion": "Mel, Defiant Soul",
+    "runes": {
+     "Chaos": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Ravenbloom Conservatory",
+     "Threshold of the Gray"
+    ],
+    "list": [
+     [
+      1,
+      "Mel, Defiant Soul"
+     ],
+     [
+      3,
+      "Applied Researchers"
+     ],
+     [
+      1,
+      "Bellows Breath"
+     ],
+     [
+      1,
+      "Consult the Past"
+     ],
+     [
+      3,
+      "Dredge Up"
+     ],
+     [
+      1,
+      "Gust"
+     ],
+     [
+      1,
+      "Lecturing Yordle"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Rebuttal"
+     ],
+     [
+      3,
+      "Shock Blast"
+     ],
+     [
+      2,
+      "Singularity"
+     ],
+     [
+      1,
+      "Smoke Screen"
+     ],
+     [
+      1,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      2,
+      "Time Warp"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Up from the Deep"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ]
+    ]
+   },
+   "best": {
+    "id": "mel",
+    "name": "Mel",
+    "legend": "Mel - Soul's Reflection",
+    "champion": "Mel, Defiant Soul",
+    "runes": {
+     "Chaos": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Ravenbloom Conservatory",
+     "Threshold of the Gray"
+    ],
+    "list": [
+     [
+      1,
+      "Mel, Defiant Soul"
+     ],
+     [
+      3,
+      "Applied Researchers"
+     ],
+     [
+      1,
+      "Bellows Breath"
+     ],
+     [
+      1,
+      "Consult the Past"
+     ],
+     [
+      3,
+      "Dredge Up"
+     ],
+     [
+      1,
+      "Gust"
+     ],
+     [
+      1,
+      "Lecturing Yordle"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Rebuttal"
+     ],
+     [
+      3,
+      "Shock Blast"
+     ],
+     [
+      2,
+      "Singularity"
+     ],
+     [
+      1,
+      "Smoke Screen"
+     ],
+     [
+      1,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      2,
+      "Time Warp"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      2,
+      "Up from the Deep"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ],
+     [
+      1,
+      "Siren of the Shallows"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [
+    "-1 Up from the Deep, +1 Siren of the Shallows (+14.4 ± 4.9)"
+   ],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5111788617886176,
+   "best_score": 0.5069444444444441,
+   "gain_se": 0.02389774111137303,
+   "vs": {
+    "kennen": 0.8333333333333334,
+    "pyke": 0.7916666666666666,
+    "viktor": 0.375,
+    "lux": 0.2916666666666667,
+    "lillia": 0.9166666666666666,
+    "khazix": 0.5416666666666666,
+    "draven": 0.375,
+    "diana": 0.7916666666666666,
+    "kennenpack": 0.7083333333333334,
+    "kennenchaos": 0.5,
+    "leblanc": 0.4583333333333333,
+    "rengar": 0.16666666666666666,
+    "irelia": 0.75,
+    "masteryi": 0.3333333333333333,
+    "azir": 0.9166666666666666,
+    "vex": 0.5,
+    "reksai": 0.375,
+    "riven": 0.6666666666666666,
+    "evelynn": 0.625,
+    "seraphine": 0.75,
+    "sett": 0.20833333333333334,
+    "fiora": 0.125,
+    "volibear": 0.2916666666666667,
+    "kaisa": 0.16666666666666666,
+    "ezreal": 0.5833333333333334,
+    "settkingpin": 0.3333333333333333,
+    "ornn": 0.375,
+    "nasus": 0.5
+   },
+   "text": "Legend:\n1 Mel - Soul's Reflection\n\nChampion:\n1 Mel, Defiant Soul\n\nMain Deck:\n3 Applied Researchers\n1 Lecturing Yordle\n3 Ravenbloom Student\n2 Thousand-Tailed Watcher\n3 Traveling Merchant\n2 Vex - Apathetic\n1 Siren of the Shallows\n1 Bellows Breath\n1 Consult the Past\n3 Dredge Up\n1 Gust\n3 Rebuttal\n3 Shock Blast\n2 Singularity\n1 Smoke Screen\n1 Star-Crossed\n3 Stupefy\n1 Switcheroo\n2 Time Warp\n2 Up from the Deep\n\nBattlefields:\n1 Forbidding Waste\n1 Ravenbloom Conservatory\n1 Threshold of the Gray\n\nRunes:\n5 Chaos Rune\n7 Mind Rune"
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "commit": "5736837",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 951.4,
+ "results": [
+  {
+   "id": "poppy",
+   "start": {
+    "id": "poppy",
+    "name": "Poppy",
+    "legend": "Poppy - Keeper of the Hammer",
+    "champion": "Poppy - Paragon",
+    "runes": {
+     "Body": 8,
+     "Order": 4
+    },
+    "bfs": [
+     "Fortified Position",
+     "Packed Amphitheater",
+     "Trifarian War Camp"
+    ],
+    "list": [
+     [
+      1,
+      "Poppy - Paragon"
+     ],
+     [
+      1,
+      "Demacian Diplomat"
+     ],
+     [
+      2,
+      "Elnuk Herd"
+     ],
+     [
+      3,
+      "Enthralling Protector"
+     ],
+     [
+      3,
+      "Fiora - Victorious"
+     ],
+     [
+      1,
+      "First Mate"
+     ],
+     [
+      1,
+      "Gemhand Hunter"
+     ],
+     [
+      2,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Hunter's Machete"
+     ],
+     [
+      1,
+      "Kayle, Justified"
+     ],
+     [
+      2,
+      "Keeper's Verdict"
+     ],
+     [
+      2,
+      "Kennen, Keeper of Balance"
+     ],
+     [
+      1,
+      "Kinkou Initiate"
+     ],
+     [
+      2,
+      "Master Yi - Tempered"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      1,
+      "Repulse"
+     ],
+     [
+      1,
+      "Salvage"
+     ],
+     [
+      1,
+      "Shen - Kinkou"
+     ],
+     [
+      3,
+      "Shepherd's Heirloom"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      1,
+      "Vi - Peacekeeper"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "poppy",
+    "name": "Poppy",
+    "legend": "Poppy - Keeper of the Hammer",
+    "champion": "Poppy - Paragon",
+    "runes": {
+     "Body": 8,
+     "Order": 4
+    },
+    "bfs": [
+     "Fortified Position",
+     "Packed Amphitheater",
+     "Trifarian War Camp"
+    ],
+    "list": [
+     [
+      1,
+      "Poppy - Paragon"
+     ],
+     [
+      1,
+      "Demacian Diplomat"
+     ],
+     [
+      2,
+      "Elnuk Herd"
+     ],
+     [
+      3,
+      "Enthralling Protector"
+     ],
+     [
+      3,
+      "Fiora - Victorious"
+     ],
+     [
+      1,
+      "First Mate"
+     ],
+     [
+      1,
+      "Gemhand Hunter"
+     ],
+     [
+      2,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Hunter's Machete"
+     ],
+     [
+      1,
+      "Kayle, Justified"
+     ],
+     [
+      2,
+      "Keeper's Verdict"
+     ],
+     [
+      2,
+      "Kennen, Keeper of Balance"
+     ],
+     [
+      1,
+      "Kinkou Initiate"
+     ],
+     [
+      2,
+      "Master Yi - Tempered"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      1,
+      "Repulse"
+     ],
+     [
+      1,
+      "Salvage"
+     ],
+     [
+      1,
+      "Shen - Kinkou"
+     ],
+     [
+      3,
+      "Shepherd's Heirloom"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      1,
+      "Vi - Peacekeeper"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5398035230352306,
+   "best_score": 0.5398035230352306,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.7916666666666666,
+    "pyke": 0.75,
+    "viktor": 0.7083333333333334,
+    "lux": 0.2916666666666667,
+    "lillia": 0.8333333333333334,
+    "khazix": 0.7916666666666666,
+    "draven": 0.4583333333333333,
+    "diana": 0.625,
+    "kennenpack": 0.8333333333333334,
+    "kennenchaos": 0.4583333333333333,
+    "leblanc": 0.4166666666666667,
+    "rengar": 0.3333333333333333,
+    "irelia": 0.6666666666666666,
+    "masteryi": 0.375,
+    "azir": 1,
+    "vex": 0.25,
+    "reksai": 0.75,
+    "riven": 0.5833333333333334,
+    "evelynn": 0.4166666666666667,
+    "seraphine": 0.875,
+    "sett": 0.375,
+    "fiora": 0.16666666666666666,
+    "volibear": 0.2916666666666667,
+    "kaisa": 0.375,
+    "ezreal": 0.8333333333333334,
+    "settkingpin": 0.5,
+    "ornn": 0.6666666666666666,
+    "nasus": 0.625
+   },
+   "text": "Legend:\n1 Poppy - Keeper of the Hammer\n\nChampion:\n1 Poppy - Paragon\n\nMain Deck:\n1 Demacian Diplomat\n2 Elnuk Herd\n3 Enthralling Protector\n3 Fiora - Victorious\n1 First Mate\n1 Gemhand Hunter\n1 Kayle, Justified\n2 Kennen, Keeper of Balance\n1 Kinkou Initiate\n2 Master Yi - Tempered\n1 Rengar - Trophy Hunter\n1 Shen - Kinkou\n3 Trifarian Captain\n1 Vi - Peacekeeper\n2 Hidden Blade\n2 Keeper's Verdict\n3 Punch First\n2 Rampage\n1 Repulse\n1 Salvage\n2 Hunter's Machete\n3 Shepherd's Heirloom\n\nBattlefields:\n1 Fortified Position\n1 Packed Amphitheater\n1 Trifarian War Camp\n\nRunes:\n8 Body Rune\n4 Order Rune"
+  }
+ ]
+}
