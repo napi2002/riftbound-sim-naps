@@ -1,0 +1,275 @@
+{
+ "commit": "11712aa",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 1416.539,
+ "results": [
+  {
+   "id": "ornn",
+   "start": {
+    "id": "ornn",
+    "name": "Ornn",
+    "legend": "Ornn - Fire Below the Mountain",
+    "champion": "Ornn - Blacksmith",
+    "runes": {
+     "Calm": 9,
+     "Mind": 3
+    },
+    "bfs": [
+     "Ornn's Forge",
+     "Seat of Power",
+     "Veiled Temple"
+    ],
+    "list": [
+     [
+      1,
+      "Ornn - Blacksmith"
+     ],
+     [
+      2,
+      "Aspiring Engineer"
+     ],
+     [
+      3,
+      "Brutalizer"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Clockwork Keeper"
+     ],
+     [
+      1,
+      "Cloth Armor"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      2,
+      "Guardian Angel"
+     ],
+     [
+      1,
+      "Mask of Foresight"
+     ],
+     [
+      3,
+      "Patched Porobot"
+     ],
+     [
+      3,
+      "Pit Crew"
+     ],
+     [
+      3,
+      "Poro Snax"
+     ],
+     [
+      3,
+      "Scuttle Crab"
+     ],
+     [
+      3,
+      "Seal of Focus"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ],
+     [
+      3,
+      "Sterak's Gage"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "ornn",
+    "name": "Ornn",
+    "legend": "Ornn - Fire Below the Mountain",
+    "champion": "Ornn - Blacksmith",
+    "runes": {
+     "Calm": 9,
+     "Mind": 3
+    },
+    "bfs": [
+     "Ornn's Forge",
+     "Seat of Power",
+     "Veiled Temple"
+    ],
+    "list": [
+     [
+      1,
+      "Ornn - Blacksmith"
+     ],
+     [
+      2,
+      "Aspiring Engineer"
+     ],
+     [
+      3,
+      "Brutalizer"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Clockwork Keeper"
+     ],
+     [
+      1,
+      "Cloth Armor"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      2,
+      "Guardian Angel"
+     ],
+     [
+      1,
+      "Mask of Foresight"
+     ],
+     [
+      3,
+      "Patched Porobot"
+     ],
+     [
+      3,
+      "Pit Crew"
+     ],
+     [
+      3,
+      "Poro Snax"
+     ],
+     [
+      3,
+      "Scuttle Crab"
+     ],
+     [
+      3,
+      "Seal of Focus"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ],
+     [
+      3,
+      "Sterak's Gage"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5229787714543814,
+   "best_score": 0.5229787714543814,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.6666666666666666,
+    "pyke": 0.7916666666666666,
+    "viktor": 0.7083333333333334,
+    "lux": 0.625,
+    "lillia": 0.875,
+    "khazix": 0.2916666666666667,
+    "draven": 0.2916666666666667,
+    "diana": 0.75,
+    "kennenpack": 0.8333333333333334,
+    "kennenchaos": 0.5833333333333334,
+    "leblanc": 0.16666666666666666,
+    "rengar": 0.125,
+    "irelia": 0.5416666666666666,
+    "masteryi": 0.4166666666666667,
+    "azir": 0.875,
+    "vex": 0.375,
+    "reksai": 0.6666666666666666,
+    "riven": 0.625,
+    "evelynn": 0.25,
+    "seraphine": 0.75,
+    "sett": 0.2916666666666667,
+    "fiora": 0.16666666666666666,
+    "volibear": 0.20833333333333334,
+    "kaisa": 0.5,
+    "ezreal": 0.7083333333333334,
+    "settkingpin": 0.4166666666666667,
+    "ornn": 0.5,
+    "nasus": 0.625
+   },
+   "text": "Legend:\n1 Ornn - Fire Below the Mountain\n\nChampion:\n1 Ornn - Blacksmith\n\nMain Deck:\n2 Aspiring Engineer\n3 Clockwork Keeper\n3 Patched Porobot\n3 Pit Crew\n3 Scuttle Crab\n2 Charm\n3 Defy\n1 Twilight Shroud\n3 Brutalizer\n1 Cloth Armor\n2 Guardian Angel\n1 Mask of Foresight\n3 Poro Snax\n3 Seal of Focus\n3 Sprite Fountain\n3 Sterak's Gage\n\nBattlefields:\n1 Ornn's Forge\n1 Seat of Power\n1 Veiled Temple\n\nRunes:\n9 Calm Rune\n3 Mind Rune"
+  }
+ ]
+}

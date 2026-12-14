@@ -1,0 +1,275 @@
+{
+ "commit": "11712aa",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 932.216,
+ "results": [
+  {
+   "id": "rengar",
+   "start": {
+    "id": "rengar",
+    "name": "Rengar",
+    "legend": "Rengar - Pridestalker",
+    "champion": "Rengar - Trophy Hunter",
+    "runes": {
+     "Fury": 5,
+     "Body": 7
+    },
+    "bfs": [
+     "Hunters' Circle",
+     "Seat of Power",
+     "Sunken Temple"
+    ],
+    "list": [
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      3,
+      "Pit Rookie"
+     ],
+     [
+      2,
+      "Inferna"
+     ],
+     [
+      3,
+      "Irresistible Faefolk"
+     ],
+     [
+      3,
+      "First Mate"
+     ],
+     [
+      3,
+      "Grim Apothecary"
+     ],
+     [
+      3,
+      "Kinkou Initiate"
+     ],
+     [
+      1,
+      "Nidalee - Cat Form"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Elnuk Herd"
+     ],
+     [
+      3,
+      "Ferrous Forerunner"
+     ],
+     [
+      1,
+      "Dunebreaker"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      2,
+      "Thrill of the Hunt"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      1,
+      "Long Sword"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "rengar",
+    "name": "Rengar",
+    "legend": "Rengar - Pridestalker",
+    "champion": "Rengar - Trophy Hunter",
+    "runes": {
+     "Fury": 5,
+     "Body": 7
+    },
+    "bfs": [
+     "Hunters' Circle",
+     "Seat of Power",
+     "Sunken Temple"
+    ],
+    "list": [
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      3,
+      "Pit Rookie"
+     ],
+     [
+      2,
+      "Inferna"
+     ],
+     [
+      3,
+      "Irresistible Faefolk"
+     ],
+     [
+      3,
+      "First Mate"
+     ],
+     [
+      3,
+      "Grim Apothecary"
+     ],
+     [
+      3,
+      "Kinkou Initiate"
+     ],
+     [
+      1,
+      "Nidalee - Cat Form"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Elnuk Herd"
+     ],
+     [
+      3,
+      "Ferrous Forerunner"
+     ],
+     [
+      1,
+      "Dunebreaker"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      2,
+      "Thrill of the Hunt"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      1,
+      "Long Sword"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.7150519421860859,
+   "best_score": 0.7150519421860859,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.8333333333333334,
+    "pyke": 0.9583333333333334,
+    "viktor": 0.6666666666666666,
+    "lux": 0.75,
+    "lillia": 0.9583333333333334,
+    "khazix": 0.7083333333333334,
+    "draven": 0.625,
+    "diana": 0.8333333333333334,
+    "kennenpack": 0.8333333333333334,
+    "kennenchaos": 0.5416666666666666,
+    "leblanc": 0.7083333333333334,
+    "rengar": 0.5,
+    "irelia": 0.875,
+    "masteryi": 0.5416666666666666,
+    "azir": 1,
+    "vex": 0.75,
+    "reksai": 0.8333333333333334,
+    "riven": 0.7083333333333334,
+    "evelynn": 0.5833333333333334,
+    "seraphine": 0.9166666666666666,
+    "sett": 0.625,
+    "fiora": 0.2916666666666667,
+    "volibear": 0.4583333333333333,
+    "kaisa": 0.5833333333333334,
+    "ezreal": 0.8333333333333334,
+    "settkingpin": 0.5833333333333334,
+    "ornn": 0.5833333333333334,
+    "nasus": 0.8333333333333334
+   },
+   "text": "Legend:\n1 Rengar - Pridestalker\n\nChampion:\n1 Rengar - Trophy Hunter\n\nMain Deck:\n3 Pit Rookie\n2 Inferna\n3 Irresistible Faefolk\n3 First Mate\n3 Grim Apothecary\n3 Kinkou Initiate\n1 Nidalee - Cat Form\n3 Noxus Hopeful\n3 Kai'Sa - Survivor\n3 Elnuk Herd\n3 Ferrous Forerunner\n1 Dunebreaker\n3 Punch First\n2 Thrill of the Hunt\n2 Rampage\n1 Long Sword\n\nBattlefields:\n1 Hunters' Circle\n1 Seat of Power\n1 Sunken Temple\n\nRunes:\n5 Fury Rune\n7 Body Rune"
+  }
+ ]
+}

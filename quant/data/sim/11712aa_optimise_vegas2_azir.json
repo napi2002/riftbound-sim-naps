@@ -1,0 +1,267 @@
+{
+ "commit": "11712aa",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 737.919,
+ "results": [
+  {
+   "id": "azir",
+   "start": {
+    "id": "azir",
+    "name": "Azir",
+    "legend": "Azir - Emperor of the Sands",
+    "champion": "Azir - Sovereign",
+    "runes": {
+     "Calm": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Trifarian War Camp",
+     "Hall of Legends",
+     "Seat of Power"
+    ],
+    "list": [
+     [
+      1,
+      "Azir - Sovereign"
+     ],
+     [
+      1,
+      "Vi - Peacekeeper"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Battle Preparations"
+     ],
+     [
+      2,
+      "Deathgrip"
+     ],
+     [
+      3,
+      "Guards!"
+     ],
+     [
+      2,
+      "Back Off"
+     ],
+     [
+      3,
+      "Arise!"
+     ],
+     [
+      3,
+      "Doran's Shield"
+     ],
+     [
+      3,
+      "Eye of the Herald"
+     ],
+     [
+      3,
+      "Soul Sword"
+     ],
+     [
+      3,
+      "Brutalizer"
+     ],
+     [
+      2,
+      "Hand Hammer"
+     ],
+     [
+      3,
+      "B.F. Sword"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "azir",
+    "name": "Azir",
+    "legend": "Azir - Emperor of the Sands",
+    "champion": "Azir - Sovereign",
+    "runes": {
+     "Calm": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Trifarian War Camp",
+     "Hall of Legends",
+     "Seat of Power"
+    ],
+    "list": [
+     [
+      1,
+      "Azir - Sovereign"
+     ],
+     [
+      1,
+      "Vi - Peacekeeper"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Battle Preparations"
+     ],
+     [
+      2,
+      "Deathgrip"
+     ],
+     [
+      3,
+      "Guards!"
+     ],
+     [
+      2,
+      "Back Off"
+     ],
+     [
+      3,
+      "Arise!"
+     ],
+     [
+      3,
+      "Doran's Shield"
+     ],
+     [
+      3,
+      "Eye of the Herald"
+     ],
+     [
+      3,
+      "Soul Sword"
+     ],
+     [
+      3,
+      "Brutalizer"
+     ],
+     [
+      2,
+      "Hand Hammer"
+     ],
+     [
+      3,
+      "B.F. Sword"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.15983514001806678,
+   "best_score": 0.15983514001806678,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.125,
+    "pyke": 0.375,
+    "viktor": 0.041666666666666664,
+    "lux": 0.08333333333333333,
+    "lillia": 0.2916666666666667,
+    "khazix": 0.08333333333333333,
+    "draven": 0.041666666666666664,
+    "diana": 0.041666666666666664,
+    "kennenpack": 0.20833333333333334,
+    "kennenchaos": 0.041666666666666664,
+    "leblanc": 0.125,
+    "rengar": 0.041666666666666664,
+    "irelia": 0.2916666666666667,
+    "masteryi": 0.08333333333333333,
+    "azir": 0.5,
+    "vex": 0.20833333333333334,
+    "reksai": 0,
+    "riven": 0.16666666666666666,
+    "evelynn": 0,
+    "seraphine": 0.375,
+    "sett": 0.041666666666666664,
+    "fiora": 0,
+    "volibear": 0.041666666666666664,
+    "kaisa": 0,
+    "ezreal": 0.2916666666666667,
+    "settkingpin": 0.08333333333333333,
+    "ornn": 0.16666666666666666,
+    "nasus": 0.25
+   },
+   "text": "Legend:\n1 Azir - Emperor of the Sands\n\nChampion:\n1 Azir - Sovereign\n\nMain Deck:\n1 Vi - Peacekeeper\n3 Defy\n3 Discipline\n3 Hidden Blade\n2 Battle Preparations\n2 Deathgrip\n3 Guards!\n2 Back Off\n3 Arise!\n3 Doran's Shield\n3 Eye of the Herald\n3 Soul Sword\n3 Brutalizer\n2 Hand Hammer\n3 B.F. Sword\n\nBattlefields:\n1 Trifarian War Camp\n1 Hall of Legends\n1 Seat of Power\n\nRunes:\n7 Calm Rune\n5 Order Rune"
+  }
+ ]
+}

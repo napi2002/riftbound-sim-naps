@@ -1,0 +1,291 @@
+{
+ "commit": "11712aa",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8680,
+ "seconds": 840.861,
+ "results": [
+  {
+   "id": "reksai",
+   "start": {
+    "id": "reksai",
+    "name": "Rek'Sai",
+    "legend": "Rek'sai - Void Burrower",
+    "champion": "Rek'Sai - Breacher",
+    "runes": {
+     "Fury": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "The Candlelit Sanctum",
+     "Hunters' Circle",
+     "Forbidding Waste"
+    ],
+    "list": [
+     [
+      1,
+      "Rek'Sai - Breacher"
+     ],
+     [
+      1,
+      "Lingering Animus"
+     ],
+     [
+      3,
+      "Inferna"
+     ],
+     [
+      1,
+      "Mischievous Marai"
+     ],
+     [
+      3,
+      "Carrion Dredger"
+     ],
+     [
+      1,
+      "Faithful Manufactor"
+     ],
+     [
+      3,
+      "Bilgewater Tracker"
+     ],
+     [
+      3,
+      "Hunting Dog"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Undertitan"
+     ],
+     [
+      3,
+      "Cleave"
+     ],
+     [
+      1,
+      "Blood Rush"
+     ],
+     [
+      3,
+      "Falling Star"
+     ],
+     [
+      3,
+      "Cull the Weak"
+     ],
+     [
+      1,
+      "Hidden Blade"
+     ],
+     [
+      1,
+      "Salvage"
+     ],
+     [
+      2,
+      "Imperial Decree"
+     ],
+     [
+      3,
+      "Concert Poster"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "reksai",
+    "name": "Rek'Sai",
+    "legend": "Rek'sai - Void Burrower",
+    "champion": "Rek'Sai - Breacher",
+    "runes": {
+     "Fury": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "The Candlelit Sanctum",
+     "Hunters' Circle",
+     "Forbidding Waste"
+    ],
+    "list": [
+     [
+      1,
+      "Rek'Sai - Breacher"
+     ],
+     [
+      1,
+      "Lingering Animus"
+     ],
+     [
+      3,
+      "Inferna"
+     ],
+     [
+      1,
+      "Mischievous Marai"
+     ],
+     [
+      3,
+      "Carrion Dredger"
+     ],
+     [
+      1,
+      "Faithful Manufactor"
+     ],
+     [
+      3,
+      "Bilgewater Tracker"
+     ],
+     [
+      3,
+      "Hunting Dog"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Undertitan"
+     ],
+     [
+      3,
+      "Cleave"
+     ],
+     [
+      1,
+      "Blood Rush"
+     ],
+     [
+      3,
+      "Falling Star"
+     ],
+     [
+      3,
+      "Cull the Weak"
+     ],
+     [
+      1,
+      "Hidden Blade"
+     ],
+     [
+      1,
+      "Salvage"
+     ],
+     [
+      2,
+      "Imperial Decree"
+     ],
+     [
+      3,
+      "Concert Poster"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5178974706413731,
+   "best_score": 0.5178974706413731,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.7083333333333334,
+    "pyke": 0.9166666666666666,
+    "viktor": 0.5833333333333334,
+    "lux": 0.7083333333333334,
+    "lillia": 0.7916666666666666,
+    "khazix": 0.7083333333333334,
+    "draven": 0.2916666666666667,
+    "diana": 0.5833333333333334,
+    "kennenpack": 0.7916666666666666,
+    "kennenchaos": 0.4583333333333333,
+    "leblanc": 0.16666666666666666,
+    "rengar": 0.3333333333333333,
+    "irelia": 0.7083333333333334,
+    "masteryi": 0.2916666666666667,
+    "azir": 1,
+    "vex": 0.3333333333333333,
+    "reksai": 0.5,
+    "riven": 0.5416666666666666,
+    "evelynn": 0.625,
+    "seraphine": 0.875,
+    "sett": 0.25,
+    "fiora": 0.25,
+    "volibear": 0.375,
+    "kaisa": 0.375,
+    "ezreal": 0.7083333333333334,
+    "settkingpin": 0.2916666666666667,
+    "ornn": 0.4166666666666667,
+    "nasus": 0.625
+   },
+   "text": "Legend:\n1 Rek'sai - Void Burrower\n\nChampion:\n1 Rek'Sai - Breacher\n\nMain Deck:\n1 Lingering Animus\n3 Inferna\n1 Mischievous Marai\n3 Carrion Dredger\n1 Faithful Manufactor\n3 Bilgewater Tracker\n3 Hunting Dog\n3 Noxus Hopeful\n1 Ferrous Forerunner\n3 Undertitan\n3 Cleave\n1 Blood Rush\n3 Falling Star\n3 Cull the Weak\n1 Hidden Blade\n1 Salvage\n2 Imperial Decree\n3 Concert Poster\n\nBattlefields:\n1 The Candlelit Sanctum\n1 Hunters' Circle\n1 Forbidding Waste\n\nRunes:\n7 Fury Rune\n5 Order Rune"
+  }
+ ]
+}

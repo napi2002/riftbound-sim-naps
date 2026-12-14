@@ -1,0 +1,275 @@
+{
+ "commit": "11712aa",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 895.152,
+ "results": [
+  {
+   "id": "sett",
+   "start": {
+    "id": "sett",
+    "name": "Sett",
+    "legend": "Sett - The Boss",
+    "champion": "Sett - Kingpin",
+    "runes": {
+     "Body": 6,
+     "Order": 6
+    },
+    "bfs": [
+     "Monastery of Hirana",
+     "Amateur Recital",
+     "Valley of Idols"
+    ],
+    "list": [
+     [
+      1,
+      "Sett - Kingpin"
+     ],
+     [
+      2,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Kayle, Justified"
+     ],
+     [
+      3,
+      "Fiora - Victorious"
+     ],
+     [
+      3,
+      "Irresistible Faefolk"
+     ],
+     [
+      1,
+      "Nidalee - Cat Form"
+     ],
+     [
+      2,
+      "Vi - Peacekeeper"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      2,
+      "Ruin Runner"
+     ],
+     [
+      3,
+      "First Mate"
+     ],
+     [
+      3,
+      "Pit Rookie"
+     ],
+     [
+      1,
+      "Kinkou Initiate"
+     ],
+     [
+      3,
+      "Showstopper"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      3,
+      "Call to Glory"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      3,
+      "Pillaged Armory"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "sett",
+    "name": "Sett",
+    "legend": "Sett - The Boss",
+    "champion": "Sett - Kingpin",
+    "runes": {
+     "Body": 6,
+     "Order": 6
+    },
+    "bfs": [
+     "Monastery of Hirana",
+     "Amateur Recital",
+     "Valley of Idols"
+    ],
+    "list": [
+     [
+      1,
+      "Sett - Kingpin"
+     ],
+     [
+      2,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Kayle, Justified"
+     ],
+     [
+      3,
+      "Fiora - Victorious"
+     ],
+     [
+      3,
+      "Irresistible Faefolk"
+     ],
+     [
+      1,
+      "Nidalee - Cat Form"
+     ],
+     [
+      2,
+      "Vi - Peacekeeper"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      2,
+      "Ruin Runner"
+     ],
+     [
+      3,
+      "First Mate"
+     ],
+     [
+      3,
+      "Pit Rookie"
+     ],
+     [
+      1,
+      "Kinkou Initiate"
+     ],
+     [
+      3,
+      "Showstopper"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      3,
+      "Call to Glory"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      3,
+      "Pillaged Armory"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5575880758807592,
+   "best_score": 0.5575880758807592,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.75,
+    "pyke": 0.9166666666666666,
+    "viktor": 0.625,
+    "lux": 0.75,
+    "lillia": 0.9166666666666666,
+    "khazix": 0.75,
+    "draven": 0.20833333333333334,
+    "diana": 0.75,
+    "kennenpack": 0.875,
+    "kennenchaos": 0.4166666666666667,
+    "leblanc": 0.3333333333333333,
+    "rengar": 0.5416666666666666,
+    "irelia": 0.625,
+    "masteryi": 0.4166666666666667,
+    "azir": 0.9583333333333334,
+    "vex": 0.4166666666666667,
+    "reksai": 0.5416666666666666,
+    "riven": 0.5833333333333334,
+    "evelynn": 0.4166666666666667,
+    "seraphine": 0.9166666666666666,
+    "sett": 0.5,
+    "fiora": 0.20833333333333334,
+    "volibear": 0.25,
+    "kaisa": 0.375,
+    "ezreal": 0.7916666666666666,
+    "settkingpin": 0.5,
+    "ornn": 0.5833333333333334,
+    "nasus": 0.5833333333333334
+   },
+   "text": "Legend:\n1 Sett - The Boss\n\nChampion:\n1 Sett - Kingpin\n\nMain Deck:\n2 Rengar - Trophy Hunter\n2 Kayle, Justified\n3 Fiora - Victorious\n3 Irresistible Faefolk\n1 Nidalee - Cat Form\n2 Vi - Peacekeeper\n3 Trifarian Captain\n2 Ruin Runner\n3 First Mate\n3 Pit Rookie\n1 Kinkou Initiate\n3 Showstopper\n2 Rampage\n3 Call to Glory\n3 Punch First\n3 Pillaged Armory\n\nBattlefields:\n1 Monastery of Hirana\n1 Amateur Recital\n1 Valley of Idols\n\nRunes:\n6 Body Rune\n6 Order Rune"
+  }
+ ]
+}
