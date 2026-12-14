@@ -326,6 +326,12 @@
    "area": "Decks",
    "title": "Las Vegas Regional Championship decklists",
    "detail": "The Las Vegas RC (373 players) was won by ASC A Turtle with the mono-Chaos-rune Kennen (12-1-2), ahead of Sett (100T Collin K), Rek'Sai, Azir, Kennen, Nasus, Vex and Fiora. 17 legends' suggested decks now use their best-placing Vegas list (Top 8 lists where available, otherwise Day 2, then Day 1). Newly simulated: Vex, Cheerless (spell costs in combat), Shadow Fiend, Legion Marauder, Sprite Queen, Dunebreaker and Arena Bar. The final 373-player legend split is saved as the Vegas field."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "engine",
+   "title": "AI bins big units for reanimation; Zed, From the Shadows simulated",
+   "detail": "When a deck still holds The Harrowing, Soulgorger or Last Rites, the AI's discard and loot choices now discard the biggest unit it can't hard-cast soon (e.g. Baron Nashor) instead of the cheapest card. Zed, From the Shadows now discards 1 for a Shadow Clone token."
   }
  ]
 }

@@ -1862,7 +1862,7 @@ var RT = (function () {
     },
     loot: async function (G, pi, e, tg, ctx) {
       var p = G.players[pi]; if (!p.hand.length) return;
-      var w = p.hand.slice().sort(function (a, b) { return ((a.c.energy || 0) + (a.c.power || 0)) - ((b.c.energy || 0) + (b.c.power || 0)); })[0];
+      var w = reanimDiscard(G, pi, p.hand.slice().sort(function (a, b) { return ((a.c.energy || 0) + (a.c.power || 0)) - ((b.c.energy || 0) + (b.c.power || 0)); })[0]);
       G.cardsHint = p.hand; var k = await choose(G, pi, ctx.srcName || 'Discard', 'Discard a card, then draw 1:', p.hand.map(function (x) { return x.c.name; }), false, p.hand.indexOf(w));
       var x = p.hand.splice(k == null ? 0 : k, 1)[0]; p.trash.push(x); drawOne(G, pi); log(G, (ctx.srcName || 'Effect') + ': discard ' + x.c.name + ', draw 1.', pi);
     },
@@ -1937,6 +1937,14 @@ var RT = (function () {
     // Hextech Gauntlets: when the equipped unit conquers with 3+ excess damage, draw 1.
     excessDraw: async function (G, pi, e, tg, ctx) {
       if (G.excess && G.excess.turn === G.turnNo && G.excess.pi === pi && G.excess.n >= 3) { drawOne(G, pi); log(G, (ctx.srcName || 'Hextech Gauntlets') + ': 3+ excess damage, draw 1.', pi); }
+    },
+    // Zed, From the Shadows: you may discard 1 as an additional cost; if you did, play a 0 Might Shadow Clone token.
+    // (Simplified: the choice is made as I'm played.) The AI pays when it has another card to spare.
+    zedFts: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi]; if (!p.hand.length) return;
+      var k = await choose(G, pi, ctx.srcName || 'Zed', 'Discard 1 to play a Shadow Clone?', ['Discard 1: play a Shadow Clone', 'Don\'t'], false, p.hand.length >= 2 || reanimDiscard(G, pi, null) ? 0 : 1);
+      if (k !== 0) return;
+      await resolveEffects(G, pi, [{ op: 'discard', n: 1 }, { op: 'token', count: 1, ready: false, might: 0, name: 'Shadow Clone', kw: {}, here: false }], ctx);
     },
     // Death Mark: burn 3, then play a 0 Might Shadow Clone.
     deathMark: async function (G, pi, e, tg, ctx) { var n = burn(G, pi, 3); log(G, (ctx.srcName || 'Death Mark') + ': burn ' + n + '.', pi); },
@@ -2595,6 +2603,7 @@ var RT = (function () {
     curtaincall: { sim: 'all', effs: [{ op: 'curtainCall' }] },
     forecaster: { sim: 'all' },   // "Your Mechs have Vision": not simulated (minor)
     orbofregret: { sim: 'all', gearActs: [{ label: 'Exhaust: give a unit -1 Might this turn (minimum 1)', timing: 'reaction', effs: [{ op: 'mightMin1', n: 1, t: T('enemy') }] }] },
+    zedfromtheshadows: { sim: 'all', play: [{ op: 'zedFts' }] },
     deathmark: { sim: 'all', effs: [{ op: 'deathMark' }, { op: 'token', count: 1, ready: false, might: 0, name: 'Shadow Clone', kw: {}, here: false }] },
     katarinareckless: { sim: 'all', katarina: true },
     mischievousmarai: { sim: 'all', maraiDeal: true },
@@ -4309,7 +4318,7 @@ var RT = (function () {
         break;
       case 'discard':
         for (var d = 0; d < e.n && p.hand.length; d++) {
-          var worst = p.hand.slice().sort(function (a, b) { return (a.c.energy || 0) - (b.c.energy || 0); })[0];
+          var worst = reanimDiscard(G, pi, p.hand.slice().sort(function (a, b) { return (a.c.energy || 0) - (b.c.energy || 0); })[0]);
           G.cardsHint = p.hand; var di = await choose(G, pi, src, 'Choose a card to discard', p.hand.map(function (x) { return x.c.name; }), false, p.hand.indexOf(worst));
           if (di != null && p.hand[di]) worst = p.hand[di];
           p.hand.splice(p.hand.indexOf(worst), 1); p.trash.push(worst);
@@ -4320,6 +4329,18 @@ var RT = (function () {
       case 'score': addPoints(G, pi, e.n, src); break;
       default: if (OPS[e.op]) await OPS[e.op](G, pi, e, tg, ctx);
     }
+  }
+
+  // AI discard choice for reanimator decks: if you still have a card that plays a unit from the trash at full size
+  // (The Harrowing, Soulgorger, Last Rites), discard the biggest unit in hand that you can't hard-cast soon
+  // (e.g. Baron Nashor) instead of the cheapest card.
+  var REANIM_FULL = { theharrowing: 1, soulgorger: 1, lastrites: 1 };
+  function reanimDiscard(G, pi, base) {
+    var p = G.players[pi];
+    if (!p.hand.concat(p.deck).some(function (x) { return REANIM_FULL[norm(x.c.name)]; })) return base;
+    var big = p.hand.filter(function (x) { return x.c.type === 'Unit' && (x.c.energy || 0) >= 7 && (x.c.energy || 0) > p.runes.length + 1; });
+    if (!big.length) return base;
+    return big.sort(function (a, b) { return ((b.c.energy || 0) + (b.c.might || 0)) - ((a.c.energy || 0) + (a.c.might || 0)); })[0];
   }
 
   /* ---------------- playing cards ---------------- */
