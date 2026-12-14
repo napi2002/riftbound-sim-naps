@@ -1,0 +1,283 @@
+{
+ "commit": "ef6b0ed",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 6440,
+ "seconds": 770.694,
+ "results": [
+  {
+   "id": "viktor",
+   "start": {
+    "id": "viktor",
+    "name": "Viktor",
+    "legend": "Viktor - Herald of the Arcane",
+    "champion": "Viktor - Leader",
+    "runes": {
+     "Mind": 5,
+     "Order": 7
+    },
+    "bfs": [
+     "Vilemaw's Lair",
+     "Rockfall Path",
+     "Threshold of the Gray"
+    ],
+    "list": [
+     [
+      1,
+      "Viktor - Leader"
+     ],
+     [
+      3,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      1,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Dune Devourer"
+     ],
+     [
+      1,
+      "Chakram Dancer"
+     ],
+     [
+      3,
+      "Escaped Grayback"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      3,
+      "Honest Broker"
+     ],
+     [
+      1,
+      "Bellows Breath"
+     ],
+     [
+      1,
+      "Sacrifice"
+     ],
+     [
+      3,
+      "Temporal Breach"
+     ],
+     [
+      2,
+      "Deathgrip"
+     ],
+     [
+      2,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Hidden Blade"
+     ],
+     [
+      3,
+      "Wages of Pain"
+     ],
+     [
+      3,
+      "Shady Spectacles"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "viktor",
+    "name": "Viktor",
+    "legend": "Viktor - Herald of the Arcane",
+    "champion": "Viktor - Leader",
+    "runes": {
+     "Mind": 5,
+     "Order": 7
+    },
+    "bfs": [
+     "Vilemaw's Lair",
+     "Rockfall Path",
+     "Threshold of the Gray"
+    ],
+    "list": [
+     [
+      1,
+      "Viktor - Leader"
+     ],
+     [
+      3,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      1,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Dune Devourer"
+     ],
+     [
+      1,
+      "Chakram Dancer"
+     ],
+     [
+      3,
+      "Escaped Grayback"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      3,
+      "Honest Broker"
+     ],
+     [
+      1,
+      "Bellows Breath"
+     ],
+     [
+      1,
+      "Sacrifice"
+     ],
+     [
+      3,
+      "Temporal Breach"
+     ],
+     [
+      2,
+      "Deathgrip"
+     ],
+     [
+      2,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Hidden Blade"
+     ],
+     [
+      3,
+      "Wages of Pain"
+     ],
+     [
+      3,
+      "Shady Spectacles"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5233175248419151,
+   "best_score": 0.5233175248419151,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.625,
+    "pyke": 0.8333333333333334,
+    "viktor": 0.5,
+    "lux": 0.625,
+    "lillia": 0.7916666666666666,
+    "khazix": 0.625,
+    "draven": 0.4166666666666667,
+    "diana": 0.7083333333333334,
+    "kennenpack": 0.5833333333333334,
+    "kennenchaos": 0.375,
+    "leblanc": 0.6666666666666666,
+    "rengar": 0.3333333333333333,
+    "irelia": 0.5833333333333334,
+    "masteryi": 0.20833333333333334,
+    "azir": 0.7916666666666666,
+    "vex": 0.4583333333333333,
+    "reksai": 0.625,
+    "riven": 0.4583333333333333,
+    "evelynn": 0.5,
+    "seraphine": 0.7083333333333334,
+    "sett": 0.2916666666666667,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.2916666666666667,
+    "kaisa": 0.4583333333333333,
+    "ezreal": 0.8333333333333334,
+    "settkingpin": 0.5833333333333334,
+    "ornn": 0.375,
+    "nasus": 0.75
+   },
+   "text": "Legend:\n1 Viktor - Herald of the Arcane\n\nChampion:\n1 Viktor - Leader\n\nMain Deck:\n3 Mordekaiser - Dominating\n3 Rift Herald\n1 Thousand-Tailed Watcher\n3 The Empyrean\n1 Dune Devourer\n1 Chakram Dancer\n3 Escaped Grayback\n3 Plundering Poro\n3 Honest Broker\n1 Bellows Breath\n1 Sacrifice\n3 Temporal Breach\n2 Deathgrip\n2 Stupefy\n3 Hidden Blade\n3 Wages of Pain\n3 Shady Spectacles\n\nBattlefields:\n1 Vilemaw's Lair\n1 Rockfall Path\n1 Threshold of the Gray\n\nRunes:\n5 Mind Rune\n7 Order Rune"
+  }
+ ]
+}

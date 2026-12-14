@@ -1,0 +1,315 @@
+{
+ "commit": "ef6b0ed",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8008,
+ "seconds": 720.723,
+ "results": [
+  {
+   "id": "khazix",
+   "start": {
+    "id": "khazix",
+    "name": "Kha'Zix",
+    "legend": "Kha'Zix - Voidreaver",
+    "champion": "Kha'Zix - Mutating Horror",
+    "runes": {
+     "Body": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Packed Amphitheater",
+     "Sandswept Tomb"
+    ],
+    "list": [
+     [
+      1,
+      "Kha'Zix - Mutating Horror"
+     ],
+     [
+      1,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Irresistible Faefolk"
+     ],
+     [
+      3,
+      "Shadow Order Disciple"
+     ],
+     [
+      2,
+      "Traveling Merchant"
+     ],
+     [
+      2,
+      "Fizz - Trickster"
+     ],
+     [
+      1,
+      "Pyke - Returned"
+     ],
+     [
+      2,
+      "Reckless Innovator"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ],
+     [
+      2,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Zed, Without a Sound"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      1,
+      "Sabotage"
+     ],
+     [
+      1,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Void Assault"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      2,
+      "Up from the Deep"
+     ],
+     [
+      1,
+      "Onslaught"
+     ],
+     [
+      1,
+      "The Good Stuff"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "khazix",
+    "name": "Kha'Zix",
+    "legend": "Kha'Zix - Voidreaver",
+    "champion": "Kha'Zix - Mutating Horror",
+    "runes": {
+     "Body": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Packed Amphitheater",
+     "Sandswept Tomb"
+    ],
+    "list": [
+     [
+      1,
+      "Kha'Zix - Mutating Horror"
+     ],
+     [
+      1,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Irresistible Faefolk"
+     ],
+     [
+      3,
+      "Shadow Order Disciple"
+     ],
+     [
+      2,
+      "Traveling Merchant"
+     ],
+     [
+      2,
+      "Fizz - Trickster"
+     ],
+     [
+      1,
+      "Pyke - Returned"
+     ],
+     [
+      2,
+      "Reckless Innovator"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ],
+     [
+      2,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      2,
+      "Zed, Without a Sound"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      1,
+      "Sabotage"
+     ],
+     [
+      1,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Void Assault"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      2,
+      "Up from the Deep"
+     ],
+     [
+      1,
+      "Onslaught"
+     ],
+     [
+      1,
+      "The Good Stuff"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.45347786811201435,
+   "best_score": 0.45347786811201435,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.625,
+    "pyke": 0.5,
+    "viktor": 0.25,
+    "lux": 0.25,
+    "lillia": 0.6666666666666666,
+    "khazix": 0.5,
+    "draven": 0.4583333333333333,
+    "diana": 0.625,
+    "kennenpack": 0.6666666666666666,
+    "kennenchaos": 0.4583333333333333,
+    "leblanc": 0.125,
+    "rengar": 0.20833333333333334,
+    "irelia": 0.7916666666666666,
+    "masteryi": 0.2916666666666667,
+    "azir": 0.8333333333333334,
+    "vex": 0.4166666666666667,
+    "reksai": 0.2916666666666667,
+    "riven": 0.5,
+    "evelynn": 0.25,
+    "seraphine": 0.7916666666666666,
+    "sett": 0.125,
+    "fiora": 0.041666666666666664,
+    "volibear": 0.2916666666666667,
+    "kaisa": 0.25,
+    "ezreal": 0.5416666666666666,
+    "settkingpin": 0.2916666666666667,
+    "ornn": 0.375,
+    "nasus": 0.5416666666666666
+   },
+   "text": "Legend:\n1 Kha'Zix - Voidreaver\n\nChampion:\n1 Kha'Zix - Mutating Horror\n\nMain Deck:\n1 Evelynn - Entrancing\n3 Irresistible Faefolk\n3 Shadow Order Disciple\n2 Traveling Merchant\n2 Fizz - Trickster\n1 Pyke - Returned\n2 Reckless Innovator\n2 Vex - Apathetic\n2 Rengar - Trophy Hunter\n2 Zed, Without a Sound\n2 Gust\n3 Punch First\n1 Sabotage\n1 Ride The Wind\n1 Switcheroo\n3 Void Assault\n2 Rampage\n2 Star-Crossed\n2 Up from the Deep\n1 Onslaught\n1 The Good Stuff\n\nBattlefields:\n1 Forbidding Waste\n1 Packed Amphitheater\n1 Sandswept Tomb\n\nRunes:\n6 Body Rune\n6 Chaos Rune"
+  }
+ ]
+}

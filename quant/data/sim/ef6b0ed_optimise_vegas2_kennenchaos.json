@@ -1,0 +1,283 @@
+{
+ "commit": "ef6b0ed",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 16072,
+ "seconds": 1773.45,
+ "results": [
+  {
+   "id": "kennenchaos",
+   "start": {
+    "id": "kennenchaos",
+    "name": "Kennen (Keeper, mono-Chaos runes)",
+    "legend": "Heart of the Tempest",
+    "champion": "Kennen, Keeper of Balance",
+    "runes": {
+     "Chaos": 12
+    },
+    "bfs": [
+     "Zaun Warrens",
+     "Ruined Monastery",
+     "Minefield"
+    ],
+    "list": [
+     [
+      1,
+      "Kennen, Keeper of Balance"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      1,
+      "Bedeviling Stranger"
+     ],
+     [
+      3,
+      "Carrion Dredger"
+     ],
+     [
+      3,
+      "Hunting Dog"
+     ],
+     [
+      1,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Illaoi, Prophet of the Great Kraken"
+     ],
+     [
+      1,
+      "Soulgorger"
+     ],
+     [
+      3,
+      "Baron Nashor"
+     ],
+     [
+      1,
+      "Gust"
+     ],
+     [
+      3,
+      "Lightning Rush"
+     ],
+     [
+      2,
+      "Rebuke"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      2,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Up from the Deep"
+     ],
+     [
+      3,
+      "The Harrowing"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ]
+    ]
+   },
+   "best": {
+    "id": "kennenchaos",
+    "name": "Kennen (Keeper, mono-Chaos runes)",
+    "legend": "Heart of the Tempest",
+    "champion": "Kennen, Keeper of Balance",
+    "runes": {
+     "Chaos": 12
+    },
+    "bfs": [
+     "Zaun Warrens",
+     "Ruined Monastery",
+     "Minefield"
+    ],
+    "list": [
+     [
+      1,
+      "Kennen, Keeper of Balance"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      1,
+      "Bedeviling Stranger"
+     ],
+     [
+      3,
+      "Carrion Dredger"
+     ],
+     [
+      3,
+      "Hunting Dog"
+     ],
+     [
+      1,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Illaoi, Prophet of the Great Kraken"
+     ],
+     [
+      2,
+      "Soulgorger"
+     ],
+     [
+      3,
+      "Baron Nashor"
+     ],
+     [
+      1,
+      "Gust"
+     ],
+     [
+      3,
+      "Lightning Rush"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      2,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Up from the Deep"
+     ],
+     [
+      3,
+      "The Harrowing"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ],
+     [
+      1,
+      "Fiora - Victorious"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [
+    "-1 Rebuke, +1 Soulgorger (+15.0 ± 5.4)",
+    "-1 Rebuke, +1 Fiora - Victorious (+13.2 ± 5.1)"
+   ],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.6045618789521239,
+   "best_score": 0.6178297199638673,
+   "gain_se": 0.029352819858640102,
+   "vs": {
+    "kennen": 0.75,
+    "pyke": 0.7916666666666666,
+    "viktor": 0.5,
+    "lux": 0.7916666666666666,
+    "lillia": 0.9583333333333334,
+    "khazix": 0.625,
+    "draven": 0.4583333333333333,
+    "diana": 0.6666666666666666,
+    "kennenpack": 0.8333333333333334,
+    "kennenchaos": 0.4166666666666667,
+    "leblanc": 0.4166666666666667,
+    "rengar": 0.5833333333333334,
+    "irelia": 0.6666666666666666,
+    "masteryi": 0.25,
+    "azir": 0.875,
+    "vex": 0.5416666666666666,
+    "reksai": 0.5416666666666666,
+    "riven": 0.7083333333333334,
+    "evelynn": 0.4583333333333333,
+    "seraphine": 0.8333333333333334,
+    "sett": 0.5416666666666666,
+    "fiora": 0.4166666666666667,
+    "volibear": 0.4166666666666667,
+    "kaisa": 0.6666666666666666,
+    "ezreal": 0.7916666666666666,
+    "settkingpin": 0.5833333333333334,
+    "ornn": 0.5833333333333334,
+    "nasus": 0.6666666666666666
+   },
+   "text": "Legend:\n1 Heart of the Tempest\n\nChampion:\n1 Kennen, Keeper of Balance\n\nMain Deck:\n3 Traveling Merchant\n3 Tideturner\n1 Bedeviling Stranger\n3 Carrion Dredger\n3 Hunting Dog\n1 Vex - Apathetic\n3 Illaoi, Prophet of the Great Kraken\n2 Soulgorger\n3 Baron Nashor\n1 Fiora - Victorious\n1 Gust\n3 Lightning Rush\n2 Ride The Wind\n2 Switcheroo\n3 Up from the Deep\n3 The Harrowing\n2 Edge of Night\n\nBattlefields:\n1 Zaun Warrens\n1 Ruined Monastery\n1 Minefield\n\nRunes:\n12 Chaos Rune"
+  }
+ ]
+}

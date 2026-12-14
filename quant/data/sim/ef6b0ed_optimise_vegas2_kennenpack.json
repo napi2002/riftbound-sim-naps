@@ -1,0 +1,291 @@
+{
+ "commit": "ef6b0ed",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 1232.624,
+ "results": [
+  {
+   "id": "kennenpack",
+   "start": {
+    "id": "kennenpack",
+    "name": "Kennen (Pack)",
+    "legend": "Heart of the Tempest",
+    "champion": "Kennen, Storm of Shuriken",
+    "runes": {
+     "Chaos": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Ruined Monastery",
+     "Sigil of the Storm",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Kennen, Storm of Shuriken"
+     ],
+     [
+      2,
+      "Soaring Scout"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      2,
+      "Fizz - Trickster"
+     ],
+     [
+      2,
+      "Vanguard Captain"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      2,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      2,
+      "Baron Nashor"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      3,
+      "Lightning Rush"
+     ],
+     [
+      2,
+      "Sacrifice"
+     ],
+     [
+      2,
+      "Deathgrip"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      1,
+      "Star-Crossed"
+     ],
+     [
+      1,
+      "The Harrowing"
+     ],
+     [
+      3,
+      "Pack of Wonders"
+     ],
+     [
+      3,
+      "Treasure Trove"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "kennenpack",
+    "name": "Kennen (Pack)",
+    "legend": "Heart of the Tempest",
+    "champion": "Kennen, Storm of Shuriken",
+    "runes": {
+     "Chaos": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Ruined Monastery",
+     "Sigil of the Storm",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Kennen, Storm of Shuriken"
+     ],
+     [
+      2,
+      "Soaring Scout"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      2,
+      "Fizz - Trickster"
+     ],
+     [
+      2,
+      "Vanguard Captain"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      2,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      2,
+      "Baron Nashor"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      3,
+      "Lightning Rush"
+     ],
+     [
+      2,
+      "Sacrifice"
+     ],
+     [
+      2,
+      "Deathgrip"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      1,
+      "Star-Crossed"
+     ],
+     [
+      1,
+      "The Harrowing"
+     ],
+     [
+      3,
+      "Pack of Wonders"
+     ],
+     [
+      3,
+      "Treasure Trove"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.30312782294489643,
+   "best_score": 0.30312782294489643,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.4583333333333333,
+    "pyke": 0.4166666666666667,
+    "viktor": 0.20833333333333334,
+    "lux": 0.5416666666666666,
+    "lillia": 0.5833333333333334,
+    "khazix": 0.20833333333333334,
+    "draven": 0.08333333333333333,
+    "diana": 0.2916666666666667,
+    "kennenpack": 0.5,
+    "kennenchaos": 0.2916666666666667,
+    "leblanc": 0.25,
+    "rengar": 0.08333333333333333,
+    "irelia": 0.375,
+    "masteryi": 0.08333333333333333,
+    "azir": 0.6666666666666666,
+    "vex": 0.20833333333333334,
+    "reksai": 0.16666666666666666,
+    "riven": 0.4583333333333333,
+    "evelynn": 0.20833333333333334,
+    "seraphine": 0.5,
+    "sett": 0.125,
+    "fiora": 0.125,
+    "volibear": 0.08333333333333333,
+    "kaisa": 0.2916666666666667,
+    "ezreal": 0.4583333333333333,
+    "settkingpin": 0.16666666666666666,
+    "ornn": 0.20833333333333334,
+    "nasus": 0.4166666666666667
+   },
+   "text": "Legend:\n1 Heart of the Tempest\n\nChampion:\n1 Kennen, Storm of Shuriken\n\nMain Deck:\n2 Soaring Scout\n3 Tideturner\n3 Trifarian Captain\n2 Fizz - Trickster\n2 Vanguard Captain\n3 Rift Herald\n2 Mordekaiser - Dominating\n2 Baron Nashor\n2 Gust\n3 Lightning Rush\n2 Sacrifice\n2 Deathgrip\n2 Ride The Wind\n1 Switcheroo\n1 Star-Crossed\n1 The Harrowing\n3 Pack of Wonders\n3 Treasure Trove\n\nBattlefields:\n1 Ruined Monastery\n1 Sigil of the Storm\n1 Zaun Warrens\n\nRunes:\n7 Chaos Rune\n5 Order Rune"
+  }
+ ]
+}
