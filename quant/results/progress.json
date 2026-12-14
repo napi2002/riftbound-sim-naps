@@ -344,6 +344,12 @@
    "area": "decks",
    "title": "Lucian and Jax added",
    "detail": "Both legends were played at the Las Vegas RC (Lucian 2 players, Jax 1) but no list was published, so the decks use their best recent legal lists on riftwatch.gg: Lucian from Lucca Showdown 3rd (KRISMAS), Jax from the Los Angeles Regional Qualifier (T1WIN, 162nd; the better-placed Jax lists run banned cards). New scripts: Lucian, Purifier (equipped units get Assault 1 per Equipment), Jax, Grandmaster at Arms (1 energy, exhaust: attach a detached Equipment; the move-an-attached-Equipment ability is not simulated), Lucian, Merciless (ready on the first conquer each turn), Jax, Unmatched (Equipment in hand gets Quick-Draw while he is on the board), Counter Strike (prevent the next damage this turn, simplified to all damage that turn; draw 1) and Blighted Battleaxe (+4; falls off and deals 4 at end of turn if its unit didn't conquer). Smoke test, 48 games each vs 12 top decks: Lucian 48%, Jax 29%, no errors. Both join the tier list at its next rerun."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "tier list",
+   "title": "Tier list re-run with Jinx Baron, Lucian and Jax; Vegas re-optimisation finished",
+   "detail": "Full 46-deck round robin (20 pairs per matchup) on the current engine, adjusted against real post-ban results. New decks: Jinx Baron 57.2% raw / 51.4% adjusted (B), Lucian 64.9% raw / capped at 53.0% (B, no real data yet), Jax 41.3% raw / capped 53.0% (model 53.3%). Vegas re-optimisation finished for all 43 legends: no swap beat the tournament list by more than its noise, so the event lists stand. Lucian (2) and Jax (1) added to the Vegas field weights."
   }
  ]
 }

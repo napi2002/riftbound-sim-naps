@@ -1,0 +1,278 @@
+{
+ "commit": "80863d5",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "lucian": 0,
+  "jax": 0,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 693.524,
+ "results": [
+  {
+   "id": "orianna",
+   "start": {
+    "id": "orianna",
+    "name": "Orianna",
+    "legend": "Orianna - Lady of Clockwork",
+    "champion": "Orianna - Exquisite",
+    "runes": {
+     "Calm": 7,
+     "Mind": 5
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Ornn's Forge",
+     "Veiled Temple"
+    ],
+    "list": [
+     [
+      1,
+      "Orianna - Exquisite"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      2,
+      "Irelia - Fervent"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      2,
+      "Bellows Breath"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Battle Preparations"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      1,
+      "Not So Fast"
+     ],
+     [
+      1,
+      "Back Off"
+     ],
+     [
+      3,
+      "Consult the Past"
+     ],
+     [
+      2,
+      "Cloth Armor"
+     ],
+     [
+      3,
+      "Brutalizer"
+     ],
+     [
+      3,
+      "Frigid Jewel"
+     ],
+     [
+      3,
+      "The Ball"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "orianna",
+    "name": "Orianna",
+    "legend": "Orianna - Lady of Clockwork",
+    "champion": "Orianna - Exquisite",
+    "runes": {
+     "Calm": 7,
+     "Mind": 5
+    },
+    "bfs": [
+     "Abandoned Hall",
+     "Ornn's Forge",
+     "Veiled Temple"
+    ],
+    "list": [
+     [
+      1,
+      "Orianna - Exquisite"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      2,
+      "Irelia - Fervent"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      2,
+      "Bellows Breath"
+     ],
+     [
+      2,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Battle Preparations"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      1,
+      "Not So Fast"
+     ],
+     [
+      1,
+      "Back Off"
+     ],
+     [
+      3,
+      "Consult the Past"
+     ],
+     [
+      2,
+      "Cloth Armor"
+     ],
+     [
+      3,
+      "Brutalizer"
+     ],
+     [
+      3,
+      "Frigid Jewel"
+     ],
+     [
+      3,
+      "The Ball"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.2752371273712739,
+   "best_score": 0.2752371273712739,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.5416666666666666,
+    "pyke": 0.5416666666666666,
+    "viktor": 0.20833333333333334,
+    "lux": 0.125,
+    "lillia": 0.625,
+    "khazix": 0.25,
+    "draven": 0.125,
+    "diana": 0.375,
+    "kennenpack": 0.4583333333333333,
+    "kennenchaos": 0.2916666666666667,
+    "leblanc": 0.25,
+    "rengar": 0.08333333333333333,
+    "irelia": 0.20833333333333334,
+    "masteryi": 0.125,
+    "azir": 0.5416666666666666,
+    "vex": 0.25,
+    "reksai": 0.3333333333333333,
+    "riven": 0.16666666666666666,
+    "evelynn": 0.08333333333333333,
+    "seraphine": 0.5833333333333334,
+    "sett": 0.125,
+    "fiora": 0.041666666666666664,
+    "volibear": 0.08333333333333333,
+    "kaisa": 0.08333333333333333,
+    "ezreal": 0.375,
+    "settkingpin": 0.16666666666666666,
+    "ornn": 0.20833333333333334,
+    "nasus": 0.4166666666666667
+   },
+   "text": "Legend:\n1 Orianna - Lady of Clockwork\n\nChampion:\n1 Orianna - Exquisite\n\nMain Deck:\n3 Ravenbloom Student\n2 Irelia - Fervent\n2 Thousand-Tailed Watcher\n2 Bellows Breath\n2 Charm\n3 Defy\n3 Stupefy\n3 Battle Preparations\n3 Discipline\n1 Not So Fast\n1 Back Off\n3 Consult the Past\n2 Cloth Armor\n3 Brutalizer\n3 Frigid Jewel\n3 The Ball\n\nBattlefields:\n1 Abandoned Hall\n1 Ornn's Forge\n1 Veiled Temple\n\nRunes:\n7 Calm Rune\n5 Mind Rune"
+  }
+ ]
+}

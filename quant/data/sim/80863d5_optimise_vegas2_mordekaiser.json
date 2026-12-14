@@ -1,0 +1,323 @@
+{
+ "commit": "80863d5",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "lucian": 0,
+  "jax": 0,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 16464,
+ "seconds": 1328.329,
+ "results": [
+  {
+   "id": "mordekaiser",
+   "start": {
+    "id": "mordekaiser",
+    "name": "Mordekaiser",
+    "legend": "Mordekaiser - Iron Revenant",
+    "champion": "Mordekaiser - Dominating",
+    "runes": {
+     "Fury": 6,
+     "Order": 6
+    },
+    "bfs": [
+     "Minefield",
+     "Ruined Monastery",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Honest Broker"
+     ],
+     [
+      2,
+      "Meticulous Restorationist"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      2,
+      "Rek'Sai - Breacher"
+     ],
+     [
+      1,
+      "Shen - Kinkou"
+     ],
+     [
+      1,
+      "Undying Legion"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      2,
+      "Rengar - Unseen"
+     ],
+     [
+      2,
+      "Vi - Peacekeeper"
+     ],
+     [
+      1,
+      "Antagonistic Apparatus"
+     ],
+     [
+      2,
+      "Ferrous Forerunner"
+     ],
+     [
+      2,
+      "Jarvan IV - Royal Heir"
+     ],
+     [
+      2,
+      "Harnessed Dragon"
+     ],
+     [
+      2,
+      "Rift Herald"
+     ],
+     [
+      2,
+      "Sacrifice"
+     ],
+     [
+      1,
+      "Deathgrip"
+     ],
+     [
+      1,
+      "Forbidden Technique"
+     ],
+     [
+      3,
+      "Realm of Death"
+     ],
+     [
+      1,
+      "Divining Shells"
+     ],
+     [
+      2,
+      "Long Sword"
+     ],
+     [
+      1,
+      "Shady Spectacles"
+     ]
+    ]
+   },
+   "best": {
+    "id": "mordekaiser",
+    "name": "Mordekaiser",
+    "legend": "Mordekaiser - Iron Revenant",
+    "champion": "Mordekaiser - Dominating",
+    "runes": {
+     "Fury": 6,
+     "Order": 6
+    },
+    "bfs": [
+     "Minefield",
+     "Ruined Monastery",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Honest Broker"
+     ],
+     [
+      2,
+      "Meticulous Restorationist"
+     ],
+     [
+      2,
+      "Trifarian Captain"
+     ],
+     [
+      2,
+      "Rek'Sai - Breacher"
+     ],
+     [
+      1,
+      "Shen - Kinkou"
+     ],
+     [
+      1,
+      "Undying Legion"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      2,
+      "Rengar - Unseen"
+     ],
+     [
+      2,
+      "Vi - Peacekeeper"
+     ],
+     [
+      1,
+      "Antagonistic Apparatus"
+     ],
+     [
+      2,
+      "Ferrous Forerunner"
+     ],
+     [
+      2,
+      "Jarvan IV - Royal Heir"
+     ],
+     [
+      2,
+      "Harnessed Dragon"
+     ],
+     [
+      2,
+      "Rift Herald"
+     ],
+     [
+      2,
+      "Sacrifice"
+     ],
+     [
+      1,
+      "Deathgrip"
+     ],
+     [
+      1,
+      "Forbidden Technique"
+     ],
+     [
+      3,
+      "Realm of Death"
+     ],
+     [
+      1,
+      "Divining Shells"
+     ],
+     [
+      2,
+      "Long Sword"
+     ],
+     [
+      1,
+      "Shady Spectacles"
+     ],
+     [
+      1,
+      "Lacerate"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [
+    "-1 Trifarian Captain, +1 Lacerate (+10.2 ± 4.6)"
+   ],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5540876242095756,
+   "best_score": 0.5298667570009038,
+   "gain_se": 0.028949068658274287,
+   "vs": {
+    "kennen": 0.7083333333333334,
+    "pyke": 0.875,
+    "viktor": 0.4166666666666667,
+    "lux": 0.875,
+    "lillia": 0.8333333333333334,
+    "khazix": 0.5416666666666666,
+    "draven": 0.4166666666666667,
+    "diana": 0.7916666666666666,
+    "kennenpack": 0.8333333333333334,
+    "kennenchaos": 0.375,
+    "leblanc": 0.5416666666666666,
+    "rengar": 0.08333333333333333,
+    "irelia": 0.625,
+    "masteryi": 0.20833333333333334,
+    "azir": 0.9583333333333334,
+    "vex": 0.4166666666666667,
+    "reksai": 0.4166666666666667,
+    "riven": 0.5,
+    "evelynn": 0.5,
+    "seraphine": 0.8333333333333334,
+    "sett": 0.4166666666666667,
+    "fiora": 0.2916666666666667,
+    "volibear": 0.3333333333333333,
+    "kaisa": 0.4583333333333333,
+    "ezreal": 0.9583333333333334,
+    "settkingpin": 0.5416666666666666,
+    "ornn": 0.2916666666666667,
+    "nasus": 0.625
+   },
+   "text": "Legend:\n1 Mordekaiser - Iron Revenant\n\nChampion:\n1 Mordekaiser - Dominating\n\nMain Deck:\n3 Honest Broker\n2 Meticulous Restorationist\n2 Trifarian Captain\n2 Rek'Sai - Breacher\n1 Shen - Kinkou\n1 Undying Legion\n3 Kai'Sa - Survivor\n2 Rengar - Unseen\n2 Vi - Peacekeeper\n1 Antagonistic Apparatus\n2 Ferrous Forerunner\n2 Jarvan IV - Royal Heir\n2 Harnessed Dragon\n2 Rift Herald\n2 Sacrifice\n1 Deathgrip\n1 Forbidden Technique\n3 Realm of Death\n1 Lacerate\n1 Divining Shells\n2 Long Sword\n1 Shady Spectacles\n\nBattlefields:\n1 Minefield\n1 Ruined Monastery\n1 Zaun Warrens\n\nRunes:\n6 Fury Rune\n6 Order Rune"
+  }
+ ]
+}
