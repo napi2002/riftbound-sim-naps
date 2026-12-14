@@ -1,0 +1,291 @@
+{
+ "commit": "383d88b",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8680,
+ "seconds": 934.011,
+ "results": [
+  {
+   "id": "diana",
+   "start": {
+    "id": "diana",
+    "name": "Diana",
+    "legend": "Diana - Scorn of the Moon",
+    "champion": "Diana - Lunari",
+    "runes": {
+     "Mind": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Zaun Warrens",
+     "Ruined Monastery",
+     "Frozen Fortress"
+    ],
+    "list": [
+     [
+      1,
+      "Diana - Lunari"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      1,
+      "Lecturing Yordle"
+     ],
+     [
+      1,
+      "Fizz - Trickster"
+     ],
+     [
+      3,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Vex - Cheerless"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      2,
+      "Bellows Breath"
+     ],
+     [
+      2,
+      "Smoke Screen"
+     ],
+     [
+      2,
+      "Flash"
+     ],
+     [
+      2,
+      "Hard Bargain"
+     ],
+     [
+      2,
+      "Temporal Breach"
+     ],
+     [
+      2,
+      "Eclipse"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Moonfall"
+     ],
+     [
+      1,
+      "An Offer You Can't Refuse"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "diana",
+    "name": "Diana",
+    "legend": "Diana - Scorn of the Moon",
+    "champion": "Diana - Lunari",
+    "runes": {
+     "Mind": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Zaun Warrens",
+     "Ruined Monastery",
+     "Frozen Fortress"
+    ],
+    "list": [
+     [
+      1,
+      "Diana - Lunari"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      1,
+      "Lecturing Yordle"
+     ],
+     [
+      1,
+      "Fizz - Trickster"
+     ],
+     [
+      3,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Vex - Cheerless"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      2,
+      "Gust"
+     ],
+     [
+      2,
+      "Bellows Breath"
+     ],
+     [
+      2,
+      "Smoke Screen"
+     ],
+     [
+      2,
+      "Flash"
+     ],
+     [
+      2,
+      "Hard Bargain"
+     ],
+     [
+      2,
+      "Temporal Breach"
+     ],
+     [
+      2,
+      "Eclipse"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      3,
+      "Moonfall"
+     ],
+     [
+      1,
+      "An Offer You Can't Refuse"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.4207317073170732,
+   "best_score": 0.4207317073170732,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.6666666666666666,
+    "pyke": 0.375,
+    "viktor": 0.4166666666666667,
+    "lux": 0.25,
+    "lillia": 0.8333333333333334,
+    "khazix": 0.3333333333333333,
+    "draven": 0.375,
+    "diana": 0.5,
+    "kennenpack": 0.5833333333333334,
+    "kennenchaos": 0.2916666666666667,
+    "leblanc": 0.2916666666666667,
+    "rengar": 0.20833333333333334,
+    "irelia": 0.6666666666666666,
+    "masteryi": 0.25,
+    "azir": 0.875,
+    "vex": 0.25,
+    "reksai": 0.25,
+    "riven": 0.5,
+    "evelynn": 0.3333333333333333,
+    "seraphine": 0.75,
+    "sett": 0.25,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.08333333333333333,
+    "kaisa": 0.25,
+    "ezreal": 0.5833333333333334,
+    "settkingpin": 0.4166666666666667,
+    "ornn": 0.4166666666666667,
+    "nasus": 0.4583333333333333
+   },
+   "text": "Legend:\n1 Diana - Scorn of the Moon\n\nChampion:\n1 Diana - Lunari\n\nMain Deck:\n3 Ravenbloom Student\n1 Lecturing Yordle\n1 Fizz - Trickster\n3 Vex - Apathetic\n3 Vex - Cheerless\n2 Thousand-Tailed Watcher\n3 The Empyrean\n3 Stupefy\n2 Gust\n2 Bellows Breath\n2 Smoke Screen\n2 Flash\n2 Hard Bargain\n2 Temporal Breach\n2 Eclipse\n2 Star-Crossed\n3 Moonfall\n1 An Offer You Can't Refuse\n\nBattlefields:\n1 Zaun Warrens\n1 Ruined Monastery\n1 Frozen Fortress\n\nRunes:\n6 Mind Rune\n6 Chaos Rune"
+  }
+ ]
+}

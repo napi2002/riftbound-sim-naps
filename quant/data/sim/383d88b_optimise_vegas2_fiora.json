@@ -1,0 +1,283 @@
+{
+ "commit": "383d88b",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 762.493,
+ "results": [
+  {
+   "id": "fiora",
+   "start": {
+    "id": "fiora",
+    "name": "Fiora",
+    "legend": "Fiora - Grand Duelist",
+    "champion": "Fiora - Victorious",
+    "runes": {
+     "Body": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Forgotten Monument",
+     "Sunken Temple",
+     "Sandswept Tomb"
+    ],
+    "list": [
+     [
+      1,
+      "Fiora - Victorious"
+     ],
+     [
+      3,
+      "Pit Rookie"
+     ],
+     [
+      1,
+      "Portable Portal"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      1,
+      "First Mate"
+     ],
+     [
+      3,
+      "Kinkou Initiate"
+     ],
+     [
+      3,
+      "Kayle, Justified"
+     ],
+     [
+      1,
+      "Poppy - Paragon"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      2,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Elder Dragon"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      3,
+      "Sacrifice"
+     ],
+     [
+      3,
+      "Riposte"
+     ],
+     [
+      1,
+      "Ki Barrier"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      3,
+      "Shepherd's Heirloom"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "fiora",
+    "name": "Fiora",
+    "legend": "Fiora - Grand Duelist",
+    "champion": "Fiora - Victorious",
+    "runes": {
+     "Body": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Forgotten Monument",
+     "Sunken Temple",
+     "Sandswept Tomb"
+    ],
+    "list": [
+     [
+      1,
+      "Fiora - Victorious"
+     ],
+     [
+      3,
+      "Pit Rookie"
+     ],
+     [
+      1,
+      "Portable Portal"
+     ],
+     [
+      3,
+      "Trifarian Captain"
+     ],
+     [
+      1,
+      "First Mate"
+     ],
+     [
+      3,
+      "Kinkou Initiate"
+     ],
+     [
+      3,
+      "Kayle, Justified"
+     ],
+     [
+      1,
+      "Poppy - Paragon"
+     ],
+     [
+      1,
+      "Rengar - Trophy Hunter"
+     ],
+     [
+      3,
+      "Rift Herald"
+     ],
+     [
+      2,
+      "Mordekaiser - Dominating"
+     ],
+     [
+      3,
+      "Elder Dragon"
+     ],
+     [
+      3,
+      "Punch First"
+     ],
+     [
+      3,
+      "Sacrifice"
+     ],
+     [
+      3,
+      "Riposte"
+     ],
+     [
+      1,
+      "Ki Barrier"
+     ],
+     [
+      2,
+      "Rampage"
+     ],
+     [
+      3,
+      "Shepherd's Heirloom"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.7648486901535646,
+   "best_score": 0.7648486901535646,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.8333333333333334,
+    "pyke": 0.9166666666666666,
+    "viktor": 0.7083333333333334,
+    "lux": 0.5416666666666666,
+    "lillia": 1,
+    "khazix": 0.9166666666666666,
+    "draven": 0.8333333333333334,
+    "diana": 0.875,
+    "kennenpack": 0.9583333333333334,
+    "kennenchaos": 0.7083333333333334,
+    "leblanc": 0.75,
+    "rengar": 0.7916666666666666,
+    "irelia": 0.8333333333333334,
+    "masteryi": 0.5833333333333334,
+    "azir": 1,
+    "vex": 0.75,
+    "reksai": 0.75,
+    "riven": 0.875,
+    "evelynn": 0.5,
+    "seraphine": 0.9166666666666666,
+    "sett": 0.625,
+    "fiora": 0.5,
+    "volibear": 0.7916666666666666,
+    "kaisa": 0.625,
+    "ezreal": 0.9166666666666666,
+    "settkingpin": 0.5,
+    "ornn": 0.7083333333333334,
+    "nasus": 0.8333333333333334
+   },
+   "text": "Legend:\n1 Fiora - Grand Duelist\n\nChampion:\n1 Fiora - Victorious\n\nMain Deck:\n3 Pit Rookie\n3 Trifarian Captain\n1 First Mate\n3 Kinkou Initiate\n3 Kayle, Justified\n1 Poppy - Paragon\n1 Rengar - Trophy Hunter\n3 Rift Herald\n2 Mordekaiser - Dominating\n3 Elder Dragon\n3 Punch First\n3 Sacrifice\n3 Riposte\n1 Ki Barrier\n2 Rampage\n1 Portable Portal\n3 Shepherd's Heirloom\n\nBattlefields:\n1 Forgotten Monument\n1 Sunken Temple\n1 Sandswept Tomb\n\nRunes:\n7 Body Rune\n5 Order Rune"
+  }
+ ]
+}

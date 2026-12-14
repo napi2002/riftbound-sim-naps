@@ -1,0 +1,267 @@
+{
+ "commit": "383d88b",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8680,
+ "seconds": 830.452,
+ "results": [
+  {
+   "id": "nasus",
+   "start": {
+    "id": "nasus",
+    "name": "Nasus",
+    "legend": "Nasus - Curator of the Sands",
+    "champion": "Nasus, Ascended",
+    "runes": {
+     "Calm": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Sigil of the Storm",
+     "Rockfall Path",
+     "Frozen Fortress"
+    ],
+    "list": [
+     [
+      1,
+      "Nasus, Ascended"
+     ],
+     [
+      3,
+      "Steel Paws"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Lonely Poro"
+     ],
+     [
+      1,
+      "Tomb-Raider Barbara"
+     ],
+     [
+      3,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Life from Stone"
+     ],
+     [
+      3,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Temporal Breach"
+     ],
+     [
+      3,
+      "Find Your Center"
+     ],
+     [
+      1,
+      "Time Warp"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "nasus",
+    "name": "Nasus",
+    "legend": "Nasus - Curator of the Sands",
+    "champion": "Nasus, Ascended",
+    "runes": {
+     "Calm": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Sigil of the Storm",
+     "Rockfall Path",
+     "Frozen Fortress"
+    ],
+    "list": [
+     [
+      1,
+      "Nasus, Ascended"
+     ],
+     [
+      3,
+      "Steel Paws"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Lonely Poro"
+     ],
+     [
+      1,
+      "Tomb-Raider Barbara"
+     ],
+     [
+      3,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      3,
+      "The Empyrean"
+     ],
+     [
+      1,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Life from Stone"
+     ],
+     [
+      3,
+      "Bellows Breath"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Temporal Breach"
+     ],
+     [
+      3,
+      "Find Your Center"
+     ],
+     [
+      1,
+      "Time Warp"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.3573283649503167,
+   "best_score": 0.3573283649503167,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.5833333333333334,
+    "pyke": 0.625,
+    "viktor": 0.25,
+    "lux": 0.375,
+    "lillia": 0.625,
+    "khazix": 0.375,
+    "draven": 0.16666666666666666,
+    "diana": 0.4166666666666667,
+    "kennenpack": 0.375,
+    "kennenchaos": 0.375,
+    "leblanc": 0.25,
+    "rengar": 0.16666666666666666,
+    "irelia": 0.375,
+    "masteryi": 0.20833333333333334,
+    "azir": 0.7083333333333334,
+    "vex": 0.20833333333333334,
+    "reksai": 0.2916666666666667,
+    "riven": 0.25,
+    "evelynn": 0.375,
+    "seraphine": 0.4583333333333333,
+    "sett": 0.3333333333333333,
+    "fiora": 0.16666666666666666,
+    "volibear": 0.125,
+    "kaisa": 0.375,
+    "ezreal": 0.5416666666666666,
+    "settkingpin": 0.375,
+    "ornn": 0.16666666666666666,
+    "nasus": 0.5
+   },
+   "text": "Legend:\n1 Nasus - Curator of the Sands\n\nChampion:\n1 Nasus, Ascended\n\nMain Deck:\n3 Steel Paws\n3 Ravenbloom Student\n3 Lonely Poro\n1 Tomb-Raider Barbara\n3 Thousand-Tailed Watcher\n3 The Empyrean\n1 Charm\n3 Defy\n3 Stupefy\n3 Life from Stone\n3 Bellows Breath\n3 Discipline\n3 Temporal Breach\n3 Find Your Center\n1 Time Warp\n\nBattlefields:\n1 Sigil of the Storm\n1 Rockfall Path\n1 Frozen Fortress\n\nRunes:\n5 Calm Rune\n7 Mind Rune"
+  }
+ ]
+}

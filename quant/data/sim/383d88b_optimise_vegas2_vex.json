@@ -1,0 +1,299 @@
+{
+ "commit": "383d88b",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 827.415,
+ "results": [
+  {
+   "id": "vex",
+   "start": {
+    "id": "vex",
+    "name": "Vex",
+    "legend": "Vex - Gloomist",
+    "champion": "Vex - Apathetic",
+    "runes": {
+     "Calm": 5,
+     "Chaos": 7
+    },
+    "bfs": [
+     "Startipped Peak",
+     "Bandle Scouts' Academy",
+     "Hunters' Circle"
+    ],
+    "list": [
+     [
+      1,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Steel Paws"
+     ],
+     [
+      3,
+      "Bedeviling Stranger"
+     ],
+     [
+      2,
+      "Scuttle Crab"
+     ],
+     [
+      2,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Orianna - Exquisite"
+     ],
+     [
+      3,
+      "Tornado Warrior"
+     ],
+     [
+      1,
+      "Kharox"
+     ],
+     [
+      3,
+      "Astral Heron"
+     ],
+     [
+      1,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      1,
+      "Gust"
+     ],
+     [
+      2,
+      "Discipline"
+     ],
+     [
+      1,
+      "Rebuke"
+     ],
+     [
+      2,
+      "Switcheroo"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      1,
+      "Guardian Angel"
+     ],
+     [
+      1,
+      "The Good Stuff"
+     ],
+     [
+      3,
+      "Boots of Swiftness"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "vex",
+    "name": "Vex",
+    "legend": "Vex - Gloomist",
+    "champion": "Vex - Apathetic",
+    "runes": {
+     "Calm": 5,
+     "Chaos": 7
+    },
+    "bfs": [
+     "Startipped Peak",
+     "Bandle Scouts' Academy",
+     "Hunters' Circle"
+    ],
+    "list": [
+     [
+      1,
+      "Vex - Apathetic"
+     ],
+     [
+      3,
+      "Steel Paws"
+     ],
+     [
+      3,
+      "Bedeviling Stranger"
+     ],
+     [
+      2,
+      "Scuttle Crab"
+     ],
+     [
+      2,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Orianna - Exquisite"
+     ],
+     [
+      3,
+      "Tornado Warrior"
+     ],
+     [
+      1,
+      "Kharox"
+     ],
+     [
+      3,
+      "Astral Heron"
+     ],
+     [
+      1,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      1,
+      "Gust"
+     ],
+     [
+      2,
+      "Discipline"
+     ],
+     [
+      1,
+      "Rebuke"
+     ],
+     [
+      2,
+      "Switcheroo"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      1,
+      "Guardian Angel"
+     ],
+     [
+      1,
+      "The Good Stuff"
+     ],
+     [
+      3,
+      "Boots of Swiftness"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5553861788617893,
+   "best_score": 0.5553861788617893,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.625,
+    "pyke": 0.6666666666666666,
+    "viktor": 0.4583333333333333,
+    "lux": 0.4583333333333333,
+    "lillia": 0.9583333333333334,
+    "khazix": 0.5833333333333334,
+    "draven": 0.20833333333333334,
+    "diana": 0.75,
+    "kennenpack": 0.75,
+    "kennenchaos": 0.4166666666666667,
+    "leblanc": 0.4583333333333333,
+    "rengar": 0.3333333333333333,
+    "irelia": 0.5,
+    "masteryi": 0.25,
+    "azir": 1,
+    "vex": 0.5,
+    "reksai": 0.4583333333333333,
+    "riven": 0.625,
+    "evelynn": 0.25,
+    "seraphine": 0.7916666666666666,
+    "sett": 0.375,
+    "fiora": 0.16666666666666666,
+    "volibear": 0.375,
+    "kaisa": 0.375,
+    "ezreal": 0.8333333333333334,
+    "settkingpin": 0.5833333333333334,
+    "ornn": 0.5416666666666666,
+    "nasus": 0.7916666666666666
+   },
+   "text": "Legend:\n1 Vex - Gloomist\n\nChampion:\n1 Vex - Apathetic\n\nMain Deck:\n3 Steel Paws\n3 Bedeviling Stranger\n2 Scuttle Crab\n2 Evelynn - Entrancing\n3 Orianna - Exquisite\n3 Tornado Warrior\n1 Kharox\n3 Astral Heron\n1 Charm\n3 Defy\n1 Gust\n2 Discipline\n1 Rebuke\n2 Switcheroo\n2 Star-Crossed\n1 Guardian Angel\n1 The Good Stuff\n3 Boots of Swiftness\n2 Edge of Night\n\nBattlefields:\n1 Startipped Peak\n1 Bandle Scouts' Academy\n1 Hunters' Circle\n\nRunes:\n5 Calm Rune\n7 Chaos Rune"
+  }
+ ]
+}
