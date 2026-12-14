@@ -626,6 +626,12 @@ var RT = (function () {
     { id: "kennenpack", name: "Kennen (Pack)", label: "Manila Showdown 3rd · post-ban", legend: "Heart of the Tempest", champion: "Kennen - Storm of Shuriken", runes: { Chaos: 7, Order: 5 },
       bfs: ["Ruined Monastery", "Sigil of the Storm", "Zaun Warrens"],
       list: L("1 Kennen - Storm of Shuriken; 2 Soaring Scout; 3 Tideturner; 3 Trifarian Captain; 2 Fizz - Trickster; 2 Vanguard Captain; 3 Rift Herald; 2 Mordekaiser - Dominating; 2 Baron Nashor; 2 Gust; 3 Lightning Rush; 2 Sacrifice; 2 Deathgrip; 2 Ride the Wind; 1 Switcheroo; 1 Star-Crossed; 1 The Harrowing; 3 Pack of Wonders; 3 Treasure Trove") },
+    { id: "lucian", name: "Lucian", label: "Lucca Showdown 3rd · KRISMAS", legend: "Lucian, Purifier", champion: "Lucian, Merciless", runes: { Body: 6, Fury: 6 },
+      bfs: ["Forbidding Waste", "Forge of the Fluft", "Windswept Hillock"],
+      list: L("1 Lucian, Merciless; 3 Irresistible Faefolk; 1 Legion Marauder; 3 Pit Rookie; 3 First Mate; 3 Kinkou Initiate; 2 Undying Legion; 3 Kai'Sa, Survivor; 3 Noxus Hopeful; 2 Ferrous Forerunner; 3 Doran's Blade; 3 Long Sword; 2 Blighted Battleaxe; 3 Punch First; 2 Sabotage; 3 Falling Star") },
+    { id: "jax", name: "Jax", label: "Los Angeles RQ 162nd · T1WIN", legend: "Jax, Grandmaster at Arms", champion: "Jax, Unmatched", runes: { Body: 6, Calm: 6 },
+      bfs: ["Forbidding Waste", "Ornn's Forge", "Sunken Temple"],
+      list: L("1 Jax, Unmatched; 3 Brutalizer; 3 Counter Strike; 3 Defy; 3 Discipline; 2 Doran's Blade; 3 First Mate; 3 Guardian Angel; 2 Irelia, Fervent; 3 Irresistible Faefolk; 3 Lucian, Merciless; 2 Punch First; 3 Rampage; 3 Rengar, Trophy Hunter; 3 Scuttle Crab") },
     { id: "jinxbaron", name: "Jinx (Baron reanimator)", label: "Sim build · Vegas 1st-place Kennen core on Jinx", legend: "Jinx - Loose Cannon", champion: "Jinx - Rebel", runes: { Chaos: 10, Fury: 2 },
       bfs: ["Zaun Warrens", "Ruined Monastery", "Minefield"],
       list: L("1 Jinx - Rebel; 3 Jinx - Demolitionist; 3 Chemtech Enforcer; 3 Evershade Stalker; 3 Traveling Merchant; 3 Tideturner; 1 Bedeviling Stranger; 1 Vex - Apathetic; 3 Illaoi - Prophet of the Great Kraken; 1 Soulgorger; 3 Baron Nashor; 1 Gust; 2 Rebuke; 2 Ride the Wind; 2 Switcheroo; 3 Up from the Deep; 3 The Harrowing; 2 Edge of Night") },
@@ -1097,6 +1103,7 @@ var RT = (function () {
     if (u.turnKw && u.G && u.turnKw.turn === u.G.turnNo) k = Object.assign({}, k, u.turnKw.kw);
     if (u.c.P.empoweredKw && u.empowered) k = Object.assign({}, k, u.c.P.empoweredKw);
     if (u.c.P.empKw && (u.empCount || 0) >= 3) k = Object.assign({}, k, u.c.P.empKw);
+    if (u.G && u.equips && u.equips.length) { var lgL = u.G.players[u.ctrl].legend; if (lgL && lgL.c && lgL.c.P.equipAssault) k = Object.assign({}, k, { assault: (+k.assault || 0) + u.equips.length }); }
     if (u.G && u.loc !== 'base' && u.G.players[u.ctrl].gear.some(function (g) { return g.loc === u.loc && g.c.P.gankHere; })) k = Object.assign({}, k, { ganking: true });
     return u.kwx ? Object.assign({}, k, u.kwx) : k;
   }
@@ -1941,6 +1948,17 @@ var RT = (function () {
     excessDraw: async function (G, pi, e, tg, ctx) {
       if (G.excess && G.excess.turn === G.turnNo && G.excess.pi === pi && G.excess.n >= 3) { drawOne(G, pi); log(G, (ctx.srcName || 'Hextech Gauntlets') + ': 3+ excess damage, draw 1.', pi); }
     },
+    readyOncePerTurn: async function (G, pi, e, tg, ctx) {
+      var u = ctx.src; if (!u || u.dead || u.readyConqTurn === G.turnNo) return; u.readyConqTurn = G.turnNo;
+      if (u.ex) { u.ex = false; log(G, u.c.name + ' readies (first conquer this turn).', pi); await becameReady(G, u); }
+    },
+    counterStrike: async function (G, pi, e, tg, ctx) {
+      var us = unitsOf(G, pi); if (!us.length) return;
+      var best = us.slice().sort(function (a, b) { return (b.damage || 0) - (a.damage || 0) || (G.showdownAt != null ? (b.loc === G.showdownAt) - (a.loc === G.showdownAt) : 0) || might(b) - might(a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName || 'Counter Strike', text: 'Prevent the next damage to which unit this turn?', cands: us.map(function (u) { return u.uid; }), optional: false, auto: best.uid });
+      var u = us.filter(function (x) { return x.uid === id; })[0] || best;
+      u.prevent = { turn: G.turnNo, n: 99 }; log(G, (ctx.srcName || 'Counter Strike') + ': prevent the next damage to ' + u.c.name + ' this turn.', pi); await checkDeaths(G);
+    },
     // Zed, From the Shadows: you may discard 1 as an additional cost; if you did, play a 0 Might Shadow Clone token.
     // (Simplified: the choice is made as I'm played.) The AI pays when it has another card to spare.
     zedFts: async function (G, pi, e, tg, ctx) {
@@ -2069,9 +2087,9 @@ var RT = (function () {
       var p = G.players[pi], g = p.gear.filter(function (x) { return x.c.P.equip; }).sort(function (a, b) { return (b.c.P.equipBonus || 0) - (a.c.P.equipBonus || 0); })[0], us = unitsOf(G, pi);
       if (!g || !us.length) return;
       var host = us.sort(function (a, b) { return (b.loc !== 'base') - (a.loc !== 'base') || might(b) - might(a); })[0];
-      var id = await ask(G, pi, { type: 'target', title: 'Forge of the Fluft', text: 'Attach ' + g.c.name + ' to which unit?', cands: us.map(function (u) { return u.uid; }), optional: false, auto: host.uid });
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName || 'Forge of the Fluft', text: 'Attach ' + g.c.name + ' to which unit?', cands: us.map(function (u) { return u.uid; }), optional: false, auto: host.uid });
       host = us.filter(function (u) { return u.uid === id; })[0] || host;
-      p.gear.splice(p.gear.indexOf(g), 1); host.equips.push(g); g.attachTurn = G.turnNo; log(G, 'Forge of the Fluft: ' + g.c.name + ' is attached to ' + host.c.name + '.', pi);
+      p.gear.splice(p.gear.indexOf(g), 1); host.equips.push(g); g.attachTurn = G.turnNo; log(G, (ctx.srcName || 'Forge of the Fluft') + ': ' + g.c.name + ' is attached to ' + host.c.name + '.', pi);
     },
     // The Ruination: kill all units.
     ruination: async function (G, pi, e, tg, ctx) {
@@ -2606,6 +2624,14 @@ var RT = (function () {
     curtaincall: { sim: 'all', effs: [{ op: 'curtainCall' }] },
     forecaster: { sim: 'all' },   // "Your Mechs have Vision": not simulated (minor)
     orbofregret: { sim: 'all', gearActs: [{ label: 'Exhaust: give a unit -1 Might this turn (minimum 1)', timing: 'reaction', effs: [{ op: 'mightMin1', n: 1, t: T('enemy') }] }] },
+    // Lucian, Merciless: Weaponmaster (parsed); the first time I conquer each turn, ready me.
+    lucianmerciless: { sim: 'all', kw: { weaponmaster: true }, conquerFx: [{ op: 'readyOncePerTurn' }] },
+    // Jax, Unmatched: Deflect (parsed); while I'm on the board, Equipment in your hand has Quick-Draw (see qdOf).
+    jaxunmatched: { sim: 'all', flags: { jaxQD: true } },
+    // Counter Strike: the next time a unit would be dealt damage this turn, prevent it (simplified: prevent all of it this turn). Draw 1.
+    counterstrike: { sim: 'all', effs: [{ op: 'counterStrike' }, { op: 'draw', n: 1 }] },
+    // Blighted Battleaxe: +4 Might; at the end of your turn, if the unit didn't conquer this turn, unattach and deal 4 to it.
+    blightedbattleaxe: { sim: 'all', flags: { battleaxe: true } },
     zedfromtheshadows: { sim: 'all', play: [{ op: 'zedFts' }] },
     deathmark: { sim: 'all', effs: [{ op: 'deathMark' }, { op: 'token', count: 1, ready: false, might: 0, name: 'Shadow Clone', kw: {}, here: false }] },
     katarinareckless: { sim: 'all', katarina: true },
@@ -2773,6 +2799,7 @@ var RT = (function () {
     if (sc.onDiscard) c.P.onDiscard = true;
     if (sc.kaynShield) c.P.kaynShield = true;
     if (sc.rocket) c.P.rocket = true;
+    if (sc.flags) Object.assign(c.P, sc.flags);
     if (sc.kw) Object.assign(c.P.kw, sc.kw);
     if (sc.clearKw) sc.clearKw.forEach(function (k) { delete c.P.kw[k]; });
     if (sc.hiddenFx) c.P.trig.playHidden = [{ effs: sc.hiddenFx }];
@@ -2970,7 +2997,7 @@ var RT = (function () {
         return;
       }
       // Quick-Draw / Reaction gear (819.1.b)
-      if (c.type === 'Gear') { if ((c.P.kw.reaction || c.P.kw.quickdraw || c.P.kw.action) && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'gear' }); return; }
+      if (c.type === 'Gear') { if ((c.P.kw.reaction || qdOf(G, pi, c) || c.P.kw.action) && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'gear' }); return; }
       if ((c.P.kw.reaction || c.P.kw.action) && c.P.spell.length && canPlay(G, pi, card.iid, false, { reaction: true }).ok) out.push({ card: card, kind: 'spell' });
     });
     p.hidden.forEach(function (h) {
@@ -2993,7 +3020,7 @@ var RT = (function () {
         return;
       }
       if (o.kind === 'ambush' || (o.kind === 'hidden' && c.type === 'Unit')) v = winning ? 0 : (c.might || 0) + 1;
-      else if (o.kind === 'gear' && c.P.kw.quickdraw && unitsAt(G, bi, pi).length) v = winning ? 0 : (c.P.equipBonus || 1) + 0.5;
+      else if (o.kind === 'gear' && qdOf(G, pi, c) && unitsAt(G, bi, pi).length) v = winning ? 0 : (c.P.equipBonus || 1) + 0.5;
       else {
         var ev = evalEffects(G, pi, c.type === 'Spell' ? c.P.spell : playEffects(c), { src: null, loc: bi });
         v = ev.good ? ev.value : 0;
@@ -3940,6 +3967,10 @@ var RT = (function () {
     if (G.winner != null) return;
     var eot = ap.gear.filter(function (g) { return g.c.P.endOfTurn; });
     for (var gi = 0; gi < eot.length && G.winner == null; gi++) await resolveEffects(G, pi, eot[gi].c.P.endOfTurn, { src: null, loc: 'base', srcName: eot[gi].c.name });
+    // Blighted Battleaxe: unattach and deal 4 to a unit that didn't conquer this turn.
+    var axed = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.equips.some(function (g) { return g.c.P.battleaxe; }) && u.conqTurn !== G.turnNo; });
+    for (var ai2 = 0; ai2 < axed.length; ai2++) { var au = axed[ai2]; au.equips.filter(function (g) { return g.c.P.battleaxe; }).forEach(function (g) { au.equips.splice(au.equips.indexOf(g), 1); ap.gear.push(g); au.damage += 4; log(G, g.c.name + ' unattaches from ' + au.c.name + ' and deals 4 to it (no conquer this turn).', pi); }); }
+    if (axed.length) await checkDeaths(G);
     if (G.winner != null) return;
     G.units.forEach(function (u) {
       u.damage = 0; u.temp = 0; u.tempAssault = 0; u.shrouded = false; u.noMove = false; u.stun = 0;
@@ -4362,6 +4393,8 @@ var RT = (function () {
   function canPlay(G, pi, iid, accel, opts) {
     var r = canPlayCheck(G, pi, iid, accel, opts); G.players[pi].payingUnitOrGear = false; G.players[pi].payingSpell = false; G.players[pi].payingGear = false; return r;
   }
+  // Quick-Draw, including Equipment in hand while Jax, Unmatched is on your board.
+  function qdOf(G, pi, c) { return !!(c.P.kw.quickdraw || (c.type === 'Gear' && c.P.equip && G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.c.P.jaxQD; }))); }
   function canPlayCheck(G, pi, iid, accel, opts) {
     opts = opts || {};
     if (G.winner != null) return { ok: false, why: 'The game is over.' };
@@ -4371,7 +4404,7 @@ var RT = (function () {
     if (f.from === 'trash' && c.P.trashCost && c.P.trashCost.legion && !(G.playedBy[pi] > 0)) return { ok: false, why: "[Legion]: play another card this turn first." };
     if (f.from === 'hidden' && f.h.turn === G.turnNo) return { ok: false, why: 'You hid this card this turn; you can play it from a later turn on.' };
     if (G.active !== pi || opts.reaction) {
-      var timing = f.from === 'hidden' || c.P.kw.reaction || (opts.reaction && (c.P.kw.action || c.P.kw.ambush));
+      var timing = f.from === 'hidden' || c.P.kw.reaction || qdOf(G, pi, c) || (opts.reaction && (c.P.kw.action || c.P.kw.ambush));
       if (!opts.reaction || !timing) return { ok: false, why: "It's not your turn." };
     }
     if (c.type === 'Battlefield' || c.type === 'Legend') return { ok: false, why: "This card can't be played." };
@@ -4586,7 +4619,7 @@ var RT = (function () {
       }
       p.gear.push(gobj);
       if (c.P.kw.deploy && G.deployedAt != null) { var dl = G.deployedAt; G.deployedAt = null; await fireLegend(G, pi, 'deployGear', { loc: dl }); }
-      if (c.P.kw.quickdraw && unitsOf(G, pi).length) {
+      if (qdOf(G, pi, c) && unitsOf(G, pi).length) {
         var qh = unitsOf(G, pi).sort(function (a, b) { var sa = G.showdownAt != null && a.loc === G.showdownAt ? 1 : 0, sb = G.showdownAt != null && b.loc === G.showdownAt ? 1 : 0; return sb - sa || might(b) - might(a); });
         var qid = await ask(G, pi, { type: 'target', title: c.name, text: 'Quick-Draw: attach to which unit? (+' + c.P.equipBonus + ' Might)', cands: qh.map(function (u) { return u.uid; }), optional: false, auto: qh[0].uid });
         var qu = qh.filter(function (u) { return u.uid === qid; })[0] || qh[0];
@@ -4833,6 +4866,7 @@ var RT = (function () {
     for (var i = 0; i < units.length; i++) {
       var u = units[i];
       if (u.dead || G.winner != null) continue;
+      u.conqTurn = G.turnNo;
       if (kwOf(u).hunt) gainXp(G, pi, kwOf(u).hunt, u.c.name + ' (Hunt, conquer)');
       await fireUnit(G, u, 'conquer');
     }
@@ -5417,6 +5451,12 @@ var RT = (function () {
       }
     } } },
     // Zed: banish a card you own -> empower me; [Action] disempower me, exhaust: discard 1, then draw 1.
+    // Lucian, Purifier: your Equipment each give [Assault] (equipped units get Assault 1 per Equipment).
+    lucianpurifier: { flags: { equipAssault: true } },
+    // Jax, Grandmaster at Arms: 1 energy, exhaust: attach a detached Equipment you control to a unit you control.
+    // (Second ability, moving an attached Equipment, is not simulated.)
+    jaxgrandmasteratarms: { acts: [{ label: '1 energy: attach a detached Equipment you control to a unit you control', energy: 1, exhaust: true, timing: null, effs: [{ op: 'forgeAttach' }],
+      req: function (G, pi) { return G.players[pi].gear.some(function (g) { return g.c.P.equip; }) ? (unitsOf(G, pi).length ? null : 'No unit to attach to.') : 'No detached Equipment.'; } }] },
     zedmasterofshadows: { flags: { zedLegend: true }, acts: [{ label: 'Disempower me: discard 1, then draw 1', energy: 0, exhaust: true, timing: 'action', effs: [{ op: 'loot' }],
       req: function (G, pi, L) { return L.empowered ? (G.players[pi].hand.length ? null : 'No card to discard.') : 'Zed is not empowered.'; }, pay: function (G, pi) { G.players[pi].legend.empowered = false; } }] },
     // Mel: when you empower something else, empower me; disempower me, exhaust: a unit at a battlefield gets -2 Might this turn.
@@ -5511,6 +5551,16 @@ var RT = (function () {
       keys: ['Moonfall', 'Hwei - Brooding Painter', 'Vex - Apathetic', 'Ravenbloom Student', 'Ride The Wind', 'Eclipse'],
       tips: ['Keep 2-3 energy open: the legend adds one more in showdowns.', 'Move Hwei with Ride the Wind or Tideturner to draw.', 'Moonfall in a showdown gives every enemy unit there -2 and can drag in a weak one to kill it.'],
       ai: { key: { 'Hwei - Brooding Painter': 3, 'Vex - Apathetic': 3, 'Ravenbloom Student': 2, 'Moonfall': 2, 'The Empyrean': 2 }, attack: 'normal', reserve: 2, hideEager: true, reinforce: true, moveDraw: true } },
+    lucian: { style: 'Equipment aggro', source: 'riftwatch.gg (Lucca Showdown 3rd, KRISMAS; no Lucian list was published from the Las Vegas RC, where 2 players ran him)',
+      plan: 'Body/Fury aggro: cheap units carry Doran\'s Blade, Long Sword and Blighted Battleaxe, and the legend gives every equipped unit Assault. Lucian, Merciless re-equips for less (Weaponmaster) and readies the first time he conquers each turn, so he can attack twice. Punch First and Falling Star clear blockers.',
+      keys: ['Lucian, Merciless', 'Blighted Battleaxe', 'Long Sword', "Doran's Blade", "Kai'Sa, Survivor"],
+      tips: ['Each Equipment on a unit gives it Assault 1 from the legend.', 'Blighted Battleaxe falls off and deals 4 if its unit did not conquer this turn: put it on a unit that will.', 'Lucian readies after his first conquer each turn: conquer, then move him again.'],
+      ai: { key: { 'Lucian, Merciless': 3, 'Blighted Battleaxe': 2, 'Long Sword': 1.5, "Doran's Blade": 1.5 }, attack: 'aggressive', reserve: 0, reinforce: true } },
+    jax: { style: 'Equipment midrange', source: 'riftwatch.gg (Los Angeles Regional Qualifier 162nd, T1WIN; no Jax list was published from the Las Vegas RC, where 1 player ran him)',
+      plan: 'Body/Calm Equipment: Brutalizer and Doran\'s Blade go on Rengar, Lucian and Irelia, and the legend attaches a loose Equipment for 1 energy. Jax, Unmatched lets you play Equipment from hand as a Reaction (Quick-Draw) to win fights. Counter Strike, Defy and Guardian Angel protect the key unit.',
+      keys: ['Jax, Unmatched', 'Brutalizer', 'Lucian, Merciless', 'Rengar, Trophy Hunter', 'Guardian Angel'],
+      tips: ['With Jax on the board, hold Equipment and Quick-Draw it in a showdown.', 'Brutalizer gives +2 more Might the turn it is attached: attach before attacking.', 'Use the legend to attach a detached Equipment without paying its Equip cost.'],
+      ai: { key: { 'Jax, Unmatched': 3, 'Brutalizer': 1.5, 'Lucian, Merciless': 2, 'Rengar, Trophy Hunter': 2, 'Guardian Angel': 1 }, attack: 'normal', reserve: 1, reinforce: true } },
     jinxbaron: { style: 'Discard / Baron reanimator', source: 'Sim build: the Las Vegas RC 1st-place Kennen core (asc-a-turtle) with Jinx discard cards in place of the Order cards',
       plan: 'Discard Baron Nashor early with Jinx - Demolitionist (discard 2), Chemtech Enforcer, Evershade Stalker and Traveling Merchant, then play it from the trash with The Harrowing or Soulgorger. Every discard readies Jinx - Rebel and gives her +1 Might, and the legend refills an empty hand. Up from the Deep and Illaoi make Tentacles that grow Illaoi.',
       keys: ['Baron Nashor', 'The Harrowing', 'Jinx - Demolitionist', 'Illaoi - Prophet of the Great Kraken', 'Soulgorger'],

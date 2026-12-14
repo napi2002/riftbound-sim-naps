@@ -1,0 +1,324 @@
+{
+ "commit": "e0a7aa5",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8456,
+ "seconds": 594.922,
+ "results": [
+  {
+   "id": "yasuo",
+   "start": {
+    "id": "yasuo",
+    "name": "Yasuo",
+    "legend": "Yasuo - Unforgiven",
+    "champion": "Yasuo - Remorseful",
+    "runes": {
+     "Calm": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Targon's Peak",
+     "The Candlelit Sanctum"
+    ],
+    "list": [
+     [
+      1,
+      "Yasuo - Remorseful"
+     ],
+     [
+      3,
+      "Steel Paws"
+     ],
+     [
+      1,
+      "Scuttle Crab"
+     ],
+     [
+      2,
+      "Tideturner"
+     ],
+     [
+      2,
+      "Treasure Hunter"
+     ],
+     [
+      3,
+      "Tornado Warrior"
+     ],
+     [
+      3,
+      "Akali, Silent"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ],
+     [
+      2,
+      "Adaptatron"
+     ],
+     [
+      1,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      2,
+      "Back Off"
+     ],
+     [
+      1,
+      "Mystic Reversal"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      1,
+      "Flash"
+     ],
+     [
+      1,
+      "Not So Fast"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      1,
+      "Last Breath"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      1,
+      "Wind and Ghosts"
+     ],
+     [
+      1,
+      "Boots of Swiftness"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "yasuo",
+    "name": "Yasuo",
+    "legend": "Yasuo - Unforgiven",
+    "champion": "Yasuo - Remorseful",
+    "runes": {
+     "Calm": 6,
+     "Chaos": 6
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Targon's Peak",
+     "The Candlelit Sanctum"
+    ],
+    "list": [
+     [
+      1,
+      "Yasuo - Remorseful"
+     ],
+     [
+      3,
+      "Steel Paws"
+     ],
+     [
+      1,
+      "Scuttle Crab"
+     ],
+     [
+      2,
+      "Tideturner"
+     ],
+     [
+      2,
+      "Treasure Hunter"
+     ],
+     [
+      3,
+      "Tornado Warrior"
+     ],
+     [
+      3,
+      "Akali, Silent"
+     ],
+     [
+      2,
+      "Vex - Apathetic"
+     ],
+     [
+      2,
+      "Adaptatron"
+     ],
+     [
+      1,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      2,
+      "Back Off"
+     ],
+     [
+      1,
+      "Mystic Reversal"
+     ],
+     [
+      1,
+      "Twilight Shroud"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      1,
+      "Flash"
+     ],
+     [
+      1,
+      "Not So Fast"
+     ],
+     [
+      2,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      1,
+      "Last Breath"
+     ],
+     [
+      2,
+      "Star-Crossed"
+     ],
+     [
+      1,
+      "Wind and Ghosts"
+     ],
+     [
+      1,
+      "Boots of Swiftness"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.37556458897922373,
+   "best_score": 0.37556458897922373,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.625,
+    "pyke": 0.4166666666666667,
+    "viktor": 0.25,
+    "lux": 0.4583333333333333,
+    "lillia": 0.6666666666666666,
+    "khazix": 0.2916666666666667,
+    "draven": 0.20833333333333334,
+    "diana": 0.5416666666666666,
+    "kennenpack": 0.5,
+    "kennenchaos": 0.4166666666666667,
+    "leblanc": 0.3333333333333333,
+    "rengar": 0.16666666666666666,
+    "irelia": 0.5,
+    "masteryi": 0.125,
+    "azir": 0.6666666666666666,
+    "vex": 0.3333333333333333,
+    "reksai": 0.16666666666666666,
+    "riven": 0.5416666666666666,
+    "evelynn": 0.3333333333333333,
+    "seraphine": 0.625,
+    "sett": 0.125,
+    "fiora": 0.16666666666666666,
+    "volibear": 0.25,
+    "kaisa": 0.2916666666666667,
+    "ezreal": 0.5833333333333334,
+    "settkingpin": 0.2916666666666667,
+    "ornn": 0.4583333333333333,
+    "nasus": 0.3333333333333333
+   },
+   "text": "Legend:\n1 Yasuo - Unforgiven\n\nChampion:\n1 Yasuo - Remorseful\n\nMain Deck:\n3 Steel Paws\n1 Scuttle Crab\n2 Tideturner\n2 Treasure Hunter\n3 Tornado Warrior\n3 Akali, Silent\n2 Vex - Apathetic\n2 Adaptatron\n1 Charm\n3 Defy\n2 Back Off\n1 Mystic Reversal\n1 Twilight Shroud\n3 Discipline\n1 Flash\n1 Not So Fast\n2 Ride The Wind\n1 Switcheroo\n1 Last Breath\n2 Star-Crossed\n1 Wind and Ghosts\n1 Boots of Swiftness\n\nBattlefields:\n1 Forbidding Waste\n1 Targon's Peak\n1 The Candlelit Sanctum\n\nRunes:\n6 Calm Rune\n6 Chaos Rune"
+  }
+ ]
+}
