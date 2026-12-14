@@ -1,0 +1,299 @@
+{
+ "commit": "be5496a",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 756.584,
+ "results": [
+  {
+   "id": "jhin",
+   "start": {
+    "id": "jhin",
+    "name": "Jhin",
+    "legend": "Jhin - Virtuoso",
+    "champion": "Jhin - Meticulous Killer",
+    "runes": {
+     "Fury": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Frozen Fortress",
+     "Sigil of the Storm"
+    ],
+    "list": [
+     [
+      1,
+      "Jhin - Meticulous Killer"
+     ],
+     [
+      3,
+      "Consult the Past"
+     ],
+     [
+      3,
+      "Curtain Call"
+     ],
+     [
+      3,
+      "Deadly Flourish"
+     ],
+     [
+      1,
+      "Falling Comet"
+     ],
+     [
+      1,
+      "Falling Star"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Forecaster"
+     ],
+     [
+      1,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      1,
+      "Orb of Regret"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      1,
+      "Progress Day"
+     ],
+     [
+      2,
+      "Rocket Barrage"
+     ],
+     [
+      2,
+      "Singularity"
+     ],
+     [
+      3,
+      "Sprite Burst"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      2,
+      "Time Warp"
+     ],
+     [
+      1,
+      "Unchecked Power"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "jhin",
+    "name": "Jhin",
+    "legend": "Jhin - Virtuoso",
+    "champion": "Jhin - Meticulous Killer",
+    "runes": {
+     "Fury": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Forbidding Waste",
+     "Frozen Fortress",
+     "Sigil of the Storm"
+    ],
+    "list": [
+     [
+      1,
+      "Jhin - Meticulous Killer"
+     ],
+     [
+      3,
+      "Consult the Past"
+     ],
+     [
+      3,
+      "Curtain Call"
+     ],
+     [
+      3,
+      "Deadly Flourish"
+     ],
+     [
+      1,
+      "Falling Comet"
+     ],
+     [
+      1,
+      "Falling Star"
+     ],
+     [
+      1,
+      "Ferrous Forerunner"
+     ],
+     [
+      3,
+      "Forecaster"
+     ],
+     [
+      1,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      1,
+      "Orb of Regret"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      1,
+      "Progress Day"
+     ],
+     [
+      2,
+      "Rocket Barrage"
+     ],
+     [
+      2,
+      "Singularity"
+     ],
+     [
+      3,
+      "Sprite Burst"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      2,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      2,
+      "Time Warp"
+     ],
+     [
+      1,
+      "Unchecked Power"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5828816621499551,
+   "best_score": 0.5828816621499551,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.875,
+    "pyke": 0.9583333333333334,
+    "viktor": 0.7083333333333334,
+    "lux": 0.75,
+    "lillia": 0.8333333333333334,
+    "khazix": 0.5833333333333334,
+    "draven": 0.4166666666666667,
+    "diana": 0.875,
+    "kennenpack": 0.8333333333333334,
+    "kennenchaos": 0.625,
+    "leblanc": 0.4166666666666667,
+    "rengar": 0.20833333333333334,
+    "irelia": 0.7083333333333334,
+    "masteryi": 0.4583333333333333,
+    "azir": 1,
+    "vex": 0.5,
+    "reksai": 0.625,
+    "riven": 0.7916666666666666,
+    "evelynn": 0.8333333333333334,
+    "seraphine": 0.9583333333333334,
+    "sett": 0.375,
+    "fiora": 0.20833333333333334,
+    "volibear": 0.20833333333333334,
+    "kaisa": 0.4166666666666667,
+    "ezreal": 0.875,
+    "settkingpin": 0.625,
+    "ornn": 0.25,
+    "nasus": 0.6666666666666666
+   },
+   "text": "Legend:\n1 Jhin - Virtuoso\n\nChampion:\n1 Jhin - Meticulous Killer\n\nMain Deck:\n1 Ferrous Forerunner\n3 Forecaster\n1 Kai'Sa - Survivor\n3 Noxus Hopeful\n3 Plundering Poro\n2 Thousand-Tailed Watcher\n3 Consult the Past\n3 Curtain Call\n3 Deadly Flourish\n1 Falling Comet\n1 Falling Star\n1 Progress Day\n2 Rocket Barrage\n2 Singularity\n3 Sprite Burst\n3 Stupefy\n2 Time Warp\n1 Unchecked Power\n1 Orb of Regret\n\nBattlefields:\n1 Forbidding Waste\n1 Frozen Fortress\n1 Sigil of the Storm\n\nRunes:\n5 Fury Rune\n7 Mind Rune"
+  }
+ ]
+}
