@@ -1,0 +1,279 @@
+{
+ "commit": "23959d0",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "lucian": 0,
+  "jax": 0,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 10752,
+ "seconds": 930.809,
+ "results": [
+  {
+   "id": "akali",
+   "start": {
+    "id": "akali",
+    "name": "Akali",
+    "legend": "Akali - Rogue Assassin",
+    "champion": "Akali, Deadly Weapon",
+    "runes": {
+     "Calm": 5,
+     "Fury": 7
+    },
+    "bfs": [
+     "Targon's Peak",
+     "Threshold of the Gray",
+     "Void Gate"
+    ],
+    "list": [
+     [
+      1,
+      "Akali, Deadly Weapon"
+     ],
+     [
+      3,
+      "Lonely Poro"
+     ],
+     [
+      3,
+      "Scuttle Crab"
+     ],
+     [
+      3,
+      "Jhin - Murderous Artist"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      2,
+      "Blitzcrank - Impassive"
+     ],
+     [
+      3,
+      "Ferrous Forerunner"
+     ],
+     [
+      2,
+      "Vilemaw"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      1,
+      "En Garde"
+     ],
+     [
+      3,
+      "Shuriken Flip"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Falling Star"
+     ],
+     [
+      1,
+      "Not So Fast"
+     ],
+     [
+      2,
+      "Guardian Angel"
+     ],
+     [
+      3,
+      "Long Sword"
+     ],
+     [
+      1,
+      "Sterak's Gage"
+     ]
+    ]
+   },
+   "best": {
+    "id": "akali",
+    "name": "Akali",
+    "legend": "Akali - Rogue Assassin",
+    "champion": "Akali, Deadly Weapon",
+    "runes": {
+     "Calm": 5,
+     "Fury": 7
+    },
+    "bfs": [
+     "Targon's Peak",
+     "Threshold of the Gray",
+     "Void Gate"
+    ],
+    "list": [
+     [
+      1,
+      "Akali, Deadly Weapon"
+     ],
+     [
+      3,
+      "Lonely Poro"
+     ],
+     [
+      3,
+      "Scuttle Crab"
+     ],
+     [
+      3,
+      "Jhin - Murderous Artist"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      2,
+      "Blitzcrank - Impassive"
+     ],
+     [
+      3,
+      "Ferrous Forerunner"
+     ],
+     [
+      2,
+      "Vilemaw"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      1,
+      "En Garde"
+     ],
+     [
+      3,
+      "Shuriken Flip"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Falling Star"
+     ],
+     [
+      2,
+      "Guardian Angel"
+     ],
+     [
+      3,
+      "Long Sword"
+     ],
+     [
+      1,
+      "Sterak's Gage"
+     ],
+     [
+      1,
+      "Shimmering Swimmer"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [
+    "-1 Not So Fast, +1 Shimmering Swimmer (+10.0 ± 3.8)"
+   ],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.43292682926829273,
+   "best_score": 0.4422425474254741,
+   "gain_se": 0.026746770962238486,
+   "vs": {
+    "kennen": 0.5,
+    "pyke": 0.9583333333333334,
+    "viktor": 0.3333333333333333,
+    "lux": 0.5416666666666666,
+    "lillia": 0.875,
+    "khazix": 0.5416666666666666,
+    "draven": 0.4583333333333333,
+    "diana": 0.5,
+    "kennenpack": 0.7083333333333334,
+    "kennenchaos": 0.375,
+    "leblanc": 0.25,
+    "rengar": 0.25,
+    "irelia": 0.7083333333333334,
+    "masteryi": 0.4166666666666667,
+    "azir": 0.8333333333333334,
+    "vex": 0.2916666666666667,
+    "reksai": 0.375,
+    "riven": 0.4583333333333333,
+    "evelynn": 0.2916666666666667,
+    "seraphine": 0.8333333333333334,
+    "sett": 0.2916666666666667,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.25,
+    "kaisa": 0.4583333333333333,
+    "ezreal": 0.75,
+    "settkingpin": 0.25,
+    "ornn": 0.2916666666666667,
+    "nasus": 0.375
+   },
+   "text": "Legend:\n1 Akali - Rogue Assassin\n\nChampion:\n1 Akali, Deadly Weapon\n\nMain Deck:\n3 Lonely Poro\n3 Scuttle Crab\n3 Jhin - Murderous Artist\n3 Kai'Sa - Survivor\n2 Blitzcrank - Impassive\n3 Ferrous Forerunner\n2 Vilemaw\n1 Shimmering Swimmer\n3 Defy\n1 En Garde\n3 Shuriken Flip\n3 Discipline\n3 Falling Star\n2 Guardian Angel\n3 Long Sword\n1 Sterak's Gage\n\nBattlefields:\n1 Targon's Peak\n1 Threshold of the Gray\n1 Void Gate\n\nRunes:\n5 Calm Rune\n7 Fury Rune"
+  }
+ ]
+}

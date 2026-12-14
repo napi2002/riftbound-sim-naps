@@ -1,0 +1,260 @@
+{
+ "commit": "23959d0",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8680,
+ "seconds": 875.903,
+ "results": [
+  {
+   "id": "ahri",
+   "start": {
+    "id": "ahri",
+    "name": "Ahri",
+    "legend": "Ahri - Nine-Tailed Fox",
+    "champion": "Ahri, Inquisitive",
+    "runes": {
+     "Calm": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Dusk Rose Lab",
+     "Forbidding Waste",
+     "Abandoned Hall"
+    ],
+    "list": [
+     [
+      1,
+      "Ahri, Inquisitive"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Chakram Dancer"
+     ],
+     [
+      3,
+      "Sprite Mother"
+     ],
+     [
+      3,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      2,
+      "En Garde"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Desert's Call"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Eclipse"
+     ],
+     [
+      3,
+      "Sprite Burst"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ],
+     [
+      1,
+      "Heart of Dark Ice"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "ahri",
+    "name": "Ahri",
+    "legend": "Ahri - Nine-Tailed Fox",
+    "champion": "Ahri, Inquisitive",
+    "runes": {
+     "Calm": 6,
+     "Mind": 6
+    },
+    "bfs": [
+     "Dusk Rose Lab",
+     "Forbidding Waste",
+     "Abandoned Hall"
+    ],
+    "list": [
+     [
+      1,
+      "Ahri, Inquisitive"
+     ],
+     [
+      3,
+      "Plundering Poro"
+     ],
+     [
+      3,
+      "Ravenbloom Student"
+     ],
+     [
+      3,
+      "Chakram Dancer"
+     ],
+     [
+      3,
+      "Sprite Mother"
+     ],
+     [
+      3,
+      "Charm"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      2,
+      "En Garde"
+     ],
+     [
+      3,
+      "Stupefy"
+     ],
+     [
+      3,
+      "Desert's Call"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Eclipse"
+     ],
+     [
+      3,
+      "Sprite Burst"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ],
+     [
+      1,
+      "Heart of Dark Ice"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.4372741644083105,
+   "best_score": 0.4372741644083105,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.625,
+    "pyke": 0.4583333333333333,
+    "viktor": 0.625,
+    "lux": 0.6666666666666666,
+    "lillia": 0.7916666666666666,
+    "khazix": 0.5,
+    "draven": 0.25,
+    "diana": 0.5,
+    "kennenpack": 0.7083333333333334,
+    "kennenchaos": 0.375,
+    "leblanc": 0.16666666666666666,
+    "rengar": 0.2916666666666667,
+    "irelia": 0.7083333333333334,
+    "masteryi": 0.2916666666666667,
+    "azir": 0.8333333333333334,
+    "vex": 0.2916666666666667,
+    "reksai": 0.5416666666666666,
+    "riven": 0.5416666666666666,
+    "evelynn": 0.16666666666666666,
+    "seraphine": 0.7083333333333334,
+    "sett": 0.16666666666666666,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.16666666666666666,
+    "kaisa": 0.16666666666666666,
+    "ezreal": 0.375,
+    "settkingpin": 0.4583333333333333,
+    "ornn": 0.3333333333333333,
+    "nasus": 0.5
+   },
+   "text": "Legend:\n1 Ahri - Nine-Tailed Fox\n\nChampion:\n1 Ahri, Inquisitive\n\nMain Deck:\n3 Plundering Poro\n3 Ravenbloom Student\n3 Chakram Dancer\n3 Sprite Mother\n3 Charm\n3 Defy\n2 En Garde\n3 Stupefy\n3 Desert's Call\n3 Discipline\n3 Eclipse\n3 Sprite Burst\n3 Sprite Fountain\n1 Heart of Dark Ice\n\nBattlefields:\n1 Dusk Rose Lab\n1 Forbidding Waste\n1 Abandoned Hall\n\nRunes:\n6 Calm Rune\n6 Mind Rune"
+  }
+ ]
+}

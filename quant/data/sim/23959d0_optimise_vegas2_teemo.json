@@ -1,0 +1,294 @@
+{
+ "commit": "23959d0",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "lucian": 0,
+  "jax": 0,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8456,
+ "seconds": 700.233,
+ "results": [
+  {
+   "id": "teemo",
+   "start": {
+    "id": "teemo",
+    "name": "Teemo",
+    "legend": "Teemo - Swift Scout",
+    "champion": "Teemo - Strategist",
+    "runes": {
+     "Chaos": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Grove of the God-Willow",
+     "Startipped Peak",
+     "Bandle Scouts' Academy"
+    ],
+    "list": [
+     [
+      3,
+      "Teemo - Strategist"
+     ],
+     [
+      1,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Teemo - Scout"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Windsinger"
+     ],
+     [
+      2,
+      "Sneaky Deckhand"
+     ],
+     [
+      2,
+      "Rebuke"
+     ],
+     [
+      1,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      1,
+      "Baron Nashor"
+     ],
+     [
+      2,
+      "Existential Dread"
+     ],
+     [
+      1,
+      "Abandon"
+     ],
+     [
+      2,
+      "Bone Skewer"
+     ],
+     [
+      2,
+      "Guerilla Warfare"
+     ],
+     [
+      1,
+      "Ride The Wind"
+     ],
+     [
+      3,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Sprite Call"
+     ],
+     [
+      3,
+      "Consult the Past"
+     ],
+     [
+      1,
+      "Singularity"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "teemo",
+    "name": "Teemo",
+    "legend": "Teemo - Swift Scout",
+    "champion": "Teemo - Strategist",
+    "runes": {
+     "Chaos": 5,
+     "Mind": 7
+    },
+    "bfs": [
+     "Grove of the God-Willow",
+     "Startipped Peak",
+     "Bandle Scouts' Academy"
+    ],
+    "list": [
+     [
+      3,
+      "Teemo - Strategist"
+     ],
+     [
+      1,
+      "Evelynn - Entrancing"
+     ],
+     [
+      3,
+      "Teemo - Scout"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Windsinger"
+     ],
+     [
+      2,
+      "Sneaky Deckhand"
+     ],
+     [
+      2,
+      "Rebuke"
+     ],
+     [
+      1,
+      "Thousand-Tailed Watcher"
+     ],
+     [
+      1,
+      "Baron Nashor"
+     ],
+     [
+      2,
+      "Existential Dread"
+     ],
+     [
+      1,
+      "Abandon"
+     ],
+     [
+      2,
+      "Bone Skewer"
+     ],
+     [
+      2,
+      "Guerilla Warfare"
+     ],
+     [
+      1,
+      "Ride The Wind"
+     ],
+     [
+      3,
+      "Switcheroo"
+     ],
+     [
+      3,
+      "Sprite Call"
+     ],
+     [
+      3,
+      "Consult the Past"
+     ],
+     [
+      1,
+      "Singularity"
+     ],
+     [
+      3,
+      "Sprite Fountain"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.20274390243902432,
+   "best_score": 0.20274390243902432,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.25,
+    "pyke": 0.16666666666666666,
+    "viktor": 0.16666666666666666,
+    "lux": 0.16666666666666666,
+    "lillia": 0.5833333333333334,
+    "khazix": 0.08333333333333333,
+    "draven": 0.125,
+    "diana": 0.125,
+    "kennenpack": 0.16666666666666666,
+    "kennenchaos": 0.125,
+    "leblanc": 0.125,
+    "rengar": 0.041666666666666664,
+    "irelia": 0.4166666666666667,
+    "masteryi": 0.041666666666666664,
+    "azir": 0.4166666666666667,
+    "vex": 0.125,
+    "reksai": 0.041666666666666664,
+    "riven": 0.2916666666666667,
+    "evelynn": 0.041666666666666664,
+    "seraphine": 0.08333333333333333,
+    "sett": 0.041666666666666664,
+    "fiora": 0,
+    "volibear": 0.125,
+    "kaisa": 0.125,
+    "ezreal": 0.08333333333333333,
+    "settkingpin": 0.08333333333333333,
+    "ornn": 0.125,
+    "nasus": 0.2916666666666667
+   },
+   "text": "Legend:\n1 Teemo - Swift Scout\n\nChampion:\n1 Teemo - Strategist\n\nMain Deck:\n2 Teemo - Strategist\n1 Evelynn - Entrancing\n3 Teemo - Scout\n3 Tideturner\n3 Windsinger\n2 Sneaky Deckhand\n1 Thousand-Tailed Watcher\n1 Baron Nashor\n2 Rebuke\n2 Existential Dread\n1 Abandon\n2 Bone Skewer\n2 Guerilla Warfare\n1 Ride The Wind\n3 Switcheroo\n3 Sprite Call\n3 Consult the Past\n1 Singularity\n3 Sprite Fountain\n\nBattlefields:\n1 Grove of the God-Willow\n1 Startipped Peak\n1 Bandle Scouts' Academy\n\nRunes:\n5 Chaos Rune\n7 Mind Rune"
+  }
+ ]
+}

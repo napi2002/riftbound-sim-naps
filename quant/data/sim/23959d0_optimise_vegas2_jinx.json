@@ -1,0 +1,278 @@
+{
+ "commit": "23959d0",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016260162601626018,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005420054200542005,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008130081300813009,
+  "yasuo": 0,
+  "lux": 0.0027100271002710027,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.07046070460704607,
+  "khazix": 0.013550135501355014,
+  "draven": 0.01084010840108401,
+  "diana": 0.06233062330623306,
+  "kennenpack": 0.016260162601626018,
+  "lucian": 0,
+  "jax": 0,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016260162601626018,
+  "leblanc": 0.008130081300813009,
+  "rengar": 0.024390243902439025,
+  "irelia": 0.10569105691056911,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.04336043360433604,
+  "azir": 0.032520325203252036,
+  "vex": 0.1002710027100271,
+  "reksai": 0.02981029810298103,
+  "riven": 0.016260162601626018,
+  "evelynn": 0.008130081300813009,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.0027100271002710027,
+  "sett": 0.02032520325203252,
+  "fiora": 0.0975609756097561,
+  "volibear": 0.005420054200542005,
+  "kaisa": 0.05962059620596206,
+  "ezreal": 0.005420054200542005,
+  "settkingpin": 0.02032520325203252,
+  "ornn": 0.056910569105691054,
+  "nasus": 0.14092140921409213
+ },
+ "params": {
+  "R": 12,
+  "M": 24,
+  "N1": 1,
+  "N2": 4,
+  "N3": 12,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 8904,
+ "seconds": 758.099,
+ "results": [
+  {
+   "id": "jinx",
+   "start": {
+    "id": "jinx",
+    "name": "Jinx",
+    "legend": "Jinx - Loose Cannon",
+    "champion": "Jinx - Rebel",
+    "runes": {
+     "Chaos": 6,
+     "Fury": 6
+    },
+    "bfs": [
+     "Grove of the God-Willow",
+     "The Candlelit Sanctum",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Jinx - Rebel"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Treasure Hunter"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      3,
+      "Darius - Trifarian"
+     ],
+     [
+      3,
+      "Ferrous Forerunner"
+     ],
+     [
+      2,
+      "Blood Rush"
+     ],
+     [
+      3,
+      "Gust"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      2,
+      "Hard Bargain"
+     ],
+     [
+      2,
+      "Piercing Light"
+     ],
+     [
+      2,
+      "Rebuke"
+     ],
+     [
+      3,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Super Mega Death Rocket!"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "jinx",
+    "name": "Jinx",
+    "legend": "Jinx - Loose Cannon",
+    "champion": "Jinx - Rebel",
+    "runes": {
+     "Chaos": 6,
+     "Fury": 6
+    },
+    "bfs": [
+     "Grove of the God-Willow",
+     "The Candlelit Sanctum",
+     "Zaun Warrens"
+    ],
+    "list": [
+     [
+      1,
+      "Jinx - Rebel"
+     ],
+     [
+      3,
+      "Tideturner"
+     ],
+     [
+      3,
+      "Traveling Merchant"
+     ],
+     [
+      3,
+      "Treasure Hunter"
+     ],
+     [
+      3,
+      "Kai'Sa - Survivor"
+     ],
+     [
+      3,
+      "Noxus Hopeful"
+     ],
+     [
+      3,
+      "Darius - Trifarian"
+     ],
+     [
+      3,
+      "Ferrous Forerunner"
+     ],
+     [
+      2,
+      "Blood Rush"
+     ],
+     [
+      3,
+      "Gust"
+     ],
+     [
+      1,
+      "Switcheroo"
+     ],
+     [
+      2,
+      "Hard Bargain"
+     ],
+     [
+      2,
+      "Piercing Light"
+     ],
+     [
+      2,
+      "Rebuke"
+     ],
+     [
+      3,
+      "Ride The Wind"
+     ],
+     [
+      1,
+      "Super Mega Death Rocket!"
+     ],
+     [
+      2,
+      "Edge of Night"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.4842479674796746,
+   "best_score": 0.4842479674796746,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.5833333333333334,
+    "pyke": 0.75,
+    "viktor": 0.4583333333333333,
+    "lux": 0.7083333333333334,
+    "lillia": 0.7916666666666666,
+    "khazix": 0.5,
+    "draven": 0.3333333333333333,
+    "diana": 0.5833333333333334,
+    "kennenpack": 0.6666666666666666,
+    "kennenchaos": 0.5416666666666666,
+    "leblanc": 0.4583333333333333,
+    "rengar": 0.2916666666666667,
+    "irelia": 0.5416666666666666,
+    "masteryi": 0.4166666666666667,
+    "azir": 0.9166666666666666,
+    "vex": 0.2916666666666667,
+    "reksai": 0.4583333333333333,
+    "riven": 0.6666666666666666,
+    "evelynn": 0.4166666666666667,
+    "seraphine": 0.8333333333333334,
+    "sett": 0.4166666666666667,
+    "fiora": 0.08333333333333333,
+    "volibear": 0.2916666666666667,
+    "kaisa": 0.4583333333333333,
+    "ezreal": 0.9166666666666666,
+    "settkingpin": 0.375,
+    "ornn": 0.375,
+    "nasus": 0.625
+   },
+   "text": "Legend:\n1 Jinx - Loose Cannon\n\nChampion:\n1 Jinx - Rebel\n\nMain Deck:\n3 Tideturner\n3 Traveling Merchant\n3 Treasure Hunter\n3 Kai'Sa - Survivor\n3 Noxus Hopeful\n3 Darius - Trifarian\n3 Ferrous Forerunner\n2 Blood Rush\n3 Gust\n1 Switcheroo\n2 Hard Bargain\n2 Piercing Light\n2 Rebuke\n3 Ride The Wind\n1 Super Mega Death Rocket!\n2 Edge of Night\n\nBattlefields:\n1 Grove of the God-Willow\n1 The Candlelit Sanctum\n1 Zaun Warrens\n\nRunes:\n6 Chaos Rune\n6 Fury Rune"
+  }
+ ]
+}
