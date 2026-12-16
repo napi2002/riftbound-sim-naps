@@ -1,0 +1,293 @@
+{
+ "commit": "22dff4d",
+ "snapshot_id": 0,
+ "weights": {
+  "kennen": 0.016129032258064516,
+  "yasuowind": 0,
+  "yasuomove": 0,
+  "jhin": 0,
+  "zed": 0,
+  "mel": 0,
+  "vi": 0,
+  "pyke": 0.005376344086021506,
+  "poppy": 0,
+  "jarvan": 0,
+  "viktor": 0.008064516129032258,
+  "yasuo": 0,
+  "lux": 0.002688172043010753,
+  "ahri": 0,
+  "teemo": 0,
+  "jinx": 0,
+  "lillia": 0.06989247311827956,
+  "khazix": 0.013440860215053764,
+  "draven": 0.010752688172043012,
+  "diana": 0.06182795698924731,
+  "kennenpack": 0.016129032258064516,
+  "lucian": 0.005376344086021506,
+  "jax": 0.002688172043010753,
+  "ivernhold": 0,
+  "ivernsvell": 0,
+  "ivernreckoner": 0,
+  "ivernsim": 0,
+  "ivern": 0,
+  "jinxbaron": 0,
+  "kennenchaos": 0.016129032258064516,
+  "leblanc": 0.008064516129032258,
+  "rengar": 0.024193548387096774,
+  "irelia": 0.10483870967741936,
+  "akali": 0,
+  "jayce": 0,
+  "masteryi": 0.043010752688172046,
+  "azir": 0.03225806451612903,
+  "vex": 0.09946236559139784,
+  "reksai": 0.02956989247311828,
+  "riven": 0.016129032258064516,
+  "evelynn": 0.008064516129032258,
+  "mordekaiser": 0,
+  "orianna": 0,
+  "seraphine": 0.002688172043010753,
+  "sett": 0.020161290322580645,
+  "fiora": 0.0967741935483871,
+  "volibear": 0.005376344086021506,
+  "kaisa": 0.05913978494623656,
+  "ezreal": 0.005376344086021506,
+  "settkingpin": 0.020161290322580645,
+  "ornn": 0.056451612903225805,
+  "nasus": 0.13978494623655913
+ },
+ "params": {
+  "R": 12,
+  "M": 40,
+  "N1": 6,
+  "N2": 32,
+  "N3": 200,
+  "BUDGET": null,
+  "prices": null
+ },
+ "games": 95160,
+ "seconds": 11040.971,
+ "results": [
+  {
+   "id": "ivernhold",
+   "start": {
+    "id": "ivernhold",
+    "name": "Ivern (Hold, tournament consensus)",
+    "legend": "Ivern - Green Father",
+    "champion": "Ivern - Nurturer",
+    "runes": {
+     "Calm": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Vilemaw's Lair",
+     "Rockfall Path",
+     "Forbidding Waste"
+    ],
+    "list": [
+     [
+      1,
+      "Ivern - Nurturer"
+     ],
+     [
+      3,
+      "Mutated Mouser"
+     ],
+     [
+      3,
+      "Stalwart Poro"
+     ],
+     [
+      3,
+      "Trusty Ramhound"
+     ],
+     [
+      2,
+      "Iridescent Avian"
+     ],
+     [
+      2,
+      "Frisky Hunter"
+     ],
+     [
+      2,
+      "Hunting Dog"
+     ],
+     [
+      3,
+      "Ultrasoft Poro"
+     ],
+     [
+      1,
+      "Daisy!"
+     ],
+     [
+      1,
+      "Azir - Sovereign"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Hunker Down"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Raucous Anthem"
+     ],
+     [
+      2,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Emperor's Divide"
+     ],
+     [
+      1,
+      "Back Off"
+     ],
+     [
+      2,
+      "Hunting Blind"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "best": {
+    "id": "ivernhold",
+    "name": "Ivern (Hold, tournament consensus)",
+    "legend": "Ivern - Green Father",
+    "champion": "Ivern - Nurturer",
+    "runes": {
+     "Calm": 7,
+     "Order": 5
+    },
+    "bfs": [
+     "Vilemaw's Lair",
+     "Rockfall Path",
+     "Forbidding Waste"
+    ],
+    "list": [
+     [
+      1,
+      "Ivern - Nurturer"
+     ],
+     [
+      3,
+      "Mutated Mouser"
+     ],
+     [
+      3,
+      "Stalwart Poro"
+     ],
+     [
+      3,
+      "Trusty Ramhound"
+     ],
+     [
+      2,
+      "Iridescent Avian"
+     ],
+     [
+      2,
+      "Frisky Hunter"
+     ],
+     [
+      2,
+      "Hunting Dog"
+     ],
+     [
+      3,
+      "Ultrasoft Poro"
+     ],
+     [
+      1,
+      "Daisy!"
+     ],
+     [
+      1,
+      "Azir - Sovereign"
+     ],
+     [
+      3,
+      "Defy"
+     ],
+     [
+      3,
+      "Hunker Down"
+     ],
+     [
+      3,
+      "Discipline"
+     ],
+     [
+      3,
+      "Raucous Anthem"
+     ],
+     [
+      2,
+      "Hidden Blade"
+     ],
+     [
+      2,
+      "Emperor's Divide"
+     ],
+     [
+      1,
+      "Back Off"
+     ],
+     [
+      2,
+      "Hunting Blind"
+     ]
+    ],
+    "label": "Optimised"
+   },
+   "log": [],
+   "start_cost": null,
+   "best_cost": null,
+   "start_score": 0.5744858870967576,
+   "best_score": 0.5744858870967576,
+   "gain_se": 0,
+   "vs": {
+    "kennen": 0.69,
+    "pyke": 0.845,
+    "viktor": 0.5625,
+    "lux": 0.51,
+    "lillia": 0.9025,
+    "khazix": 0.735,
+    "draven": 0.32,
+    "diana": 0.66,
+    "kennenpack": 0.7925,
+    "lucian": 0.5875,
+    "jax": 0.7975,
+    "kennenchaos": 0.4475,
+    "leblanc": 0.6175,
+    "rengar": 0.3525,
+    "irelia": 0.7025,
+    "masteryi": 0.365,
+    "azir": 0.94,
+    "vex": 0.415,
+    "reksai": 0.5825,
+    "riven": 0.66,
+    "evelynn": 0.4275,
+    "seraphine": 0.8975,
+    "sett": 0.4875,
+    "fiora": 0.325,
+    "volibear": 0.2675,
+    "kaisa": 0.2575,
+    "ezreal": 0.75,
+    "settkingpin": 0.535,
+    "ornn": 0.535,
+    "nasus": 0.71
+   },
+   "text": "Legend:\n1 Ivern - Green Father\n\nChampion:\n1 Ivern - Nurturer\n\nMain Deck:\n3 Mutated Mouser\n3 Stalwart Poro\n3 Trusty Ramhound\n2 Iridescent Avian\n2 Frisky Hunter\n2 Hunting Dog\n3 Ultrasoft Poro\n1 Daisy!\n1 Azir - Sovereign\n3 Defy\n3 Hunker Down\n3 Discipline\n3 Raucous Anthem\n2 Hidden Blade\n2 Emperor's Divide\n1 Back Off\n2 Hunting Blind\n\nBattlefields:\n1 Vilemaw's Lair\n1 Rockfall Path\n1 Forbidding Waste\n\nRunes:\n7 Calm Rune\n5 Order Rune"
+  }
+ ]
+}

@@ -410,6 +410,12 @@
    "area": "decks",
    "title": "Ivern hold deck updated to the Radiance-era consensus",
    "detail": "Collected 11 more Ivern Showdown lists from the Radiance period (Budapest, Manila, Sacramento; best finish 127th; no Ivern Top 8 anywhere, and none at the Las Vegas RC). The newer lists add Raucous Anthem (11/11), Iridescent Avian (9/11), Ultrasoft Poro (8/11), Hunker Down (7/11), Hunting Dog (6/11) and Hunting Blind (5/11, plus 4 sideboards), with Hush in 10/11 sideboards; Friendship falls to 4/11. The consensus of these lists scores 55.8% against the Las Vegas field over 400 AI games (6 Calm / 6 Order: 56.0%), against 52.0% for the older consensus and 46.3% for the Melbourne list on the same seeds. It replaces the old list."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "decks",
+   "title": "Ivern hold deck is a local optimum",
+   "detail": "Hill-climb optimiser from the Radiance-era consensus Ivern hold list (12 rounds, 95,160 games against the weighted Vegas field) accepted no single-card swap; the list scores 57.4% and stays as published (quant/data/sim/22dff4d_optimise_ivernhold.json)."
   }
  ]
 }
