@@ -374,6 +374,12 @@
    "area": "engine",
    "title": "Card audit follow-up",
    "detail": "Imperial Decree now kills only units damaged after it resolves. Heart of Dark Ice and Divining Shells abilities can no longer be used on the opponent's turn. Stoic Ferryman, Honeyfruit (Level 6) and Mystic Reversal are now marked partly simulated, so the optimiser no longer assumes their unimplemented text works."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "decks",
+   "title": "Ivern from scratch: cross-entropy search result",
+   "detail": "Two independent cross-entropy searches (12 generations x 96 decks, 38k games each) over all 270 legal Calm/Order cards and 53 battlefields. Re-scored on the fixed engine over 400 games against the weighted Las Vegas field (same opponents and seeds for every deck): pets build 64.0%, Shepherd's Heirloom build 56.5%, the Melbourne tournament list 46.3%. Swapping Ivern - Friend to All for Ivern - Nurturer moved the pets build by only 0.3 points: in 60 games Friend to All was played 53 times but scored his bonus point only 5 times, so the search valued him as a 6-cost 6-Might body. Added the pets build as 'ivernsim'; hill-climb polish is running."
   }
  ]
 }
