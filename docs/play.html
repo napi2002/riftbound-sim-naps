@@ -632,6 +632,9 @@ var RT = (function () {
     { id: "jax", name: "Jax", label: "Los Angeles RQ 162nd · T1WIN", legend: "Jax, Grandmaster at Arms", champion: "Jax, Unmatched", runes: { Body: 6, Calm: 6 },
       bfs: ["Forbidding Waste", "Ornn's Forge", "Sunken Temple"],
       list: L("1 Jax, Unmatched; 3 Brutalizer; 3 Counter Strike; 3 Defy; 3 Discipline; 2 Doran's Blade; 3 First Mate; 3 Guardian Angel; 2 Irelia, Fervent; 3 Irresistible Faefolk; 3 Lucian, Merciless; 2 Punch First; 3 Rampage; 3 Rengar, Trophy Hunter; 3 Scuttle Crab") },
+    { id: "ivernreckoner", name: "Ivern (Four-tag Reckoner combo)", label: "Designed build · Friend to All + Reckoner's Arena", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 8, Order: 4 },
+      bfs: ["Reckoner's Arena", "Forbidding Waste", "Grove of the God-Willow"],
+      list: L("3 Ivern - Friend to All; 3 Soaring Scout; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 3 Hunting Dog; 2 Iridescent Avian; 2 Daisy!; 1 Alpha Wildclaw; 2 Ivern - Nurturer; 3 Friendship; 3 Defy; 2 Block; 2 Not So Fast; 2 Discipline; 1 Flurry of Feathers; 2 Back Off") },
     { id: "ivernsim", name: "Ivern (Pets, sim-optimised)", label: "Sim build · cross-entropy search from scratch", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 3, Order: 9 },
       bfs: ["Hall of Legends", "Bandle Tree", "Windswept Hillock"],
       list: L("3 Ivern - Friend to All; 3 Mordekaiser - Dominating; 3 Hunting Dog; 3 Crimson Pigeons; 3 Soaring Scout; 3 Ivern - Nurturer; 3 Frostcoat Mother; 3 Hungry Wolf; 3 Pakaa Protector; 3 Solari Sunhawk; 3 Lonely Poro; 1 Affectionate Poro; 1 Xin Zhao - Vigilant; 1 Bonds of Strength; 1 Ultrasoft Poro; 1 Azir - Sovereign; 1 Astral Heron; 1 Field Musicians") },
@@ -5635,6 +5638,8 @@ var RT = (function () {
     if (L.exhausted || bi == null || bi === 'base' || !G.bfs[bi] || G.bfs[bi].c === BRUSH) return;
     var own = bi === pi, hasText = (G.bfs[bi].c.P.lines || []).length > 0, edge = brushEdge(G, pi);
     var want = edge > 0 && !(own && hasText && edge <= 3);
+    // Battlefields that pay off whoever holds them are worth more than +1 Might (Reckoner's Arena re-triggers conquer effects such as Ivern - Friend to All's point).
+    if (['reckonersarena', 'groveofthegodwillow', 'powernexus', 'thegrandplaza'].indexOf(norm(G.bfs[bi].c.name)) >= 0) want = false;
     if (!(await confirm(G, pi, L.c.name, 'Exhaust Ivern to replace ' + bfName(G, bi) + ' with a Brush battlefield (pets and Ivern units +1 Might there)?', want))) return;
     L.exhausted = true; G.bfs[bi].orig = G.bfs[bi].c; G.bfs[bi].c = BRUSH;
     log(G, 'Ivern turns ' + G.bfs[bi].orig.name + ' into Brush.', pi);
@@ -6183,6 +6188,11 @@ var RT = (function () {
       keys: ['Jax, Unmatched', 'Brutalizer', 'Lucian, Merciless', 'Rengar, Trophy Hunter', 'Guardian Angel'],
       tips: ['With Jax on the board, hold Equipment and Quick-Draw it in a showdown.', 'Brutalizer gives +2 more Might the turn it is attached: attach before attacking.', 'Use the legend to attach a detached Equipment without paying its Equip cost.'],
       ai: { key: { 'Jax, Unmatched': 3, 'Brutalizer': 1.5, 'Lucian, Merciless': 2, 'Rengar, Trophy Hunter': 2, 'Guardian Angel': 1 }, attack: 'normal', reserve: 1, reinforce: true } },
+    ivernreckoner: { style: 'Four-tag combo / control', source: "Designed build: four-tag engine (Friend to All, Daisy!, Friendship) with the Reckoner's Arena combo and the Melbourne list's reaction suite",
+      plan: "Get all four tags (Bird, Cat, Dog, Poro) on board early: the 2-drops cover each one, Hunting Dog leaves a Bird when it dies, and Friend to All can take the tag you are missing. Once you have all four, Friend to All scores an extra point whenever he conquers or holds, Daisy! costs 5 instead of 9 and enters ready, and Friendship gives +4 Might for 1 energy. The combo: park Friend to All on Reckoner's Arena. When you hold the Arena it re-triggers his conquer effect, so you score 3 points in one hold (the hold, his hold bonus and his conquer bonus). Protect him with Block, Not So Fast, Defy and Alpha Wildclaw.",
+      keys: ['Ivern - Friend to All', "Reckoner's Arena", 'Daisy!', 'Friendship', 'Alpha Wildclaw'],
+      tips: ["Never turn Reckoner's Arena or Grove of the God-Willow into Brush: you lose their hold payoff. Use Brush on the other battlefield.", 'When you play Friend to All, give him the tag you are missing (usually Bird).', 'Alpha Wildclaw (7 Might) next to Friend to All (6 Might) makes him untargetable by enemy spells and abilities.', 'Hold Not So Fast and Block for the turn they try to remove Friend to All from the Arena.', 'Reckoner\'s Arena is only in about one game in three; without it, win with Daisy! and Friendship and take Friend to All\'s bonus point on any conquer.'],
+      ai: { key: { 'Ivern - Friend to All': 3, 'Daisy!': 2.5, 'Alpha Wildclaw': 2, 'Friendship': 1.5, 'Ivern - Nurturer': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
     ivernsim: { style: 'Pets / go-wide midrange', source: 'Sim build: cross-entropy search over every legal Calm/Order card, then hill-climbed against the Las Vegas RC field',
       plan: 'Flood the board with cheap pets (Hunting Dog, Lonely Poro, Soaring Scout, Crimson Pigeons, Hungry Wolf, Frostcoat Mother) so every tag is covered and Ivern - Green Father can turn battlefields into Brush. Ivern - Nurturer digs for more units, Pakaa Protector and Solari Sunhawk hold the line, and Mordekaiser - Dominating closes games.',
       keys: ['Mordekaiser - Dominating', 'Ivern - Nurturer', 'Crimson Pigeons', 'Frostcoat Mother', 'Hungry Wolf'],
