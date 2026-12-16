@@ -350,6 +350,12 @@
    "area": "tier list",
    "title": "Tier list re-run with Jinx Baron, Lucian and Jax; Vegas re-optimisation finished",
    "detail": "Full 46-deck round robin (20 pairs per matchup) on the current engine, adjusted against real post-ban results. New decks: Jinx Baron 57.2% raw / 51.4% adjusted (B), Lucian 64.9% raw / capped at 53.0% (B, no real data yet), Jax 41.3% raw / capped 53.0% (model 53.3%). Vegas re-optimisation finished for all 43 legends: no swap beat the tournament list by more than its noise, so the event lists stand. Lucian (2) and Jax (1) added to the Vegas field weights."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "decks",
+   "title": "Ivern pets deck from the Melbourne Showdown is now playable",
+   "detail": "Added Sadnath's Ivern list (Melbourne Showdown, 24-25 Oct 2026, 48th of 252) with Ivern - Nurturer, Calm 6 / Order 6, and Forbidding Waste, Rockfall Path and Vilemaw's Lair. Every main-deck card is simulated, and the Ivern legend's Brush ability plus the pet cards were scripted in the engine. A 48-game test against 12 top decks finished with no errors and about 48% wins."
   }
  ]
 }
