@@ -735,7 +735,7 @@ var RT = (function () {
     if (got && G.units.some(function (v) { return v.ctrl === pi && v.c.P.extraChannel && !v.dead; }) && p.runeDeck.length) { p.runes.push({ d: p.runeDeck.shift(), ex: true }); got++; log(G, 'Seraphic Wyvern: +1 rune channelled exhausted.', pi); }
     return got;
   }
-  function recycleRune(p, r) { p.runes.splice(p.runes.indexOf(r), 1); p.runeDeck.push(r.d); }
+  function recycleRune(p, r) { var i = r ? p.runes.indexOf(r) : -1; if (i < 0) return false; p.runes.splice(i, 1); p.runeDeck.push(r.d); return true; }
   // Ready gear that can [Add] power of one of these domains (Seal of Discord).
   function powerGear(p, domains) { return p.gear.filter(function (g) { return !g.ex && g.c.P.addPower && (g.c.P.addPower === 'any' || domains.indexOf(g.c.P.addPower) >= 0); }); }
   // Energy you can spend now: ready runes, energy [Add]ed this turn (pool), and ready energy gear (Platewyrm Egg).

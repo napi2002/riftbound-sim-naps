@@ -29,7 +29,7 @@ function worker() {
         const G = await RT.newGame(A, B, { maxTurns: 200, rnd: mulberry32(j.seed) });
         while (G.winner == null) { await RT.aiTurn(G, G.active); await RT.endTurn(G); }
         r = G.winner === j.seat ? 1 : G.winner === 0 || G.winner === 1 ? 0 : 0.5;
-      } catch (e) { r = 0; process.stderr.write('game error: ' + e.message + '\n'); }
+      } catch (e) { r = 0; process.stderr.write('game error: ' + String(e.stack).split('\n').slice(0, 4).join(' | ') + '\n'); }
       out.push(r);
     }
     process.send({ id, out });
