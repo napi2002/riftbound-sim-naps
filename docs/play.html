@@ -632,9 +632,9 @@ var RT = (function () {
     { id: "jax", name: "Jax", label: "Los Angeles RQ 162nd · T1WIN", legend: "Jax, Grandmaster at Arms", champion: "Jax, Unmatched", runes: { Body: 6, Calm: 6 },
       bfs: ["Forbidding Waste", "Ornn's Forge", "Sunken Temple"],
       list: L("1 Jax, Unmatched; 3 Brutalizer; 3 Counter Strike; 3 Defy; 3 Discipline; 2 Doran's Blade; 3 First Mate; 3 Guardian Angel; 2 Irelia, Fervent; 3 Irresistible Faefolk; 3 Lucian, Merciless; 2 Punch First; 3 Rampage; 3 Rengar, Trophy Hunter; 3 Scuttle Crab") },
-    { id: "ivernreckoner", name: "Ivern (Four-tag Reckoner combo)", label: "Designed build · Friend to All + Reckoner's Arena", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 8, Order: 4 },
-      bfs: ["Reckoner's Arena", "Forbidding Waste", "Grove of the God-Willow"],
-      list: L("3 Ivern - Friend to All; 3 Soaring Scout; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 3 Hunting Dog; 2 Iridescent Avian; 2 Daisy!; 1 Alpha Wildclaw; 2 Ivern - Nurturer; 3 Friendship; 3 Defy; 2 Block; 2 Not So Fast; 2 Discipline; 1 Flurry of Feathers; 2 Back Off") },
+    { id: "ivernreckoner", name: "Ivern (Four-tag Reckoner combo)", label: "Designed build · Friend to All + Reckoner's Arena, community core", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 7, Order: 5 },
+      bfs: ["Reckoner's Arena", "Vilemaw's Lair", "Forbidding Waste"],
+      list: L("3 Ivern - Friend to All; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 2 Hunting Dog; 3 Iridescent Avian; 2 Frisky Hunter; 3 Daisy!; 1 Alpha Wildclaw; 1 Ivern - Nurturer; 3 Friendship; 3 Defy; 2 Discipline; 2 Block; 1 Not So Fast; 2 Back Off; 1 Flurry of Feathers; 2 Hidden Blade") },
     { id: "ivernsim", name: "Ivern (Pets, sim-optimised)", label: "Sim build · cross-entropy search from scratch", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 3, Order: 9 },
       bfs: ["Hall of Legends", "Bandle Tree", "Windswept Hillock"],
       list: L("3 Ivern - Friend to All; 3 Mordekaiser - Dominating; 3 Hunting Dog; 3 Crimson Pigeons; 3 Soaring Scout; 3 Ivern - Nurturer; 3 Frostcoat Mother; 3 Hungry Wolf; 3 Pakaa Protector; 3 Solari Sunhawk; 3 Lonely Poro; 1 Affectionate Poro; 1 Xin Zhao - Vigilant; 1 Bonds of Strength; 1 Ultrasoft Poro; 1 Azir - Sovereign; 1 Astral Heron; 1 Field Musicians") },
@@ -2842,7 +2842,7 @@ var RT = (function () {
     if (sc.empoweredMight) c.P.empoweredMight = sc.empoweredMight;
     if (sc.combatEnd) c.P.combatEnd = sc.combatEnd;
     if (sc.play) (c.P.trig.play = c.P.trig.play || []).push({ effs: sc.play });
-    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal', 'powerMod', 'boarReady', 'dreamroot', 'lockUp'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
+    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal', 'powerMod', 'boarReady', 'dreamroot', 'lockUp', 'svell'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
     if (sc.defendFx) (c.P.trig.defend = c.P.trig.defend || []).push({ effs: sc.defendFx });
     if (sc.bfhold) (c.P.trig.bfhold = c.P.trig.bfhold || []).push({ effs: sc.bfhold });
     if (sc.deathknell) c.P.trig.deathknell = [{ effs: sc.deathknell }];
@@ -2998,6 +2998,10 @@ var RT = (function () {
     }
     if (ec.xp) { p.xp -= ec.xp; log(G, g.c.name + ': spend ' + ec.xp + ' XP.', pi); }
     var units = unitsOf(G, pi), best = units.slice().sort(function (a, b) { return a.equips.length - b.equips.length || might(b) - might(a); })[0];
+    if (g.c.P.svell) {   // Svellsongur: copy the unit whose triggers are worth the most (Ivern - Friend to All's point)
+      var svv = function (u) { var t = u.c.P.trig || {}; return (u.c.P.trig && /ivernScore/.test(JSON.stringify(t)) ? 10 : 0) + ['conquer', 'hold', 'attack'].reduce(function (n, k) { return n + (t[k] || []).length; }, 0) - (u.token ? 5 : 0); };
+      best = units.slice().sort(function (a, b) { return svv(b) - svv(a) || might(b) - might(a); })[0];
+    }
     if (!units.length) return { ok: false, why: 'No unit left to attach it to.' };
     var hid = hostUid != null ? hostUid : await ask(G, pi, { type: 'target', title: g.c.name, text: 'Attach to which unit? (+' + g.c.P.equipBonus + ' Might)', cands: units.map(function (u) { return u.uid; }), optional: false, auto: best.uid });
     var host = units.filter(function (u) { return u.uid === hid; })[0] || best;
@@ -4222,6 +4226,9 @@ var RT = (function () {
     if (u.dead) return;
     if (ev === 'move') { if (u.moveTurn !== G.turnNo) { u.moveTurn = G.turnNo; u.moveN = 0; } u.moveN++; }   // moves this turn (Windrider, Kayn)
     await fireTrig(G, u.ctrl, u.c, ev, { src: u, loc: u.loc, srcName: u.c.name });
+    // Svellsongur: each attached copy has the host's text, so the host's triggered abilities fire again for each one
+    var sv = (u.equips || []).filter(function (g) { return g.c.P.svell; });
+    for (var si = 0; si < sv.length && !u.dead && G.winner == null; si++) await fireTrig(G, u.ctrl, u.c, ev, { src: u, loc: u.loc, srcName: 'Svellsongur (copy of ' + u.c.name + ')' });
     // abilities granted by attached Equipment ("When I conquer, ..." on the gear means the equipped unit)
     var eq = (u.equips || []).filter(function (g) { return g.c.P.hostTrig && g.c.P.hostTrig[ev]; });
     for (var i = 0; i < eq.length && !u.dead && G.winner == null; i++) {
@@ -5678,6 +5685,7 @@ var RT = (function () {
     firelightshideout: { sim: 'all', bfconquer: [{ op: 'hideout' }] },
     cosmicvista: { sim: 'all', bfhold: [{ op: 'cosmicVista' }] },
     blossomingdreamroot: { sim: 'all', dreamroot: true },
+    svellsongur: { sim: 'all', svell: true },   // copies the host's triggered abilities (its static text is not copied)
     docksidelockup: { sim: 'all', lockUp: true },
     ahriconfident: { sim: 'all', attackFx: [{ op: 'ahriConf' }] }
   });
@@ -6188,11 +6196,11 @@ var RT = (function () {
       keys: ['Jax, Unmatched', 'Brutalizer', 'Lucian, Merciless', 'Rengar, Trophy Hunter', 'Guardian Angel'],
       tips: ['With Jax on the board, hold Equipment and Quick-Draw it in a showdown.', 'Brutalizer gives +2 more Might the turn it is attached: attach before attacking.', 'Use the legend to attach a detached Equipment without paying its Equip cost.'],
       ai: { key: { 'Jax, Unmatched': 3, 'Brutalizer': 1.5, 'Lucian, Merciless': 2, 'Rengar, Trophy Hunter': 2, 'Guardian Angel': 1 }, attack: 'normal', reserve: 1, reinforce: true } },
-    ivernreckoner: { style: 'Four-tag combo / control', source: "Designed build: four-tag engine (Friend to All, Daisy!, Friendship) with the Reckoner's Arena combo and the Melbourne list's reaction suite",
-      plan: "Get all four tags (Bird, Cat, Dog, Poro) on board early: the 2-drops cover each one, Hunting Dog leaves a Bird when it dies, and Friend to All can take the tag you are missing. Once you have all four, Friend to All scores an extra point whenever he conquers or holds, Daisy! costs 5 instead of 9 and enters ready, and Friendship gives +4 Might for 1 energy. The combo: park Friend to All on Reckoner's Arena. When you hold the Arena it re-triggers his conquer effect, so you score 3 points in one hold (the hold, his hold bonus and his conquer bonus). Protect him with Block, Not So Fast, Defy and Alpha Wildclaw.",
-      keys: ['Ivern - Friend to All', "Reckoner's Arena", 'Daisy!', 'Friendship', 'Alpha Wildclaw'],
-      tips: ["Never turn Reckoner's Arena or Grove of the God-Willow into Brush: you lose their hold payoff. Use Brush on the other battlefield.", 'When you play Friend to All, give him the tag you are missing (usually Bird).', 'Alpha Wildclaw (7 Might) next to Friend to All (6 Might) makes him untargetable by enemy spells and abilities.', 'Hold Not So Fast and Block for the turn they try to remove Friend to All from the Arena.', 'Reckoner\'s Arena is only in about one game in three; without it, win with Daisy! and Friendship and take Friend to All\'s bonus point on any conquer.'],
-      ai: { key: { 'Ivern - Friend to All': 3, 'Daisy!': 2.5, 'Alpha Wildclaw': 2, 'Friendship': 1.5, 'Ivern - Nurturer': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
+    ivernreckoner: { style: 'Four-tag combo / control', source: "Designed build: the community Ivern core (Defy, Discipline, Mouser, Stalwart Poro, Ramhound, Friendship, Back Off, Hidden Blade; Vilemaw's Lair and Forbidding Waste; 7 Calm / 5 Order) with Friend to All as champion, 3 Daisy! and the Reckoner's Arena combo",
+      plan: "Get all four tags (Bird, Cat, Dog, Poro) on board early. Mouser is a Cat, Stalwart Poro a Poro, Ramhound and Hunting Dog Dogs; Iridescent Avian, Frisky Hunter's token and Hunting Dog's token cover Bird, and Friend to All can take the tag you are missing. With all four: Daisy! costs 5 instead of 9, enters ready and stuns when she attacks; Friendship gives +4 Might for 1 energy; Friend to All scores an extra point whenever he conquers or holds. The combo: park Friend to All on Reckoner's Arena. Holding it re-triggers his conquer effect, so one hold scores 3 points. Protect him with Block, Not So Fast, Defy and Alpha Wildclaw.",
+      keys: ['Ivern - Friend to All', 'Daisy!', "Reckoner's Arena", 'Friendship', 'Iridescent Avian'],
+      tips: ["Never turn Reckoner's Arena into Brush: you lose the double trigger. Make Brush on the other battlefield.", 'Mulligan for 2-cost animals of different tags; Bird is the one you are most likely to miss.', 'Alpha Wildclaw (7 Might) next to Friend to All (6 Might) stops enemy spells and abilities from choosing him.', 'Hold Not So Fast or Block for the turn they try to remove Friend to All.', 'All-in option: swap 2 Daisy! for 2 Svellsongur and equip it to Friend to All; each copy triggers his point again, so an Arena hold with one attached scores 5. In AI testing the Daisy! version was clearly stronger, so treat Svellsongur as a high-risk swap.', "Reckoner's Arena is in only about one game in three; otherwise win with Daisy! and Friendship."],
+      ai: { key: { 'Ivern - Friend to All': 3, 'Daisy!': 3, 'Alpha Wildclaw': 2, 'Friendship': 1.5, 'Iridescent Avian': 1.5 }, attack: 'normal', reserve: 1, reinforce: true } },
     ivernsim: { style: 'Pets / go-wide midrange', source: 'Sim build: cross-entropy search over every legal Calm/Order card, then hill-climbed against the Las Vegas RC field',
       plan: 'Flood the board with cheap pets (Hunting Dog, Lonely Poro, Soaring Scout, Crimson Pigeons, Hungry Wolf, Frostcoat Mother) so every tag is covered and Ivern - Green Father can turn battlefields into Brush. Ivern - Nurturer digs for more units, Pakaa Protector and Solari Sunhawk hold the line, and Mordekaiser - Dominating closes games.',
       keys: ['Mordekaiser - Dominating', 'Ivern - Nurturer', 'Crimson Pigeons', 'Frostcoat Mother', 'Hungry Wolf'],
