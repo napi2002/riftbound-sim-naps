@@ -2815,7 +2815,7 @@ var RT = (function () {
     if (sc.empoweredMight) c.P.empoweredMight = sc.empoweredMight;
     if (sc.combatEnd) c.P.combatEnd = sc.combatEnd;
     if (sc.play) (c.P.trig.play = c.P.trig.play || []).push({ effs: sc.play });
-    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal', 'powerMod'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
+    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal', 'powerMod', 'boarReady', 'dreamroot', 'lockUp'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
     if (sc.defendFx) (c.P.trig.defend = c.P.trig.defend || []).push({ effs: sc.defendFx });
     if (sc.bfhold) (c.P.trig.bfhold = c.P.trig.bfhold || []).push({ effs: sc.bfhold });
     if (sc.deathknell) c.P.trig.deathknell = [{ effs: sc.deathknell }];
@@ -3160,6 +3160,15 @@ var RT = (function () {
         (await confirm(G, pi, "Rek'Sai, Breacher", u.c.name + ' has Accelerate: pay 1 energy + 1 ' + dm.join('/') + ' power to have it enter ready?', true))) {
       pay(G, pi, 1, 1, dm); u.ex = false; log(G, u.c.name + ' accelerates and enters ready.', pi);
     }
+    // Firelights' Hideout: after you conquer there, the next unit you play this turn has Accelerate.
+    if (from === 'hand' && !u.token && pp.hideoutTurn === G.turnNo) {
+      pp.hideoutTurn = null;
+      if (u.ex && canPay(pp, 1, 1, dm) && (await confirm(G, pi, "Firelights' Hideout", u.c.name + ' has Accelerate: pay 1 energy + 1 ' + dm.join('/') + ' power to have it enter ready?', true))) {
+        pay(G, pi, 1, 1, dm); u.ex = false; log(G, u.c.name + " accelerates (Firelights' Hideout) and enters ready.", pi);
+      }
+    }
+    // Entrenched Boar: may enter ready, but then it can't move this turn.
+    if (u.c.P.boarReady && u.ex && u.loc !== 'base') { u.ex = false; u.noMove = true; log(G, u.c.name + " enters ready; it can't move this turn.", pi); }
     // Weaponmaster (Azir's Sand Soldiers): may equip one of your Equipment to it for 1 power less.
     if ((u.c.P.kw.weaponmaster || (u.c.name === 'Sand Soldier' && pp.legend.c && pp.legend.c.P.sandWeaponmaster)) && !u.dead) await weaponmaster(G, pi, u);
     G.units.filter(function (v) { return v.ctrl !== pi && v.loc !== 'base' && v.c.P.stunNewUnits; }).forEach(function (v) {
@@ -3964,6 +3973,7 @@ var RT = (function () {
       op.gear.filter(function (g) { return g.loc === bi; }).forEach(function (g) { op.gear.splice(op.gear.indexOf(g), 1); op.trash.push(g); log(G, g.c.name + ' (Deploy) is killed: ' + p.name + ' holds ' + bfName(G, bi) + '.', opp(pi)); });
       scoreBf(G, pi, bi, 'hold');
       if (G.pendingBrush) { var pbh = G.pendingBrush; G.pendingBrush = null; await brushScored(G, pbh.pi, pbh.bi); }
+      await lockUpHold(G, pi, bi);
       p.gear.filter(function (g) { return g.loc === bi && g.c.P.holdReturn; }).forEach(function (g) { p.gear.splice(p.gear.indexOf(g), 1); p.hand.push({ iid: g.iid, c: g.c }); log(G, g.c.name + ' returns to ' + p.name + "'s hand (hold).", pi); });
       var here = unitsAt(G, bi, pi);
       for (var i = 0; i < here.length; i++) {
@@ -4668,11 +4678,22 @@ var RT = (function () {
         var ds = deploySpots(G, pi);
         // AI: a battlefield we hold (the gear survives, and The Good Stuff comes back on the hold), else one nobody holds
         var dsRank = function (i) { return (G.bfs[i].ctrl === pi ? 0 : G.bfs[i].ctrl == null ? 1 : 2) + (unitsAt(G, i, opp(pi)).length ? 0.5 : 0); };
+        if (c.P.lockUp) dsRank = function (i) { var e = unitsAt(G, i, opp(pi)).map(unitValue); return -(e.length ? Math.max.apply(null, e) : -1); };
         var dBest = ds.slice().sort(function (a2, b2) { return dsRank(a2) - dsRank(b2); })[0];
         var dk = await choose(G, pi, c.name, 'Deploy to which battlefield?', ds.map(function (i) { return bfName(G, i); }), false, Math.max(0, ds.indexOf(dBest)));
         gobj.loc = ds[dk || 0]; log(G, c.name + ' is deployed to ' + bfName(G, gobj.loc) + '.', pi);
         p.toBfTurn = G.turnNo; await rakelstake(G, pi, gobj.loc);
         G.deployedAt = gobj.loc;
+        if (c.P.lockUp) {   // Dockside Lock-Up: banish a unit here; when you hold here, kill this to play the banished card for free
+          var lk = G.units.filter(function (v) { return !v.dead && v.loc === gobj.loc && (v.ctrl === pi || (!v.shrouded && v.c.P.untargetable !== 'always')); });
+          var lke = lk.filter(function (v) { return v.ctrl !== pi; }).sort(function (a, b) { return unitValue(b) - unitValue(a); });
+          if (lk.length) {
+            var lid = await ask(G, pi, { type: 'target', title: c.name, text: 'Banish a unit here', cands: lk.map(function (v) { return v.uid; }), optional: false, auto: (lke[0] || lk[0]).uid });
+            var lu = lk.filter(function (v) { return v.uid === lid; })[0] || lke[0] || lk[0];
+            removeUnit(G, lu); lu.dead = true; if (!lu.token) gobj.locked = { iid: lu.iid, c: lu.c, owner: lu.owner };
+            log(G, c.name + ' banishes ' + lu.c.name + '.', pi); updateControl(G);
+          }
+        }
       }
       p.gear.push(gobj);
       if (c.P.kw.deploy && G.deployedAt != null) { var dl = G.deployedAt; G.deployedAt = null; await fireLegend(G, pi, 'deployGear', { loc: dl }); }
@@ -4821,6 +4842,11 @@ var RT = (function () {
     var A = G.players[pi], D = G.players[opp(pi)], i;
     log(G, '⚔ Combat at ' + bfName(G, bi) + ': ' + attackers.map(function (u) { return u.c.name; }).join(', ') + ' vs ' + defenders.map(function (u) { return u.c.name; }).join(', ') + '.', pi);
     var bn = norm(G.bfs[bi].c.name);
+    if (bn === 'durandmemorial' && defenders.length) {   // Durand Memorial: when you defend here, give a unit you control here Tank this combat
+      var dm0 = defenders.slice().sort(function (a, b) { return might(b) - might(a); })[0];
+      dm0.turnKw = { turn: G.turnNo, kw: Object.assign({}, dm0.turnKw && dm0.turnKw.turn === G.turnNo ? dm0.turnKw.kw : {}, { tank: true }) };
+      log(G, 'Durand Memorial gives ' + dm0.c.name + ' Tank this combat.', opp(pi));
+    }
     if (bn === 'thresholdofthegray') { A.pool = (A.pool || 0) + 1; D.pool = (D.pool || 0) + 1; log(G, 'Threshold of the Gray: both players add 1 energy.', pi); }
     G.combatAtt = attackers;
     // defender's triggers go on the chain last, so they resolve first (383.3.d.1, 466.2.d.1)
@@ -4905,12 +4931,12 @@ var RT = (function () {
     att = unitsAt(G, bi, pi); def = unitsAt(G, bi, opp(pi));
     if (G.stats) { var cs = G.stats[pi]; cs.attacks++; if (att.length && !def.length) cs.attacksWon++; else if (att.length) cs.attacksBounced++; else cs.attacksLost++; }
     G.combatReport = null;
-    if (att.length && !def.length) { report.result = A.name + (pi === 0 ? ' win' : ' wins') + ' and conquer' + (pi === 0 ? '' : 's') + ' ' + bfName(G, bi) + '.'; report.winner = pi; await fireLegend(G, pi, 'winCombat', { loc: bi }); await conquer(G, pi, bi, att); }
+    if (att.length && !def.length) { report.result = A.name + (pi === 0 ? ' win' : ' wins') + ' and conquer' + (pi === 0 ? '' : 's') + ' ' + bfName(G, bi) + '.'; report.winner = pi; await fireLegend(G, pi, 'winCombat', { loc: bi }); await dreamroot(G, pi, bi); await conquer(G, pi, bi, att); }
     else if (att.length && def.length) {
       att.forEach(function (u) { u.loc = 'base'; });
       report.result = 'Both sides survive: the attackers go back to base and ' + D.name + ' keep' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + '.'; report.winner = -1;
       log(G, 'Both sides survive: attackers return to base.', pi);
-    } else if (!att.length && def.length) { report.result = D.name + ' defend' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + ': every attacker died.'; report.winner = opp(pi); await fireLegend(G, opp(pi), 'winCombat', { loc: bi }); if (G.bfs[bi].ctrl !== opp(pi)) await conquer(G, opp(pi), bi, unitsAt(G, bi, opp(pi))); log(G, D.name + ' hold' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + '.', opp(pi)); }
+    } else if (!att.length && def.length) { report.result = D.name + ' defend' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + ': every attacker died.'; report.winner = opp(pi); await fireLegend(G, opp(pi), 'winCombat', { loc: bi }); await dreamroot(G, opp(pi), bi); if (G.bfs[bi].ctrl !== opp(pi)) await conquer(G, opp(pi), bi, unitsAt(G, bi, opp(pi))); log(G, D.name + ' hold' + (pi === 0 ? 's' : '') + ' ' + bfName(G, bi) + '.', opp(pi)); }
     else { report.result = 'Everyone died. ' + bfName(G, bi) + ' is now open.'; report.winner = -1; }
     G.combatAt = null; updateControl(G);
   }
@@ -5583,6 +5609,37 @@ var RT = (function () {
     if (!(await confirm(G, pi, 'Brush', 'Swap Brush back to ' + b.orig.name + '?', brushEdge(G, pi) < 0))) return;
     b.c = b.orig; b.orig = null; log(G, G.players[pi].name + ' swap' + (pi === 0 ? '' : 's') + ' Brush back to ' + b.c.name + '.', pi);
   }
+  // Blossoming Dreamroot: when you win a combat at its battlefield, draw 1.
+  async function dreamroot(G, pi, bi) {
+    G.players[pi].gear.filter(function (g) { return g.loc === bi && g.c.P.dreamroot; }).forEach(function (g) { drawOne(G, pi); log(G, g.c.name + ': won a combat here, draw 1.', pi); });
+  }
+  // Dockside Lock-Up: when you hold its battlefield, kill it to play the banished card ignoring its cost.
+  async function lockUpHold(G, pi, bi) {
+    var p = G.players[pi], gs = p.gear.filter(function (g) { return g.loc === bi && g.c.P.lockUp && g.locked; });
+    for (var i = 0; i < gs.length; i++) {
+      var g = gs[i], lc = g.locked;
+      if (!(await confirm(G, pi, g.c.name, 'Kill Dockside Lock-Up to play ' + lc.c.name + ' for free?', true))) continue;
+      p.gear.splice(p.gear.indexOf(g), 1); p.trash.push(g); g.locked = null;
+      log(G, g.c.name + ' is killed: ' + p.name + ' play' + (pi === 0 ? '' : 's') + ' ' + lc.c.name + ' for free.', pi);
+      var u = makeUnit(G, pi, lc.c, lc.iid, bi, false, false); u.owner = lc.owner; updateControl(G); await unitEntered(G, pi, u, 'banish');
+    }
+  }
+  // Radiance additions for Calm/Order decks
+  Object.assign(OPS, {
+    hideout: async function (G, pi) { G.players[pi].hideoutTurn = G.turnNo; log(G, "Firelights' Hideout: the next unit you play this turn has Accelerate.", pi); },
+    ahriConf: async function (G, pi, e, tg, ctx) { var me = ctx.src; if (me && !me.dead && unitsAt(G, me.loc, opp(pi)).length) { me.temp += 1; log(G, me.c.name + ' reduced an enemy\'s Might: +1 Might this turn.', pi); } },
+    cosmicVista: async function (G, pi, e, tg, ctx) { if (!G.players[pi].runeDeck.length) addPoints(G, pi, 1, 'Cosmic Vista'); }
+  });
+  Object.assign(OPS_VALUE, { hideout: function () { return 0.5; }, cosmicVista: function (G, pi) { return G.players[pi].runeDeck.length ? 0 : 14; } });
+  Object.assign(CARD_SCRIPTS, {
+    entrenchedboar: { sim: 'all', boarReady: true },
+    durandmemorial: { sim: 'all' },
+    firelightshideout: { sim: 'all', bfconquer: [{ op: 'hideout' }] },
+    cosmicvista: { sim: 'all', bfhold: [{ op: 'cosmicVista' }] },
+    blossomingdreamroot: { sim: 'all', dreamroot: true },
+    docksidelockup: { sim: 'all', lockUp: true },
+    ahriconfident: { sim: 'all', attackFx: [{ op: 'ahriConf' }] }
+  });
   Object.assign(LEGEND_SCRIPTS, {
     iverngreenfather: { on: { conquer: ivernBrush, hold: ivernBrush } }
   });

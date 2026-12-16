@@ -356,6 +356,12 @@
    "area": "decks",
    "title": "Ivern pets deck from the Melbourne Showdown is now playable",
    "detail": "Added Sadnath's Ivern list (Melbourne Showdown, 24-25 Oct 2026, 48th of 252) with Ivern - Nurturer, Calm 6 / Order 6, and Forbidding Waste, Rockfall Path and Vilemaw's Lair. Every main-deck card is simulated, and the Ivern legend's Brush ability plus the pet cards were scripted in the engine. A 48-game test against 12 top decks finished with no errors and about 48% wins."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "engine",
+   "title": "Radiance cards for Calm/Order decks",
+   "detail": "Added the Radiance cards Ivern decks can use: Entrenched Boar, Ahri - Confident, Dockside Lock-Up (banishes a unit, then replays it for free when you hold), Blossoming Dreamroot, and the battlefields Durand Memorial, Firelights' Hideout and Cosmic Vista. 53 of the 57 Radiance cards legal for Ivern are now simulated. Still missing: Battlefield Armorer, Black Market, Heimerdinger - Academy Instructor and Neeko - Blending In."
   }
  ]
 }
