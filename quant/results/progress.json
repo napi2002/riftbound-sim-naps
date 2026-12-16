@@ -398,6 +398,12 @@
    "area": "decks",
    "title": "Ivern Svellsongur all-in deck",
    "detail": "Added 'Ivern (Svellsongur all-in)': the four-tag Reckoner deck with 3 Svellsongur. A forced scenario confirms the engine scores the combo correctly. Holding with Friend to All and all four tags gives 2/3/4 points with 0/1/2 Svellsongur on a normal battlefield, and 3/5/7 points on Reckoner's Arena. Under AI play it wins only 42.0% over 400 games against the Vegas field, because the AI rarely lines up tags, equips and the hold. It is meant for a human pilot."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "decks",
+   "title": "Ivern hold deck: tournament consensus",
+   "detail": "Added 'Ivern (Hold, tournament consensus)'. It uses the most-played card and count in each slot across ~20 published Ivern lists: Nurturer, 7 Calm / 5 Order, and Vilemaw's Lair, Rockfall Path and Forbidding Waste. It scores 52.0% against the Las Vegas field over 400 AI games, versus 46.3% for the Melbourne list on the same seeds. The guide includes the consensus sideboard (Hush, Decree of Focus, Disarming Rake, Vilemaw, Friend to All) and matchup notes."
   }
  ]
 }
