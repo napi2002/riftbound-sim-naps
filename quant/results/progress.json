@@ -362,6 +362,12 @@
    "area": "engine",
    "title": "Radiance cards for Calm/Order decks",
    "detail": "Added the Radiance cards Ivern decks can use: Entrenched Boar, Ahri - Confident, Dockside Lock-Up (banishes a unit, then replays it for free when you hold), Blossoming Dreamroot, and the battlefields Durand Memorial, Firelights' Hideout and Cosmic Vista. 53 of the 57 Radiance cards legal for Ivern are now simulated. Still missing: Battlefield Armorer, Black Market, Heimerdinger - Academy Instructor and Neeko - Blending In."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "engine",
+   "title": "Card audit of the Ivern pool: 16 rules fixes",
+   "detail": "Checked all 365 cards legal in an Ivern deck against their printed text. Fixed: Kennen, Keeper of Balance's stun and Unchecked Power (each had its effect overwritten by another card's), Ravenbloom Conservatory (its defend trigger never fired), Back Off (drew even when played from Hidden), Shepherd's Heirloom (equip now spends 1 XP), Blade of the Ruined King (equip now kills a friendly unit), Risen Altar (Empower discount now applies), Shield and Assault now add up across sources (For Demacia!, Block, Consult the Heavens, Disciple of Shen with Taric), Caitlyn - Patrolling (Backline), Thwonk (attacking units only), Ruined Monastery (channel only if you discard), Heroic Charge (can target units in base), Vilemaw and Ambessa (count Assault and Shield in combat). Hunters' Circle is now marked unsimulated because its discount was never implemented."
   }
  ]
 }

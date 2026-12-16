@@ -1030,6 +1030,8 @@ var RT = (function () {
         if ((em = rest.match(/(\d+) energy/))) ec.energy = +em[1];
         (rest.match(/(\w+) rune/g) || []).forEach(function (x) { var d = x.split(' ')[0]; ec.power.push(d === 'rainbow' ? 'any' : d[0].toUpperCase() + d.slice(1)); });
         if ((em = rest.match(/recycle (\d+) cards? from your trash/i))) ec.recycleTrash = +em[1];
+        if ((em = rest.match(/spend (\d+) xp/i))) ec.xp = +em[1];
+        if (/kill a friendly unit/i.test(rest)) ec.killFriendly = true;
         P.equipCost = ec;
         return;
       } // rest is the equip cost
@@ -1095,6 +1097,15 @@ var RT = (function () {
   function inst(c) { return { iid: UID++, c: c }; }
   function opp(pi) { return 1 - pi; }
   function deflectN(u) { var d = kwOf(u).deflect; return d === true ? 1 : (d || 0); }   // Deflect X: X extra power to choose me
+  // Assault and Shield values from separate sources add together; other keywords just merge.
+  function mergeKw(k, add) {
+    var r = Object.assign({}, k);
+    Object.keys(add).forEach(function (key) {
+      if ((key === 'assault' || key === 'shield') && r[key] && add[key]) r[key] = (r[key] === true ? 1 : +r[key]) + (add[key] === true ? 1 : +add[key]);
+      else r[key] = add[key];
+    });
+    return r;
+  }
   function kwOf(u) {
     var k = u.c.P ? u.c.P.kw : {};
     var lv = u.c.P && u.c.P.levelKw;
@@ -1102,20 +1113,20 @@ var RT = (function () {
     if (u.equips && u.equips.some(function (g) { return g.c.P.grantKw; })) { k = Object.assign({}, k); u.equips.forEach(function (g) { if (g.c.P.grantKw) Object.assign(k, g.c.P.grantKw); }); }
     // Nov 2026 decks: keywords while Mighty (Fiora, Victorious), chosen on becoming ready (Jayce, Hammer in Hand),
     // at three Empowers (Kayle, Justified), and Ganking from friendly gear here (Portable Portal)
-    if (u.c.P.mightyKw && baseMight(u) + (u.G ? auraMight(u.G, u) + bfMightBonus(u) : 0) >= 5) k = Object.assign({}, k, u.c.P.mightyKw);
-    if (u.turnKw && u.G && u.turnKw.turn === u.G.turnNo) k = Object.assign({}, k, u.turnKw.kw);
-    if (u.c.P.empoweredKw && u.empowered) k = Object.assign({}, k, u.c.P.empoweredKw);
-    if (u.c.P.empKw && (u.empCount || 0) >= 3) k = Object.assign({}, k, u.c.P.empKw);
+    if (u.c.P.mightyKw && baseMight(u) + (u.G ? auraMight(u.G, u) + bfMightBonus(u) : 0) >= 5) k = mergeKw(k, u.c.P.mightyKw);
+    if (u.turnKw && u.G && u.turnKw.turn === u.G.turnNo) k = mergeKw(k, u.turnKw.kw);
+    if (u.c.P.empoweredKw && u.empowered) k = mergeKw(k, u.c.P.empoweredKw);
+    if (u.c.P.empKw && (u.empCount || 0) >= 3) k = mergeKw(k, u.c.P.empKw);
     if (u.G && u.equips && u.equips.length) { var lgL = u.G.players[u.ctrl].legend; if (lgL && lgL.c && lgL.c.P.equipAssault) k = Object.assign({}, k, { assault: (+k.assault || 0) + u.equips.length }); }
     if (u.G && u.loc !== 'base' && u.G.players[u.ctrl].gear.some(function (g) { return g.loc === u.loc && g.c.P.gankHere; })) k = Object.assign({}, k, { ganking: true });
     if (u.G) {   // Ivern block: keyword auras
       var G1 = u.G, add = null, mates = G1.units.filter(function (v) { return v !== u && v.ctrl === u.ctrl && !v.dead && v.loc === u.loc; });
       if (u.loc !== 'base' && mates.some(function (v) { return v.c.P.deflectHere; }) && !k.deflect) add = Object.assign(add || {}, { deflect: 1 });
-      if (u.c.P.pairKw && u.loc !== 'base' && mates.length === 1) add = Object.assign(add || {}, u.c.P.pairKw);
+      if (u.c.P.pairKw && u.loc !== 'base' && mates.length === 1) add = mergeKw(add || {}, u.c.P.pairKw);
       if (u.buff && !k.deflect && G1.players[u.ctrl].gear.some(function (g) { return g.c.P.buffedDeflect; })) add = Object.assign(add || {}, { deflect: 1 });
-      if (!k.shield && mates.some(function (v) { return v.c.P.shieldHereAura; })) add = Object.assign(add || {}, { shield: 1 });
+      if (mates.some(function (v) { return v.c.P.shieldHereAura; })) add = mergeKw(add || {}, { shield: 1 });
       if (u.token && G1.units.some(function (v) { return v.ctrl === u.ctrl && !v.dead && v.c.P.lilliaTokens; })) add = Object.assign(add || {}, { tank: true });
-      if (add) k = Object.assign({}, k, add);
+      if (add) k = mergeKw(k, add);
     }
     return u.kwx ? Object.assign({}, k, u.kwx) : k;
   }
@@ -1130,10 +1141,17 @@ var RT = (function () {
       (u.c.P.bonusMight && u.G ? u.c.P.bonusMight(u.G, u) : 0);
   }
   // Does this unit deal combat damage? (stunned units don't; Orianna, Exquisite needs a friendly gear at her location)
+  function combatRole(G, u) { return G && G.combatAt != null && u.loc === G.combatAt ? (G.combatAtt && G.combatAtt.indexOf(u) >= 0 ? 'att' : 'def') : undefined; }
+  // A unit is attacking if it is one of the active player's units in the current combat or showdown.
+  function isAttacking(G, u) {
+    if (u.loc === 'base' || u.ctrl !== G.active) return false;
+    if (G.combatAtt && G.combatAt != null) return G.combatAtt.indexOf(u) >= 0;
+    return G.showdownAt != null && u.loc === G.showdownAt;
+  }
   function dealsDamage(u) {
     if (u.stun) return false;
     if (u.c.P.noCombatDamage && (typeof u.c.P.noCombatDamage !== 'function' || u.c.P.noCombatDamage(u))) return false;   // Graves, Blasting Through deals his damage on attack/defend instead
-    if (u.G && u.loc !== 'base' && u.G.units.some(function (v) { return v.ctrl !== u.ctrl && !v.dead && v.loc === u.loc && v.c.P.vilemaw && might(u) < might(v); })) return false;   // Vilemaw
+    if (u.G && u.loc !== 'base' && u.G.units.some(function (v) { return v.ctrl !== u.ctrl && !v.dead && v.loc === u.loc && v.c.P.vilemaw && might(u, combatRole(u.G, u)) < might(v, combatRole(u.G, v)); })) return false;   // Vilemaw
     if (u.c.P.needsGearHere && u.G && !gearAtLoc(u.G, u.ctrl, u.loc)) return false;
     return true;
   }
@@ -2483,7 +2501,7 @@ var RT = (function () {
       log(G, u.c.name + ': extra cost paid, ready with +2 Might.', pi);
     },
     beginningDraw: async function (G, pi) { if (G.phase === 'beginning' && G.active === pi) { drawOne(G, pi); log(G, 'It is the Beginning Phase: draw 1 more.', pi); } },
-    drawIf: async function (G, pi, e) { for (var i = 0; i < e.n; i++) drawOne(G, pi); log(G, G.players[pi].name + ' draw' + (pi === 0 ? '' : 's') + ' ' + e.n + '.', pi); }
+    drawIf: async function (G, pi, e, tg, ctx) { if (ctx && ctx.fromHand === false) return; for (var i = 0; i < e.n; i++) drawOne(G, pi); log(G, G.players[pi].name + ' draw' + (pi === 0 ? '' : 's') + ' ' + e.n + '.', pi); }
   };
   // AI strength (4 = level 3 scored by the self-play model EVAL_MODEL instead of hand-set weights):
   // 0 = greedy card-by-card (frozen baseline), 1 = also scores gear/unit abilities and combo enablers,
@@ -2784,6 +2802,7 @@ var RT = (function () {
     sunkentemple: { sim: [0], bfconquer: [{ op: 'sunken' }] },
     targonspeak: { sim: [0], bfconquer: [{ op: 'targon' }] },
     minefield: { sim: [0], bfconquer: [{ op: 'burn', n: 2 }] },
+    ruinedmonastery: { sim: 'all', bfconquer: [{ op: 'discard', n: 1, opt: true, gate: true }, { op: 'channel', n: 1, exhausted: true }] },
     duskroselab: { sim: [0] }, starspring: { sim: [0] }, windswepthillock: { sim: [0] }, backalleybar: { sim: [0] }, voidgate: { sim: [0] }, abandonedhall: { sim: [0] },
     // Counters: offered as reactions when the opponent casts a spell.
     defy: { sim: [1], counter: { maxEnergy: 4, maxPower: 1 } },
@@ -2951,6 +2970,8 @@ var RT = (function () {
     if (!okD) return { ok: false, why: 'Equip needs ' + equipCostText(g.c) + '.' };
     if (!okA && !canEquipAlt(G, pi, g)) return { ok: false, why: 'Equip needs ' + equipCostText(g.c) + (g.c.P.equipAltExhaust ? ' or another ready unit to exhaust' : '') + '.' };
     if (p.trash.length < ec.recycleTrash) return { ok: false, why: 'Equip needs ' + ec.recycleTrash + ' cards in your trash.' };
+    if (ec.xp && (p.xp || 0) < ec.xp) return { ok: false, why: 'Equip needs ' + ec.xp + ' XP.' };
+    if (ec.killFriendly && unitsOf(G, pi).length < 2) return { ok: false, why: 'Equip needs another friendly unit to kill.' };
     return { ok: true };
   }
   function canEquipAlt(G, pi, g) { return g.c.P.equipAltExhaust && unitsOf(G, pi).filter(function (u) { return !u.ex; }).length >= 2;
@@ -2960,7 +2981,16 @@ var RT = (function () {
     if (!chk.ok) return chk;
     if (G.probe) probeHit(G, actDesc(G, 'equip', pi, [g, hostUid]));
     var p = G.players[pi], ec = g.c.P.equipCost || { energy: 0, power: [], recycleTrash: 0 };
+    if (ec.killFriendly) {   // Blade of the Ruined King: kill a friendly unit as part of the cost (not the one it attaches to)
+      var kc = unitsOf(G, pi).slice().sort(function (a, b) { return unitValue(a) - unitValue(b); }), keep = kc[kc.length - 1];
+      var kpool = kc.filter(function (u) { return u !== keep; });
+      var kid = await ask(G, pi, { type: 'target', title: g.c.name, text: 'Equip cost: kill a friendly unit', cands: kpool.map(function (u) { return u.uid; }), optional: false, auto: kpool[0].uid });
+      var kv = kpool.filter(function (u) { return u.uid === kid; })[0] || kpool[0];
+      log(G, g.c.name + ': ' + kv.c.name + ' is killed to pay the Equip cost.', pi); await killUnit(G, kv, 'cost'); await checkDeaths(G);
+    }
+    if (ec.xp) { p.xp -= ec.xp; log(G, g.c.name + ': spend ' + ec.xp + ' XP.', pi); }
     var units = unitsOf(G, pi), best = units.slice().sort(function (a, b) { return a.equips.length - b.equips.length || might(b) - might(a); })[0];
+    if (!units.length) return { ok: false, why: 'No unit left to attach it to.' };
     var hid = hostUid != null ? hostUid : await ask(G, pi, { type: 'target', title: g.c.name, text: 'Attach to which unit? (+' + g.c.P.equipBonus + ' Might)', cands: units.map(function (u) { return u.uid; }), optional: false, auto: best.uid });
     var host = units.filter(function (u) { return u.uid === hid; })[0] || best;
     var doms = ec.power.filter(function (d) { return d !== 'any'; });
@@ -3207,7 +3237,7 @@ var RT = (function () {
     }
   }
   function voidBonus(G, u) { return u.loc !== 'base' && bfNorm(G, u.loc) === 'voidgate' ? 1 : 0; }
-  function aiGateOk(G, pi, e) { return e.op === 'burn' ? G.players[pi].deck.length > 8 : true; }
+  function aiGateOk(G, pi, e) { return e.op === 'burn' ? G.players[pi].deck.length > 8 : e.op === 'discard' ? G.players[pi].hand.length >= 2 : true; }
   function addGold(G, pi, n, src) {
     for (var i = 0; i < n; i++) G.players[pi].gear.push({ iid: UID++, c: GOLD, ex: true, token: true });
     log(G, (src ? src + ': ' : '') + G.players[pi].name + ' get' + (pi === 0 ? '' : 's') + ' ' + n + ' Gold token' + (n > 1 ? 's' : '') + ' (exhausted).', pi);
@@ -3508,7 +3538,7 @@ var RT = (function () {
     voidRush: function () { return 3; }, promisingFuture: function () { return 3; }, alphaStrike: function () { return 0; }
   });
   function T2(sel, where, extra) { return T(sel, where, extra); }
-  var EMP = function (label, energy, power, domain, extra) { return Object.assign({ label: label, energy: energy, power: power, domain: domain, exhaust: false, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] }, extra || {}); };
+  var EMP = function (label, energy, power, domain, extra) { return Object.assign({ label: label, energy: energy, power: power, domain: domain, exhaust: false, empower: true, req: function (G, u) { return u.empowered ? 'Already empowered.' : null; }, effs: [{ op: 'empowerSelf' }] }, extra || {}); };
   Object.assign(CARD_SCRIPTS, {
     // Jayce
     jaycebrilliantinventor: { sim: [0], play: [{ op: 'readySomething' }], readyOnGear: true },
@@ -4232,7 +4262,7 @@ var RT = (function () {
       if (t.notHere && ctx.src && u.loc === ctx.src.loc) return false;
       if (t.noTemporary && kwOf(u).temporary) return false;
       if (t.notIt && ctx.it && u === ctx.it) return false;
-      if (t.attacking && u.loc === 'base') return false;
+      if (t.attacking && !isAttacking(G, u)) return false;
       if (t.domain && cardDomains(u.c).indexOf(t.domain) < 0) return false;
       if (t.vsFury && u.loc !== vsFury(G, pi)) return false;
       if (u.ctrl !== pi && u.c.P.untargetLevel && G.players[u.ctrl].xp >= u.c.P.untargetLevel) return false;
@@ -4331,7 +4361,7 @@ var RT = (function () {
       var e = effs[i], tg = [];
       ctx.it = it;
       var pre = needsChoice(e) && queue && queue.length;
-      if (e.opt && !needsChoice(e) && !(await confirm(G, pi, src, (e.gate ? describeEffect(e) + ' to: ' + describeEffects(effs.slice(i + 1)) : describeEffect(e)) + '?', e.op !== 'discard' && (!e.gate || aiGateOk(G, pi, e))))) { log(G, src + ': declined.', pi); if (e.gate) break; continue; }
+      if (e.opt && !needsChoice(e) && !(await confirm(G, pi, src, (e.gate ? describeEffect(e) + ' to: ' + describeEffects(effs.slice(i + 1)) : describeEffect(e)) + '?', (e.gate ? aiGateOk(G, pi, e) : e.op !== 'discard')))) { log(G, src + ': declined.', pi); if (e.gate) break; continue; }
       if (e.t) {
         if (e.t.sel === 'self') { if (ctx.src && !ctx.src.dead) tg = [ctx.src]; }
         else if (e.t.sel === 'it') { if (it && !it.dead) tg = [it]; }
@@ -4851,6 +4881,7 @@ var RT = (function () {
     G.combatAtt = attackers;
     // defender's triggers go on the chain last, so they resolve first (383.3.d.1, 466.2.d.1)
     for (i = 0; i < defenders.length; i++) await fireUnit(G, defenders[i], 'defend');
+    if (defenders.length && G.bfs[bi].c.P.trig && G.bfs[bi].c.P.trig.defend) await fireBf(G, opp(pi), bi, 'defend');   // battlefield "when you defend here" (Ravenbloom Conservatory)
     for (i = 0; i < attackers.length; i++) {
       await fireUnit(G, attackers[i], 'attack');
       var dz = kwOf(attackers[i]).disarm;
@@ -5183,7 +5214,7 @@ var RT = (function () {
   });
   Object.assign(OPS, {
     extraTurn: async function (G, pi, e, tg, ctx) { (G.extraTurns = G.extraTurns || []).push(pi); log(G, (ctx.srcName || 'Effect') + ': ' + G.players[pi].name + ' will take another turn after this one.', pi); },
-    exhaustFriendly: async function (G, pi) { unitsOf(G, pi).forEach(function (u) { u.ex = true; }); },
+    exhaustAllFriendly: async function (G, pi) { unitsOf(G, pi).forEach(function (u) { u.ex = true; }); },
     barbara: async function (G, pi, e, tg, ctx) {   // Tomb-Raider Barbara: with 7+ runes, disempower an Empowered enemy gear or kill one
       if (G.players[pi].runes.length < 7) return;
       var o = G.players[opp(pi)], all = o.gear.filter(function (g) { return !g.token; }).map(function (g) { return { g: g, host: null }; });
@@ -5202,7 +5233,7 @@ var RT = (function () {
   });
   Object.assign(OPS_VALUE, {
     extraTurn: function () { return 9; },
-    exhaustFriendly: function (G, pi) { return -0.3 * unitsOf(G, pi).filter(function (u) { return !u.ex; }).length; },
+    exhaustAllFriendly: function (G, pi) { return -0.3 * unitsOf(G, pi).filter(function (u) { return !u.ex; }).length; },
     barbara: function (G, pi) { return G.players[pi].runes.length >= 7 && (G.players[opp(pi)].gear.some(function (g) { return !g.token; }) || G.units.some(function (u) { return u.ctrl !== pi && u.equips.length; })) ? 2 : 0; }
   });
   // Unchecked Power: 12 to every unit at a battlefield. Worth it when the enemy loses more there than we do.
@@ -5438,13 +5469,13 @@ var RT = (function () {
     momentarycompanion: { sim: 'all', play: [{ op: 'tempIfNotTurn' }] },
     stalwartgoatherd: { sim: 'all', play: [{ op: 'killGear' }] },
     sneakydeckhand: { sim: 'all', playOpen: true },
-    hunterscircle: { sim: 'all' },   // cost discount for the first unit/gear played there: rarely matters (the AI plays units to base)
+    hunterscircle: { sim: [] },   // cost discount for the first unit/gear played there: rarely matters (the AI plays units to base)
     clocktowerguardian: { sim: 'all', play: [{ op: 'predictN', n: 3 }], holdFx: [{ op: 'predictN', n: 3 }], deathknell: [{ op: 'banishPlayTop' }] },
     // Nasus
     findyourcenter: { sim: 'all', costMod: function (G, pi) { return G.players[opp(pi)].points >= 5 ? -2 : 0; }, effs: [{ op: 'draw', n: 1 }, { op: 'channel', n: 1 }] },
     ravenbloomstudent: { sim: 'all', spellMight: 1 },
     timewarp: { sim: 'all', effs: [{ op: 'extraTurn' }], banishSelf: true },
-    uncheckedpower: { sim: 'all', effs: [{ op: 'exhaustFriendly' }, { op: 'dealAllBf', n: 12 }] },
+    uncheckedpower: { sim: 'all', effs: [{ op: 'exhaustAllFriendly' }, { op: 'dealAllBf', n: 12 }] },
     hush: { sim: 'all', counter: { minPower: 2 } },
     tombraiderbarbara: { sim: 'all', play: [{ op: 'barbara' }] },
     nasusguardianofknowledge: { sim: 'all', channelOnEnemyDeathHere: true },
@@ -5730,7 +5761,7 @@ var RT = (function () {
     },
     ambessaKill: async function (G, pi, e, tg, ctx) {
       var me = ctx.src; if (!me || me.dead || !me.empowered) return;
-      var en = unitsAt(G, me.loc, opp(pi)).filter(function (u) { return might(u) < might(me); }).sort(function (a, b) { return unitValue(b) - unitValue(a); });
+      var en = unitsAt(G, me.loc, opp(pi)).filter(function (u) { return might(u, combatRole(G, u)) < might(me, 'att'); }).sort(function (a, b) { return unitValue(b) - unitValue(a); });
       if (en.length) { log(G, me.c.name + ' kills ' + en[0].c.name + '.', pi); await killUnit(G, en[0]); }
     },
     smith: async function (G, pi, e, tg, ctx) {
@@ -5783,7 +5814,7 @@ var RT = (function () {
     },
     lastStand: async function (G, pi, e, tg, ctx) { tg.forEach(function (u) { u.temp += might(u); u.kwx = Object.assign({}, u.kwx || {}, { temporary: true }); log(G, ctx.srcName + ' doubles ' + u.c.name + "'s Might this turn; it gains Temporary.", pi); }); },
     selfBuffStack: async function (G, pi, e, tg, ctx) { var u = ctx.src; if (u && !u.dead) { u.buff = (u.buff || 0) + 1; log(G, u.c.name + ' buffs itself (' + u.buff + ' buffs).', pi); } },
-    payStun: async function (G, pi, e, tg, ctx) {
+    payPowerStun: async function (G, pi, e, tg, ctx) {
       var en = G.units.filter(function (u) { return u.ctrl !== pi && !u.dead && (!e.bf || u.loc !== 'base'); });
       if (!en.length || !(await payPowerOpt(G, pi, e.domain, ctx.srcName, 'Pay 1 ' + e.domain + ' power (additional cost) to stun an enemy unit?', en.some(function (u) { return might(u) >= 3; })))) return;
       await resolveEffects(G, pi, [{ op: 'stun', t: T('enemy', e.bf ? 'bf' : null) }], { src: ctx.src, loc: ctx.loc, srcName: ctx.srcName });
@@ -5867,7 +5898,7 @@ var RT = (function () {
     mightAll: function (G, pi) { return G.showdownAt != null || G.aiPreAttack ? unitsOf(G, pi).filter(function (u) { return u.loc !== 'base' || !u.ex; }).length * 1.2 : 0.2; },
     recurAny: function (G, pi) { return G.players[pi].trash.some(function (x) { return x.c.type === 'Unit' || x.c.type === 'Gear'; }) ? 1.6 : 0; },
     readyLegend: function () { return 1; }, entourage: function () { return 1; }, healHere: function () { return 0.3; },
-    exhaustFriendly: function () { return -0.5; }, payStun: function () { return 1; }, meditation: function () { return 1.8; }, partyFavors: function () { return 1; },
+    exhaustFriendly: function () { return -0.5; }, payPowerStun: function () { return 1; }, meditation: function () { return 1.8; }, partyFavors: function () { return 1; },
     peakGuardian: function () { return 2; }, rally: function () { return 0.6; }, reinforce: function () { return 4; },
     remember: function (G, pi) { return G.players[pi].trash.filter(function (x) { return x.c.type === 'Unit' && (x.c.energy || 0) <= 3 && (x.c.power || 0) <= 1; }).slice(0, 3).reduce(function (s, x) { return s + (x.c.energy || 0) + (x.c.might || 0); }, 0) - 4; },
     rousing: function (G, pi) { return G.players[pi].hand.some(function (x) { return (x.c.energy || 0) >= 7; }) ? 6 : 3; },
@@ -5938,7 +5969,7 @@ var RT = (function () {
     block: { sim: 'all', effs: [{ op: 'turnKw', kw: { shield: 3, tank: true }, t: T('friendly') }] },
     bloodmoney: { sim: 'all', effs: [{ op: 'kill', t: T('enemy', 'bf', { maxMight: 2 }) }, { op: 'bloodGold' }] },
     bondsofstrength: { sim: 'all', effs: [C2(1), { op: 'might', n: 1, t: T('friendly', null, { notIt: true }) }] },
-    caitlynpatrolling: { sim: 'all', unitAct: { label: 'Exhaust: deal damage equal to my Might to a unit at a battlefield', energy: 0, power: 0, domain: 'Calm', exhaust: true,
+    caitlynpatrolling: { sim: 'all', kw: { backline: true }, unitAct: { label: 'Exhaust: deal damage equal to my Might to a unit at a battlefield', energy: 0, power: 0, domain: 'Calm', exhaust: true,
       req: function (G, u) { return u.loc === 'base' ? 'Only while at a battlefield.' : null; },
       effs: [{ op: 'dealDyn', t: T('enemy', 'bf'), dyn: function (G, pi, ctx) { return ctx.src ? might(ctx.src) : 0; }, dynEst: function (G, pi) { return 3; } }] } },
     combatexperience: { sim: 'all', effs: [{ op: 'mightDyn', n: 1, t: T('friendly'), dyn: function (G, pi) { return G.players[pi].xp >= 6 ? 3 : 1; } }] },
@@ -5960,7 +5991,7 @@ var RT = (function () {
     grandstrategem: { sim: 'all', effs: [{ op: 'mightAll', n: 5 }] },
     guardianofthepassage: { sim: 'all', holdFx: [{ op: 'recurAny' }] },
     heraldoftheemperor: { sim: 'all', play: [{ op: 'baseFive', t: T('friendly') }] },
-    heroiccharge: { sim: 'all', effs: [{ op: 'might', n: 1, t: T('friendly', 'bf') }, { op: 'stun', t: T('enemy', 'itloc') }] },
+    heroiccharge: { sim: 'all', effs: [{ op: 'might', n: 1, t: T('friendly') }, { op: 'stun', t: T('enemy', 'itloc') }] },
     helmofsuppression: { sim: 'all', flags: { helm: true }, gearActs: [{ label: 'Empower (4 energy + 1 Calm power)', energy: 4, power: 1, domain: 'Calm', exhaust: false, req: function (G, pi, g) { return g.empowered ? 'Already empowered.' : null; }, run: function (G, pi, g) { g.empowered = true; log(G, '✦ Helm of Suppression is empowered.', pi); } }] },
     honeyfruit: { sim: 'all', entersExhausted: true, addPower: 'any' },
     jannasavior: { sim: 'all', play: [{ op: 'healHere' }, { op: 'tobase', t: T('enemy', 'here') }] },
@@ -5973,14 +6004,14 @@ var RT = (function () {
     leonazealot: { sim: 'all', entersReadyIf: function (G, pi) { return G.players[opp(pi)].points >= WIN - 3; }, flags: { leonaShrink: true } },
     lilliaprotectorofdreams: { sim: 'all', flags: { lilliaTokens: true } },
     machineevangel: { sim: 'all', deathknell: [{ op: 'token', count: 3, ready: false, might: 1, name: 'Recruit', kw: {}, here: false }] },
-    masacrashingthunder: { sim: 'all', play: [{ op: 'payStun', domain: 'Order', bf: true }] },
+    masacrashingthunder: { sim: 'all', play: [{ op: 'payPowerStun', domain: 'Order', bf: true }] },
     masteryimeditative: { sim: 'all', bonusMight: function (G, u) { return G.players[u.ctrl].runes.length >= 8 ? 4 : 0; } },
     masteryiunstoppable: { sim: 'all', costMod: function (G, pi) { var x = G.players[pi].xp; return x >= 11 ? -6 : x >= 6 ? -4 : x >= 3 ? -2 : 0; },
       powerMod: function (G, pi) { var x = G.players[pi].xp; return x >= 11 ? -3 : x >= 6 ? -2 : x >= 3 ? -1 : 0; }, flags: { untargetLevel: 16 } },
     meditation: { sim: 'all', effs: [{ op: 'meditation' }] },
     monch: { sim: 'all', costMod: function (G, pi) { return G.units.some(function (u) { return u.ctrl !== pi && u.stun; }) ? -2 : 0; }, entersReadyIf: function (G, pi) { return G.units.some(function (u) { return u.ctrl !== pi && u.stun; }); } },
     mournfulspirit: { sim: 'all', deathknell: [{ op: 'kill', t: T('enemy', 'here'), opt: true }] },
-    namiheadstrong: { sim: 'all', play: [{ op: 'payStun', domain: 'Calm' }], holdFx: [{ op: 'namiHold' }] },
+    namiheadstrong: { sim: 'all', play: [{ op: 'payPowerStun', domain: 'Calm' }], holdFx: [{ op: 'namiHold' }] },
     needlesslylargeyordle: { sim: 'all', costMod: function (G, pi) { var p = G.players[pi]; return p.holdTurn === G.turnNo ? -2 * p.holdPts : 0; }, powerMod: function (G, pi) { var p = G.players[pi]; return p.holdTurn === G.turnNo ? -p.holdPts : 0; } },
     partycrasher: { sim: 'all', costMod: function (G, pi) { return -unitsOf(G, pi).filter(function (u) { return u.ex; }).length; } },
     partyfavors: { sim: 'all', effs: [{ op: 'partyFavors' }] },
