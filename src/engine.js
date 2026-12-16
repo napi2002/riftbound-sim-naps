@@ -3670,6 +3670,7 @@ var RT = (function () {
       if (t.notIt && ctx.it && u === ctx.it) return false;
       if (t.attacking && u.loc === 'base') return false;
       if (t.domain && cardDomains(u.c).indexOf(t.domain) < 0) return false;
+      if (t.vsFury && u.loc !== vsFury(G, pi)) return false;
       if (u.ctrl !== pi && u.c.P.untargetLevel && G.players[u.ctrl].xp >= u.c.P.untargetLevel) return false;
       if (u.ctrl !== pi && G.units.some(function (v) { return v !== u && v.ctrl === u.ctrl && !v.dead && v.loc === u.loc && v.c.P.wildclaw && might(u) < might(v); })) return false;   // Alpha Wildclaw
       if (u.ctrl !== pi && u.shrouded) return false;
@@ -5016,7 +5017,9 @@ var RT = (function () {
   async function ivernBrush(G, pi, ctx) {
     var L = G.players[pi].legend, bi = ctx.loc;
     if (L.exhausted || bi == null || bi === 'base' || !G.bfs[bi] || G.bfs[bi].c === BRUSH) return;
-    if (!(await confirm(G, pi, L.c.name, 'Exhaust Ivern to replace ' + bfName(G, bi) + ' with a Brush battlefield (pets and Ivern units +1 Might there)?', true))) return;
+    var own = bi === pi, hasText = (G.bfs[bi].c.P.lines || []).length > 0, edge = brushEdge(G, pi);
+    var want = edge > 0 && !(own && hasText && edge <= 3);
+    if (!(await confirm(G, pi, L.c.name, 'Exhaust Ivern to replace ' + bfName(G, bi) + ' with a Brush battlefield (pets and Ivern units +1 Might there)?', want))) return;
     L.exhausted = true; G.bfs[bi].orig = G.bfs[bi].c; G.bfs[bi].c = BRUSH;
     log(G, 'Ivern turns ' + G.bfs[bi].orig.name + ' into Brush.', pi);
   }
@@ -5231,8 +5234,16 @@ var RT = (function () {
     retreat: async function (G, pi, e, tg, ctx) { tg.forEach(function (u) { u.retreatTurn = G.turnNo; log(G, ctx.srcName + ': ' + u.c.name + ' will be recalled instead of dying this turn.', pi); }); },
     drawIfLevel: async function (G, pi, e, tg, ctx) { if (G.players[pi].xp >= e.level) { drawOne(G, pi); log(G, ctx.srcName + ' (Level ' + e.level + '): draw 1.', pi); } },
     killGearOpt: async function (G, pi, e, tg, ctx) { if (G.players[opp(pi)].gear.length || G.units.some(function (u) { return u.ctrl !== pi && u.equips.length; })) await OPS.killGear(G, pi, e, tg, ctx); },
-    noop: async function () {}
+    noop: async function () {},
+    divide: async function (G, pi, e, tg, ctx) {
+      var bi = G.showdownAt != null && unitsAt(G, G.showdownAt, pi).length ? G.showdownAt : null; if (bi == null) return;
+      unitsAt(G, bi, pi).forEach(function (u) { u.loc = 'base'; }); updateControl(G); log(G, ctx.srcName + ': your units at ' + bfName(G, bi) + ' return to base.', pi);
+    },
+    trapBird: async function (G, pi, e, tg, ctx) { var x = G.excess; if (x && x.turn === G.turnNo && x.pi === pi && x.bi === ctx.loc && x.n >= 3) await applyEffect(G, pi, { op: 'token', count: 1, ready: false, might: 1, name: 'Bird', kw: { deflect: 1 }, here: false }, [], ctx); },
+    reckoner: async function (G, pi, e, tg, ctx) { var us = unitsAt(G, ctx.loc, pi); for (var i = 0; i < us.length && G.winner == null; i++) await fireUnit(G, us[i], 'conquer'); }
   });
+  function losingAt(G, pi, bi) { if (bi == null) return false; var me = unitsAt(G, bi, pi).reduce(function (t, u) { return t + might(u, G.active === pi ? 'att' : 'def'); }, 0), en = unitsAt(G, bi, opp(pi)).reduce(function (t, u) { return t + (u.stun ? 0 : might(u, G.active === pi ? 'def' : 'att')); }, 0); return en > me + 1; }
+  function vsFury(G, pi) { var at = G.showdownAt != null ? G.showdownAt : G.combatAt; return at != null && unitsAt(G, at, pi).length && unitsAt(G, at, opp(pi)).some(function (u) { return cardDomains(u.c).indexOf('Fury') >= 0; }) ? at : null; }
   Object.assign(OPS_VALUE, {
     ivernTag: function () { return 0.5; }, ivernScore: function () { return 0; }, ivernLook: function () { return 1.8; }, daisyStun: function () { return 0; },
     stalkingWolf: function () { return -1; }, recurPet: function (G, pi) { return G.players[pi].trash.some(function (x) { return x.c.type === 'Unit' && petCard(x.c); }) ? 1.6 : 0; },
@@ -5252,6 +5263,7 @@ var RT = (function () {
     safetyInspector: function (G, pi) { return unitsOf(G, opp(pi)).length ? 2 : 0; }, xpPerUnit: function (G, pi) { return 0.3 * unitsOf(G, pi).length; },
     seraToken: function () { return 1.5; }, skywardStun: function () { return 0; }, readyRunes: function () { return 1; }, standUnited: function () { return 0.5; },
     drawIfLevel: function (G, pi, e) { return G.players[pi].xp >= e.level ? 1.6 : 0; }, killGearOpt: function (G, pi) { return G.players[opp(pi)].gear.length ? 1.5 : 0; },
+    divide: function (G, pi) { var bi = G.showdownAt; return bi != null && losingAt(G, pi, bi) ? unitsAt(G, bi, pi).reduce(function (t, u) { return t + 0.6 * unitValue(u); }, 0) : -2; }, trapBird: function () { return 0; }, reckoner: function () { return 0; },
     spendXp3: function () { return 0; }, killFodder: function () { return 0; }, noop: function () { return 0; }, rivenShattered: function () { return 0; }, ambessaKill: function () { return 0; },
     smith: function () { return 0.3; }, ksante: function () { return 0; }, namiHold: function () { return 0; }, shenHold: function () { return 0; }, affectionate: function () { return 0; }, drawIfNotAlone: function () { return 0; }, yuumi: function () { return 0; }
   });
@@ -5402,7 +5414,11 @@ var RT = (function () {
     windwall: { sim: 'all', counter: {} },
     crumblingsands: { sim: 'all', counter: { needPrior: true } },
     wizenedelder: { sim: 'all', bonusMight: function (G, u) { return u.buff ? 1 : 0; } },
-    wujuapprentice: { sim: 'all', play: [{ op: 'drawIfLevel', level: 6 }] }
+    wujuapprentice: { sim: 'all', play: [{ op: 'drawIfLevel', level: 6 }] },
+    emperorsdivide: { sim: 'all', effs: [{ op: 'divide' }] },
+    decreeoffocus: { sim: 'all', requires: function (G, pi) { return vsFury(G, pi) != null ? null : 'Needs a friendly unit in combat with an enemy Fury unit.'; }, effs: [{ op: 'might', n: 4, t: T('friendly', null, { vsFury: true }) }] },
+    trappinggrounds: { sim: 'all', bfconquer: [{ op: 'trapBird' }] },
+    reckonersarena: { sim: 'all', bfhold: [{ op: 'reckoner' }] }
   });
   // Heartening Soul: ready a friendly legend; friendly legends have "exhaust: give a unit +3 Might this turn".
   CARD_SCRIPTS.hearteningsoul = { sim: 'all', play: [{ op: 'readyLegend' }] };

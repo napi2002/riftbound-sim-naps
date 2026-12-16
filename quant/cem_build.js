@@ -8,6 +8,7 @@
 // optimise.js result format so `optimise.js --from <file>` can polish it with paired single-card swaps.
 //
 // Usage: node quant/cem_build.js --legend "Ivern - Green Father" --id ivern --weights quant/data/fields/<field>.json
+//        [--boost <regex> --boostw 3] start cards whose tags or text match <regex> at boostw times the uniform weight
 //        [--gens 12] [--pop 96] [--elite 14] [--games 32] [--alpha 0.5] [--final 160] [--workers W] [--seed 7] [--out file]
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -53,7 +54,11 @@ async function main() {
 
   // model: expected copies per card (0..3), champion probabilities, rune split (count of the first domain 0..12), battlefield weights
   const m = { card: {}, champ: champs.map(() => 1 / champs.length), rune: Array.from({ length: 13 }, (_, k) => (k >= 3 && k <= 9 ? 1 : 0.1)), bf: {} };
-  pool.forEach(c => { m.card[c.name] = 40 / pool.length; });
+  const BR = arg('--boost') ? new RegExp(arg('--boost'), 'i') : null, BW = +arg('--boostw', '3');
+  const boosted = BR ? pool.filter(c => BR.test((c.tags || []).join(' ') + ' ' + (c.plain || ''))) : [];
+  const base0 = 40 / (pool.length + (BW - 1) * boosted.length);
+  pool.forEach(c => { m.card[c.name] = base0 * (boosted.includes(c) ? BW : 1); });
+  if (BR) console.log(`boosted ${boosted.length} cards x${BW}: ${boosted.map(c => c.name).join(', ')}`);
   bfPool.forEach(b => { m.bf[b.name] = 1; });
   const pickW = (items, w) => { const t = items.reduce((s, x) => s + w(x), 0); let r = rng() * t; for (const x of items) if ((r -= w(x)) <= 0) return x; return items[items.length - 1]; };
   function sample() {
