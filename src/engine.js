@@ -590,6 +590,8 @@ var RT = (function () {
       (u.c.P.bonusMight && u.G ? u.c.P.bonusMight(u.G, u) : 0);
   }
   // Does this unit deal combat damage? (stunned units don't; Orianna, Exquisite needs a friendly gear at her location)
+  // Imperial Decree: a unit dies if it takes damage after Decree resolved this turn.
+  function decreeKills(G, u) { return G.decreeTurn === G.turnNo && (u.damage || 0) > ((G.decreeDmg && G.decreeDmg[u.uid]) || 0); }
   function combatRole(G, u) { return G && G.combatAt != null && u.loc === G.combatAt ? (G.combatAtt && G.combatAtt.indexOf(u) >= 0 ? 'att' : 'def') : undefined; }
   // A unit is attacking if it is one of the active player's units in the current combat or showdown.
   function isAttacking(G, u) {
@@ -2107,7 +2109,7 @@ var RT = (function () {
     // Yasuo
     yasuoremorseful: { sim: 'all', attackFx: [{ op: 'mightStrike', here: true }] },
     adaptatron: { sim: 'all', conquerFx: [{ op: 'adaptKill' }] },
-    mysticreversal: { sim: 'all', counter: {} },   // "gain control of a spell": simulated as a counter (the stolen spell's effect is not replayed)
+    mysticreversal: { sim: [0], counter: {} },   // "gain control of a spell": simulated as a counter (the stolen spell's effect is not replayed)
     lastbreath: { sim: 'all', effs: [{ op: 'lastBreath' }] },
     windandghosts: { sim: 'all', effs: [{ op: 'windGhosts' }] },
     // Budapest/Manila lists (Dec 2026 recheck)
@@ -2177,7 +2179,7 @@ var RT = (function () {
     undyinglegion: { sim: 'all', trashCost: { energy: 3, power: 1, legion: true } },
     jarvanivroyalheir: { sim: 'all', attackFx: [{ op: 'jarvanRally' }] },
     forbiddentechnique: { sim: 'all', forbiddenTech: true },
-    diviningshells: { sim: 'all', gearPlayFx: [{ op: 'vision' }], gearActs: [{ label: 'Kill this, exhaust: give a unit +2 Might this turn', timing: 'reaction', killSelf: true, effs: [{ op: 'might', n: 2, t: T('friendly', 'bf') }],
+    diviningshells: { sim: 'all', gearPlayFx: [{ op: 'vision' }], gearActs: [{ label: 'Kill this, exhaust: give a unit +2 Might this turn', killSelf: true, effs: [{ op: 'might', n: 2, t: T('friendly', 'bf') }],
       req: function (G, pi) { return G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.loc !== 'base'; }) ? null : 'Needs a friendly unit at a battlefield.'; } }] },
     shadyspectacles: { sim: 'all', copyBest: true },
     heraldofscales: { sim: 'all', dragonDiscount: true },
@@ -2197,7 +2199,7 @@ var RT = (function () {
     // Ahri
     ahriinquisitive: { sim: 'all', attackFx: [{ op: 'ahriShrink', n: 2 }], defendFx: [{ op: 'ahriShrink', n: 2 }] },
     chakramdancer: { sim: 'all', play: [{ op: 'chakram' }] },
-    heartofdarkice: { sim: 'all', gearActs: [{ label: 'Exhaust: give a unit +3 Might this turn', timing: 'reaction', effs: [{ op: 'might', n: 3, t: T('friendly', 'bf') }],
+    heartofdarkice: { sim: 'all', gearActs: [{ label: 'Exhaust: give a unit +3 Might this turn', effs: [{ op: 'might', n: 3, t: T('friendly', 'bf') }],
       req: function (G, pi) { return G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.loc !== 'base'; }) ? null : 'Needs a friendly unit at a battlefield.'; } }] },
     // Teemo
     teemostrategist: { sim: 'all', defendFx: [{ op: 'teemoReveal' }], hiddenFx: [{ op: 'teemoReveal' }] },
@@ -2907,7 +2909,7 @@ var RT = (function () {
         await killUnit(G, u);
       }
     },
-    decree: async function (G, pi, e, tg, ctx) { G.decreeTurn = G.turnNo; log(G, (ctx.srcName || 'Effect') + ': this turn, any unit that takes damage dies.', pi); },
+    decree: async function (G, pi, e, tg, ctx) { G.decreeTurn = G.turnNo; G.decreeDmg = {}; G.units.forEach(function (u) { G.decreeDmg[u.uid] = u.damage || 0; }); log(G, (ctx.srcName || 'Effect') + ': this turn, any unit that takes damage dies.', pi); },
     voidRush: async function (G, pi, e, tg, ctx) { await revealAndPlay(G, pi, 2, 2, ctx.srcName, 'draw'); },
     promisingFuture: async function (G, pi, e, tg, ctx) {
       var picks = [];
@@ -3640,7 +3642,7 @@ var RT = (function () {
     await flushPending(G);
     G.units.forEach(function (u) { if (u.damage && u.c.P.kaynShield && u.moveTurn === G.turnNo && u.moveN >= 2) { u.damage = 0; log(G, u.c.name + ' moved twice this turn: no damage taken.', u.ctrl); } });
     for (var guard = 0; guard < 50; guard++) {
-      var dying = G.units.filter(function (u) { var dm = u.damage - (u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0), role = G.combatAt != null && u.loc === G.combatAt ? (G.combatAtt && G.combatAtt.indexOf(u) >= 0 ? 'att' : 'def') : undefined; return dm > 0 && (dm >= might(u, role) || u.lethal || G.decreeTurn === G.turnNo); });
+      var dying = G.units.filter(function (u) { var dm = u.damage - (u.prevent && u.prevent.turn === G.turnNo ? u.prevent.n : 0), role = G.combatAt != null && u.loc === G.combatAt ? (G.combatAtt && G.combatAtt.indexOf(u) >= 0 ? 'att' : 'def') : undefined; return dm > 0 && (dm >= might(u, role) || u.lethal || decreeKills(G, u)); });
       if (!dying.length) break;
       for (var i = 0; i < dying.length; i++) { if (dying[i].dead || G.units.indexOf(dying[i]) < 0) continue; log(G, dying[i].c.name + ' dies.', dying[i].ctrl); await killUnit(G, dying[i]); }
     }
@@ -4387,8 +4389,8 @@ var RT = (function () {
       assignDamage(aD, def, 'def'); assignDamage(dD, att, 'att');
       [[def, pi], [att, opp(pi)]].forEach(function (sd) { if (hasLethal(G, sd[1])) sd[0].forEach(function (u) { if (u.damage > 0) u.lethal = true; }); });
       report.sides.forEach(function (sd) { sd.units.forEach(function (x) { x.taken = x.u.damage - x.before; }); });
-      var dead = def.filter(function (u) { return effDamage(u) > 0 && (effDamage(u) >= might(u, 'def') || u.lethal || G.decreeTurn === G.turnNo); })
-        .concat(att.filter(function (u) { return effDamage(u) > 0 && (effDamage(u) >= might(u, 'att') || u.lethal || G.decreeTurn === G.turnNo); }));
+      var dead = def.filter(function (u) { return effDamage(u) > 0 && (effDamage(u) >= might(u, 'def') || u.lethal || decreeKills(G, u)); })
+        .concat(att.filter(function (u) { return effDamage(u) > 0 && (effDamage(u) >= might(u, 'att') || u.lethal || decreeKills(G, u)); }));
       // Combat cleanup heals all units, not only the ones in this fight (468.1.a.1)
       G.units.forEach(function (u) { if (dead.indexOf(u) < 0) { u.damage = 0; u.lethal = false; } });
       for (i = 0; i < dead.length; i++) {
@@ -5442,7 +5444,7 @@ var RT = (function () {
     heraldoftheemperor: { sim: 'all', play: [{ op: 'baseFive', t: T('friendly') }] },
     heroiccharge: { sim: 'all', effs: [{ op: 'might', n: 1, t: T('friendly') }, { op: 'stun', t: T('enemy', 'itloc') }] },
     helmofsuppression: { sim: 'all', flags: { helm: true }, gearActs: [{ label: 'Empower (4 energy + 1 Calm power)', energy: 4, power: 1, domain: 'Calm', exhaust: false, req: function (G, pi, g) { return g.empowered ? 'Already empowered.' : null; }, run: function (G, pi, g) { g.empowered = true; log(G, '✦ Helm of Suppression is empowered.', pi); } }] },
-    honeyfruit: { sim: 'all', entersExhausted: true, addPower: 'any' },
+    honeyfruit: { sim: [0, 1], entersExhausted: true, addPower: 'any' },
     jannasavior: { sim: 'all', play: [{ op: 'healHere' }, { op: 'tobase', t: T('enemy', 'here') }] },
     ksantedauntless: { sim: 'all', attackFx: [{ op: 'ksante' }], defendFx: [{ op: 'ksante' }] },
     keeperoflaw: { sim: 'all', costMod: function (G, pi) { return G.bfs.some(function (b, i) { return b.ctrl === pi && unitsAt(G, i).length === 2; }) ? -2 : 0; },
@@ -5491,7 +5493,7 @@ var RT = (function () {
     spiritsrefuge: { sim: 'all', flags: { buffedDeflect: true } },
     standunited: { sim: 'all', effs: [{ op: 'buff', t: T('friendly') }, { op: 'standUnited' }] },
     steadfastoutrider: { sim: 'all', bonusMight: function (G, u) { if (u.loc === 'base') return 0; var n = unitsAt(G, u.loc, u.ctrl).length - 1 + G.players[u.ctrl].gear.filter(function (g) { return g.loc === u.loc; }).length; return n >= 2 ? 2 : 0; } },
-    stoicferryman: { sim: 'all' },   // "you may move another unit here to your base": the AI never does
+    stoicferryman: { sim: [0] },   // "you may move another unit here to your base": the AI never does
     tacticalretreat: { sim: 'all', effs: [{ op: 'retreat', t: T('friendly') }] },
     taricprotector: { sim: 'all', flags: { shieldHereAura: true } },
     thwonk: { sim: 'all', effs: [{ op: 'stun', t: T('enemy', 'bf', { attacking: true }) }] },
