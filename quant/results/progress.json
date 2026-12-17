@@ -464,6 +464,12 @@
    "area": "decks",
    "title": "Ivern Plaza: tournament sideboard and game 2/3 plan",
    "detail": "Games 2-3 without The Grand Plaza: -2 Flurry of Feathers +1 Hidden Blade +1 Back Off simulates 62.9% (unchanged 61.7%, full Azir hold list 58.3%, 1,000 games each). Per-matchup counter tests (100-150 games per matchup) against the nine most-played decks: Vengeance helps against Diana (+9-10%) and Irelia; most other counters (Hush, Decree of Focus, Not So Fast, Wind Wall, Thwonk!, Rune Prison, Crumbling Sands, Disarming Rake) did not help. Sideboard: 1 Hidden Blade, 1 Back Off, 1 Emperor's Divide, 1 Azir, 2 Vengeance, 2 Decree of Unity."
+  },
+  {
+   "date": "2026-12-17",
+   "area": "decks",
+   "title": "Ivern Plaza: final sideboard",
+   "detail": "Tested 8 more game 2/3 swap packages (Azir, Emperor's Divide, Vanguard Captain, Faithful Manufactor, Royal Guard, Garen, Taric for Hunting Dog, Frisky Hunter or Ultrasoft Poro; 1,000 games each). None beat -2 Flurry +Hidden Blade +Back Off (62.9%); best others 61.4% (Royal Guard) and 61.3% (Manufactor). Final sideboard: 1 Hidden Blade, 1 Back Off, 2 Vengeance, 2 Decree of Unity, 2 Hush."
   }
  ]
 }
