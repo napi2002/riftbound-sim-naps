@@ -635,6 +635,12 @@ var RT = (function () {
     { id: "ivernhold", name: "Ivern (Hold, tournament consensus)", label: "Radiance-era consensus of 11 Showdown lists (Budapest, Manila, Sacramento; Oct-Nov 2026), Friendship tuned", legend: "Ivern - Green Father", champion: "Ivern - Nurturer", runes: { Calm: 7, Order: 5 },
       bfs: ["Vilemaw's Lair", "Rockfall Path", "Forbidding Waste"],
       list: L("1 Ivern - Nurturer; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 2 Iridescent Avian; 2 Frisky Hunter; 2 Hunting Dog; 3 Ultrasoft Poro; 1 Daisy!; 1 Azir - Sovereign; 3 Defy; 3 Hunker Down; 3 Friendship; 1 Discipline; 3 Raucous Anthem; 2 Hidden Blade; 1 Emperor's Divide; 1 Back Off; 2 Hunting Blind") },
+    { id: "ekko", name: "Ekko (Deathknell)", label: "Combo build: Ekko legend discount on units that want to die (Clocktower Guardian, Ruined Rex, Ferrous Forerunner)", legend: "Ekko - Boy Who Shattered Time", champion: "Ekko - Revolutionary", runes: { Fury: 7, Mind: 5 },
+      bfs: ["Void Gate", "Rockfall Path", "Frozen Fortress"],
+      list: L("3 Ekko - Revolutionary; 3 Plundering Poro; 3 Lecturing Yordle; 2 Watchful Sentry; 3 Ferrous Forerunner; 3 Ruined Rex; 3 Clocktower Guardian; 3 Thousand-Tailed Watcher; 3 The Empyrean; 3 Falling Star; 3 Hextech Ray; 3 Sky Splitter; 3 Stupefy; 2 Time Warp") },
+    { id: "ivernplaza", name: "Ivern (Plaza Birds)", label: "Combo build: Ivern hold with The Grand Plaza alternate win and Flurry of Feathers", legend: "Ivern - Green Father", champion: "Ivern - Nurturer", runes: { Calm: 7, Order: 5 },
+      bfs: ["The Grand Plaza", "Vilemaw's Lair", "Forbidding Waste"],
+      list: L("1 Ivern - Nurturer; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 2 Iridescent Avian; 2 Frisky Hunter; 2 Hunting Dog; 3 Ultrasoft Poro; 1 Daisy!; 1 Azir - Sovereign; 3 Defy; 3 Hunker Down; 3 Friendship; 1 Discipline; 3 Raucous Anthem; 2 Hidden Blade; 2 Hunting Blind; 2 Flurry of Feathers") },
     { id: "ivernsvell", name: "Ivern (Svellsongur all-in)", label: "Designed build · Friend to All + Svellsongur + Reckoner's Arena", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 8, Order: 4 },
       bfs: ["Reckoner's Arena", "Vilemaw's Lair", "Forbidding Waste"],
       list: L("3 Ivern - Friend to All; 3 Svellsongur; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 2 Hunting Dog; 3 Iridescent Avian; 1 Frisky Hunter; 2 Daisy!; 1 Alpha Wildclaw; 3 Friendship; 3 Defy; 2 Block; 2 Not So Fast; 2 Discipline; 2 Back Off; 1 Flurry of Feathers; 1 Hidden Blade") },
@@ -1405,6 +1411,8 @@ var RT = (function () {
         G.bfs.some(function (b) { return b.ctrl === pi && norm(b.c.name) === 'ornnsforge'; })) e = Math.max(0, e - 1);
     var disc = G && G.players[pi].discountNext;
     if (disc && disc.turn === G.turnNo) { e = Math.max(0, e - disc.energy); pw = Math.max(0, pw - disc.power); }
+    var ekn = G && c.type === 'Unit' && G.players[pi].ekkoNext;   // Ekko, Boy Who Shattered Time
+    if (ekn && ekn.turn === G.turnNo) { e = Math.max(0, e - 2); pw = Math.max(0, pw - 1); }
     if (G && (c.tags || []).indexOf('Dragon') >= 0 && e > 1 && G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.c.P.dragonDiscount; })) e = Math.max(1, e - 2);   // Herald of Scales
     if (G && c.type === 'Spell' && pw > 0 && spellTargetsFriendly(c) && G.bfs.some(function (b, i) { return bfNorm(G, i) === 'sandswepttomb' && unitsAt(G, i, pi).length; })) pw--;   // Sandswept Tomb (approx.)
     if (G && c.P.jhinCheap && G.players[pi].bigSpellTurn === G.turnNo) { e = 0; pw = 1; }   // Jhin, Meticulous Killer: play me for 1 Mind power
@@ -3263,6 +3271,19 @@ var RT = (function () {
   }
   function hasEzreal(G, pi) { return G.units.some(function (u) { return u.ctrl === pi && u.c.P.cheaperExtras; }); }
   function bfNorm(G, bi) { return norm(G.bfs[bi].c.name); }
+  // The Grand Plaza ("when you hold here, if you have 7+ units here, you win"): the battlefield index if pi controls it.
+  function plazaOf(G, pi) { for (var i = 0; i < G.bfs.length; i++) if (bfNorm(G, i) === 'thegrandplaza' && (pi == null || G.bfs[i].ctrl === pi)) return i; return null; }
+  // A token whose text names no location ("Play a 2 Might Sand Soldier unit token.") may be played to your base or to a
+  // battlefield you control (Recruit the Vanguard's reminder text); text that says "to/in/into/at your base" keeps it there.
+  // The AI plays such tokens onto a Grand Plaza it controls.
+  function plazaTokenSpot(G, pi, ctx) {
+    var bi = plazaOf(G, pi); if (bi == null) return null;
+    if (G.ask && G.human === pi) return null;
+    var fc = ctx && ctx.srcName ? findCard(ctx.srcName).c : null;
+    if (!fc || /(to|in|into|at) your base/i.test(fc.plain || '')) return null;
+    if (/temporary/i.test(fc.plain || '')) return null;
+    return bi;
+  }
   // Weaponmaster reduces the Equip cost by [A] only; a cost with no [A] is paid in full (821.1.c.3)
   function wmRest(power) { var i = power.indexOf('any'); return i < 0 ? power.slice() : power.slice(0, i).concat(power.slice(i + 1)); }
   async function weaponmaster(G, pi, u) {
@@ -3389,9 +3410,12 @@ var RT = (function () {
       if (!top.length) return;
       var keep = [], rec = [];
       for (var i = 0; i < top.length; i++) {
-        var yes = await confirm(G, pi, ctx.srcName || 'Predict', 'Top ' + top.length + ': ' + top.map(function (x) { return x.c.name; }).join(', ') + '. Recycle ' + top[i].c.name + ' (put it on the bottom)?', (top[i].c.energy || 0) >= 6);
+        // Clocktower Guardian about to die (Ekko): its Deathknell plays the top card free, so keep expensive cards and put the best on top
+        var doomTop = ctx.src && ctx.src.ekkoDoom === G.turnNo && ctx.src.c.P.trig.deathknell;
+        var yes = await confirm(G, pi, ctx.srcName || 'Predict', 'Top ' + top.length + ': ' + top.map(function (x) { return x.c.name; }).join(', ') + '. Recycle ' + top[i].c.name + ' (put it on the bottom)?', doomTop ? (top[i].c.energy || 0) < 3 : (top[i].c.energy || 0) >= 6);
         (yes ? rec : keep).push(top[i]);
       }
+      if (doomTop) keep.sort(function (a, b) { return ((b.c.energy || 0) + (b.c.type === 'Unit' ? 0.5 : 0)) - ((a.c.energy || 0) + (a.c.type === 'Unit' ? 0.5 : 0)); });
       p.deck.splice(0, top.length);
       p.deck = keep.concat(p.deck, rec);
       log(G, (ctx.srcName || 'Predict') + ': ' + p.name + ' recycle' + (pi === 0 ? '' : 's') + ' ' + rec.length + ' of the top ' + top.length + '.', pi);
@@ -3439,6 +3463,7 @@ var RT = (function () {
     },
     guards: async function (G, pi, e, tg, ctx) {
       var p = G.players[pi], loc = ctx.loc != null ? ctx.loc : 'base';
+      if (loc === 'base') { var pzG = plazaTokenSpot(G, pi, ctx); if (pzG != null) loc = pzG; }
       if (noUnitsPlayedAt(G, loc)) { log(G, (ctx.srcName || 'Effect') + ": units can't be played to Rockfall Path.", pi); return; }
       var u = makeUnit(G, pi, tokenCard({ name: 'Sand Soldier', might: 2, kw: {} }), UID++, loc, false, true);
       log(G, (ctx.srcName || 'Effect') + ': a 2 Might Sand Soldier at ' + locName(G, loc) + '.', pi);
@@ -4063,6 +4088,7 @@ var RT = (function () {
     // Level 9: at the end of the opponent's turn, spend mana you held for tricks on Reaction spells that draw or ramp
     // (Discipline, Stupefy, Life from Stone...) instead of wasting it, as a human would.
     var q = opp(pi);
+    if (!(G.ask && G.human === q)) await aiPlazaReact(G, q);
     if (aiLvl(G, q) >= 9 && !G.isClone && !(G.ask && G.human === q)) await aiEndOfOppTurn(G, q);
     if (G.winner != null) return;
     var sonas = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.loc !== 'base' && u.c.P.sonaRunes; });
@@ -4073,6 +4099,10 @@ var RT = (function () {
     var axed = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.equips.some(function (g) { return g.c.P.battleaxe; }) && u.conqTurn !== G.turnNo; });
     for (var ai2 = 0; ai2 < axed.length; ai2++) { var au = axed[ai2]; au.equips.filter(function (g) { return g.c.P.battleaxe; }).forEach(function (g) { au.equips.splice(au.equips.indexOf(g), 1); ap.gear.push(g); au.damage += 4; log(G, g.c.name + ' unattaches from ' + au.c.name + ' and deals 4 to it (no conquer this turn).', pi); }); }
     if (axed.length) await checkDeaths(G);
+    if (G.winner != null) return;
+    var doomed = G.units.filter(function (u) { return !u.dead && u.ekkoDoom === G.turnNo; });
+    for (var dmi = 0; dmi < doomed.length && G.winner == null; dmi++) { if (G.units.indexOf(doomed[dmi]) < 0) continue; log(G, '⏳ ' + doomed[dmi].c.name + ' dies at end of turn (Ekko).', doomed[dmi].ctrl); await killUnit(G, doomed[dmi]); }
+    if (doomed.length) await checkDeaths(G);
     if (G.winner != null) return;
     G.units.forEach(function (u) {
       u.damage = 0; u.temp = 0; u.tempAssault = 0; u.shrouded = false; u.noMove = false; u.stun = 0;
@@ -4303,6 +4333,7 @@ var RT = (function () {
     if (u.loc !== 'base' && bfNorm(G, u.loc) === 'rockfallpath') return u.ctrl !== pi ? unitValue(u) + 1 : -unitValue(u) - 1;
     if (u.ctrl !== pi) return (u.buff ? 1 : 0) + (u.equips ? u.equips.length * 1.5 : 0) + Math.max(0, u.temp) * 0.3;   // strips buffs, Equipment, pumps
     var v = u.damage > 0 && G.showdownAt != null && u.loc === G.showdownAt ? unitValue(u) * 0.6 : 0;
+    if (u.ekkoDoom === G.turnNo && !u.c.P.trig.deathknell && !u.token) v += unitValue(u);   // Ekko's "kill me at end of turn" goes away: it comes back as a new object
     var ev = evalEffects(G, pi, playEffects(u.c), { src: null, loc: u.loc });
     return v + (ev.good ? Math.max(0, ev.value) * 0.8 : 0) - (u.equips ? u.equips.length * 1.5 : 0) - (u.buff ? 1 : 0);
   }
@@ -4457,6 +4488,7 @@ var RT = (function () {
       case 'xp': gainXp(G, pi, e.n, src); break;
       case 'token':
         var loc = e.here && ctx.loc != null ? ctx.loc : 'base';
+        if (!e.here && loc === 'base') { var pzT = plazaTokenSpot(G, pi, ctx); if (pzT != null) loc = pzT; }
         if (noUnitsPlayedAt(G, loc)) { log(G, src + ": units can't be played to Rockfall Path.", pi); break; }
         var madeT = [];
         for (var k = 0; k < e.count; k++) madeT.push(makeUnit(G, pi, tokenCard(e), UID++, loc, e.ready, true));
@@ -4658,6 +4690,8 @@ var RT = (function () {
     var extraAny = extraAnyPower(G, pi, c, opts);
     payAnyPower(G, pi, extraAny, 'extra cost'); p.payingSpell = false;
     if (p.discountNext && p.discountNext.turn === G.turnNo) { p.discountNext = null; log(G, 'Astral Heron discount used on ' + c.name + '.', pi); }
+    var ekDoom = false;
+    if (c.type === 'Unit' && p.ekkoNext && p.ekkoNext.turn === G.turnNo) { p.ekkoNext = null; ekDoom = true; log(G, '⏳ Ekko discount used on ' + c.name + ': it dies at end of turn.', pi); }
     await bigCardHooks(G, pi, c);
     if (f.from === 'hand') p.hand.splice(p.hand.indexOf(card), 1);
     else if (f.from === 'trash') { p.trash.splice(p.trash.indexOf(card), 1); log(G, c.name + ' is played from the trash (Legion).', pi); }
@@ -4696,6 +4730,7 @@ var RT = (function () {
       var readyNow = !!opts.accel || !!c.P.kw.entersready || (c.P.entersReadyIf && c.P.entersReadyIf(G, pi)) || (c.P.animus && p.diedTurn === G.turnNo) ||
         (loc !== 'base' && G.bfs[loc].ctrl === pi && p.legend.c && p.legend.c.P.readyAtControlled);
       var u = makeUnit(G, pi, c, card.iid, loc, readyNow, false);
+      if (ekDoom) u.ekkoDoom = G.turnNo;
       if (loc !== 'base') { p.toBfTurn = G.turnNo; await rakelstake(G, pi, loc); }
       log(G, p.name + ' play' + (pi === 0 ? '' : 's') + ' ' + c.name + (loc !== 'base' ? ' to ' + bfName(G, loc) : '') + (u.ex ? '' : ' (ready)') + '.', pi);
       await unitEntered(G, pi, u, f.from);
@@ -5968,6 +6003,151 @@ var RT = (function () {
     solariChief: function (G, pi, e, u) { return u.ctrl !== pi ? (u.stun ? unitValue(u) + 1 : 2) : 0; },
     retreat: function (G, pi, e, u) { return u.ctrl === pi && G.showdownAt != null && u.loc === G.showdownAt ? 0.5 * unitValue(u) : 0; }
   };
+  /* ---------------- Ekko (Radiance): legend Boy Who Shattered Time, Ekko - Revolutionary, Ekko - Ingenious ---------------- */
+  // Legend: [Empower] 1 energy, exhaust (only if not empowered). Disempower me, exhaust: the next unit you play this turn costs
+  // 2 energy + 1 power (any domain) less and has "Kill me at end of turn" (u.ekkoDoom; killed in endTurn).
+  var EKKO = {
+    acts: [{
+      id: 'empower', label: 'Empower me (1 energy, exhaust)', energy: 1, exhaust: true,
+      req: function (G, pi, L) { return L.empowered ? 'Already empowered.' : null; },
+      effs: [], pay: function (G, pi, L) { L.empowered = true; log(G, '✦ ' + L.c.name + ' is empowered.', pi); }
+    }, {
+      id: 'ekko', aiSkip: true, label: 'Disempower me, exhaust: the next unit you play this turn costs 2 energy + 1 power less (it dies at end of turn)', energy: 0, exhaust: true,
+      req: function (G, pi, L) { return !L.empowered ? 'Ekko must be empowered first.' : G.players[pi].ekkoNext && G.players[pi].ekkoNext.turn === G.turnNo ? 'Already active this turn.' : null; },
+      effs: [], pay: function (G, pi, L) { L.empowered = false; G.players[pi].ekkoNext = { turn: G.turnNo }; log(G, '⏳ ' + L.c.name + ': the next unit played this turn costs 2 energy + 1 power less and dies at end of turn.', pi); }
+    }]
+  };
+  Object.assign(LEGEND_SCRIPTS, { ekkoboywhoshatteredtime: EKKO });
+  function ekkoActIdx(G, pi) { var acts = legendActs(G, pi); for (var i = 0; i < acts.length; i++) if (acts[i].id === 'ekko') return i; return -1; }
+  // How much the AI minds that a unit played with Ekko's discount dies at end of turn.
+  function ekkoDoomCost(G, pi, c, accel) {
+    var p = G.players[pi];
+    if (c.P.trig.deathknell) return -1;   // it wants to die
+    if (norm(c.name) === 'ekkorevolutionary') {   // he rewinds himself out of it if we can still pay discard 1 + 1 energy + Fury after playing him
+      var cc = cardCost(c, false, G, pi, 'hand'), fromHand = p.hand.some(function (x) { return x.c === c; });
+      if (p.hand.length - (fromHand ? 1 : 0) >= 1 && energyAvail(p) - cc.energy >= 2 && p.runes.some(function (r) { return r.d === 'Fury'; })) return 1.5;
+    }
+    var body = (c.might || 0) + (c.energy || 0) * 0.3;
+    // a blink (Temporal Breach / Chronobreak) after it brings it back as a new object (no "kill me") and replays its play effect
+    var left = energyAvail(p) - cardCost(c, accel, G, pi, 'hand').energy;
+    var blink = p.hidden.some(function (h) { return norm(h.card.c.name) === 'temporalbreach' && h.turn !== G.turnNo; }) ||
+      (left >= 3 && p.hand.some(function (x) { var n = norm(x.c.name); return n === 'temporalbreach' || n === 'chronobreak'; }));
+    if (blink) { var pe = evalEffects(G, pi, playEffects(c), { src: null, loc: 'base' }); return 0.5 - (pe.good ? 0.6 * Math.max(0, pe.value) : 0); }
+    return (accel || c.P.kw.entersready) ? 0.5 * body : body;
+  }
+  // Candidate: disempower Ekko, then play this unit from hand / champion zone at the discount.
+  function ekkoChoices(G, pi) {
+    var p = G.players[pi], L = p.legend, out = [];
+    if (!L.c || !L.c.P.script || L.c.P.script !== EKKO || G.active !== pi || G.showdownAt != null) return out;
+    var li = ekkoActIdx(G, pi);
+    if (li < 0 || !canUseLegend(G, pi, li).ok) return out;
+    var saved = p.ekkoNext; p.ekkoNext = { turn: G.turnNo };
+    try {
+      p.hand.concat(p.champion ? [p.champion] : []).forEach(function (card) {
+        if (card.c.type !== 'Unit') return;
+        var ch = aiCardChoice(G, pi, card);
+        if (!ch) return;
+        var save = Math.min(2, card.c.energy || 0) + Math.min(1, card.c.power || 0);
+        if ((card.c.energy || 0) < 4 && !card.c.P.trig.deathknell) return;   // not worth a legend activation (and the unit)
+        var v = ch.value - ekkoDoomCost(G, pi, card.c, ch.opts.accel) + 0.3 * save;
+        out.push({ value: v, kind: 'ekko', iid: card.iid, opts: ch.opts, name: 'Ekko→' + card.c.name, li: li });
+      });
+    } finally { p.ekkoNext = saved; }
+    return out.sort(function (a, b) { return b.value - a.value; });
+  }
+  async function applyEkko(G, pi, cand) {
+    var li = ekkoActIdx(G, pi);
+    if (li < 0) return { ok: false };
+    var r = await useLegend(G, pi, li);
+    if (!r || r.ok === false) return r;
+    return playCard(G, pi, cand.iid, cand.opts);
+  }
+  Object.assign(OPS, {
+    // Ekko - Revolutionary: [Action] Discard 1, 1 energy + Fury: banish me, then play me to your base, ignoring my cost.
+    ekkoRewind: async function (G, pi, e, tg, ctx) {
+      var u = ctx.src, p = G.players[pi];
+      if (!u || u.dead || G.units.indexOf(u) < 0) return;
+      await applyEffect(G, pi, { op: 'discard', n: 1 }, [], { srcName: u.c.name });
+      (u.equips || []).forEach(function (g) { p.gear.push(g); }); u.equips = [];
+      leaveBonus(G, u); removeUnit(G, u); u.dead = true; updateControl(G);
+      log(G, '⏳ ' + u.c.name + ' is banished and replayed to base (a new object: no damage, no "kill me at end of turn").', pi);
+      await playFree(G, pi, { iid: u.iid, c: u.c }, 'base', u.c.name, true);
+    },
+    // Ekko - Ingenious: additional cost, return another friendly unit to its owner's hand.
+    ekkoBounce: async function (G, pi, e, tg, ctx) {
+      var me = ctx.src, mine = unitsOf(G, pi).filter(function (u) { return u !== me && !u.dead; });
+      if (!mine.length) return;
+      var best = mine.slice().sort(function (a, b) { return ekkoBounceScore(G, pi, b) - ekkoBounceScore(G, pi, a); })[0];
+      var id = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Return a friendly unit to its owner\'s hand (additional cost)', cands: mine.map(function (u) { return u.uid; }), optional: false, auto: best.uid });
+      var k = mine.filter(function (u) { return u.uid === id; })[0] || best;
+      await applyEffect(G, pi, { op: 'tohand' }, [k], ctx);
+    }
+  });
+  function ekkoBounceScore(G, pi, u) {
+    if (u.ekkoDoom === G.turnNo && !u.c.P.trig.deathknell) return 10 + unitValue(u);
+    if (u.token) return -1 - (u.c.might || 0) * 0.5;
+    var etb = (u.c.P.trig.play || []).length ? 2 : 0;
+    return etb - 0.5 * unitValue(u) - (u.loc !== 'base' ? 2 : 0);
+  }
+  Object.assign(OPS_VALUE, {
+    ekkoRewind: function (G, pi) {
+      // worth it when the Ekko would die at end of turn (played with the legend's discount), once he has done his attacking
+      var doomed = G.units.filter(function (u) { return u.ctrl === pi && !u.dead && u.ekkoDoom === G.turnNo && norm(u.c.name) === 'ekkorevolutionary' && (u.ex || !G.aiPreAttack); });
+      return doomed.length ? unitValue(doomed[0]) + 1 : 0;
+    },
+    ekkoBounce: function (G, pi) {
+      var mine = unitsOf(G, pi).filter(function (u) { return !u.dead; });
+      if (!mine.length) return -5;
+      return Math.max.apply(null, mine.map(function (u) { return ekkoBounceScore(G, pi, u); }));
+    }
+  });
+  // Chronobreak: as an additional cost pay any amount of power (X); banish X units you control, then each owner plays that unit back
+  // to the same location or to their base, ignoring its cost. (Sim: X is chosen and the power paid as the spell resolves.)
+  function chronoPicks(G, pi) {
+    return unitsOf(G, pi).filter(function (u) { return !u.dead && !u.token; }).map(function (u) { return { u: u, v: blinkValue(G, pi, u) }; })
+      .filter(function (x) { return x.v > 0.9; }).sort(function (a, b) { return b.v - a.v; });
+  }
+  Object.assign(OPS, {
+    chronobreak: async function (G, pi, e, tg, ctx) {
+      var p = G.players[pi], picks = chronoPicks(G, pi), maxX = Math.min(anyPowerAvail(p), unitsOf(G, pi).length);
+      var auto = Math.min(maxX, picks.length);
+      var k = await choose(G, pi, ctx.srcName, 'Chronobreak: pay how much power (banish and replay that many of your units)?', Array.from({ length: maxX + 1 }, function (_, i) { return String(i); }), false, auto);
+      var X = Math.max(0, Math.min(maxX, +(k == null ? auto : k)));
+      if (!X) { log(G, ctx.srcName + ': no power paid.', pi); return; }
+      payAnyPower(G, pi, X, ctx.srcName);
+      var mine = unitsOf(G, pi).filter(function (u) { return !u.dead; }), chosen = [];
+      var pref = picks.map(function (x) { return x.u; }).concat(mine.filter(function (u) { return picks.every(function (x) { return x.u !== u; }); }).sort(function (a, b) { return (a.token ? 0 : 1) - (b.token ? 0 : 1); }));
+      for (var i = 0; i < X; i++) {
+        var left = mine.filter(function (u) { return chosen.indexOf(u) < 0; }), def = pref.filter(function (u) { return left.indexOf(u) >= 0; })[0];
+        if (!left.length) break;
+        var id = await ask(G, pi, { type: 'target', title: ctx.srcName, text: 'Banish a unit you control (it is played back)', cands: left.map(function (u) { return u.uid; }), optional: false, auto: def.uid });
+        chosen.push(left.filter(function (u) { return u.uid === id; })[0] || def);
+      }
+      log(G, ctx.srcName + ': pay ' + X + ' power, banish ' + chosen.map(function (u) { return u.c.name; }).join(', ') + '.', pi);
+      var back = [];
+      chosen.forEach(function (u) { back.push({ c: u.c, iid: u.iid, owner: u.owner, loc: u.loc, token: u.token }); (u.equips || []).forEach(function (g) { G.players[u.ctrl].gear.push(g); }); u.equips = []; leaveBonus(G, u); removeUnit(G, u); u.dead = true; if (u.owner === pi) zedBanish(G, pi); });
+      updateControl(G);
+      for (var j = 0; j < back.length && G.winner == null; j++) {
+        var b = back[j]; if (b.token) continue;
+        var dest = b.loc;
+        if (dest !== 'base' && (noUnitsPlayedAt(G, dest) || (G.bfs[dest].ctrl !== b.owner && unitsAt(G, dest, opp(b.owner)).length && G.showdownAt == null))) dest = 'base';
+        var dk = dest !== 'base' ? await choose(G, b.owner, ctx.srcName, 'Play ' + b.c.name + ' back to:', [locName(G, dest), 'base'], false, 0) : 0;
+        await playFree(G, b.owner, { iid: b.iid, c: b.c }, dk === 1 ? 'base' : dest, ctx.srcName);
+      }
+    }
+  });
+  Object.assign(OPS_VALUE, {
+    chronobreak: function (G, pi) {
+      var p = G.players[pi], X = Math.min(anyPowerAvail(p), chronoPicks(G, pi).length);
+      return chronoPicks(G, pi).slice(0, X).reduce(function (s2, x) { return s2 + x.v - 0.8; }, 0);
+    }
+  });
+  Object.assign(CARD_SCRIPTS, {
+    chronobreak: { sim: 'all', effs: [{ op: 'chronobreak' }] },
+    ekkorevolutionary: { sim: 'all', unitAct: { label: 'Discard 1, 1 energy + 1 Fury power: banish me, then play me to your base ready (ignoring my cost)', energy: 1, power: 1, domain: 'Fury', exhaust: false,
+      req: function (G, u) { return G.players[u.ctrl].hand.length ? null : 'You need a card to discard.'; }, effs: [{ op: 'ekkoRewind' }] } },
+    ekkoingenious: { sim: 'all', requires: function (G, pi) { return unitsOf(G, pi).length ? null : 'Needs a friendly unit to return to hand (additional cost).'; }, play: [{ op: 'ekkoBounce' }] }
+  });
   var C2 = function (n) { return { op: 'might', n: n, t: T('friendly') }; };
   Object.assign(CARD_SCRIPTS, {
     // Ivern
@@ -6231,6 +6411,16 @@ var RT = (function () {
       keys: ['Raucous Anthem', 'Hunting Blind', 'Hunker Down', 'Ultrasoft Poro', 'Ivern - Nurturer'],
       tips: ['Mulligan for 2-cost animals and Defy. Hunting Blind and Anthem are good later, not in an opening hand.', 'Stack one battlefield and Brush it. Hunting Blind goes on the battlefield you are holding (an opponent holding it kills it).', 'Attack, then use Hunker Down or Raucous Anthem to ready your units so they can still defend.', 'Keep 1-2 energy up on their turn for Defy, Hunker Down or Friendship.', 'Friendship is a 1-energy reaction worth +3 to +4 Might with a mixed pet board; keep Poro, Dog, Bird and Cat on the board to power it. Tested -2 Discipline -1 Emperor\'s Divide +3 Friendship at 58.0% vs 56.4% for the pure consensus (1,200 games each, within noise).', 'Battlefields: Vilemaw\'s Lair when you do not know the opponent, Forbidding Waste going second, Rockfall Path against LeBlanc. Vaults of Helia is a common alternative.', 'Sideboard (8): 2 Hush, 2 Decree of Focus, 2 Disarming Rake, 1 Vilemaw, 1 Not So Fast.', 'Bring in Hush and Decree of Focus against Fury decks with big spells; Disarming Rake against gear; Vilemaw against go-wide.', 'Hard: Rengar, Diana, LeBlanc, Sett, Master Yi, Fiora. Good: Pyke, Kai\'Sa.'],
       ai: { key: { 'Raucous Anthem': 2.5, 'Hunting Blind': 2, 'Ivern - Nurturer': 2, 'Ultrasoft Poro': 1.5, 'Daisy!': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
+    ekko: { style: 'Combo / Deathknell value', source: 'Designed build (combo search, Dec 2026): Ekko, Boy Who Shattered Time has no tournament lists yet',
+      plan: "Ekko's legend works over two turns. At the end of a turn, pay 1 energy and exhaust it to empower it. On a later turn, disempower and exhaust it: the next unit you play costs 2 energy and 1 power less, but dies at the end of the turn. Spend that discount on units that want to die. Clocktower Guardian costs 6 + 1: its 8 Might makes Sky Splitter almost free, and when it dies it plays the top card of your deck for free (set that card up with its Predict 3). Ruined Rex deals 4 when it dies; Ferrous Forerunner leaves two 3 Might Mechs. Ekko - Revolutionary costs 3, enters ready and attacks, then his own ability (discard 1, pay 1 energy + 1 Fury) replays him to base as a new unit, so he survives.",
+      keys: ['Clocktower Guardian', 'Ekko - Revolutionary', 'Ruined Rex', 'Sky Splitter', 'The Empyrean', 'Thousand-Tailed Watcher'],
+      tips: ['Mulligan for cheap interaction (Hextech Ray, Stupefy, Plundering Poro) plus a Clocktower Guardian or Ruined Rex.', 'Empower the legend with leftover energy at the end of any turn where you do not need it.', 'Best line: Clocktower Guardian for 6 + 1, then Sky Splitter for about 0 the same turn, then a free card when the Guardian dies.', 'Ekko - Revolutionary for 3 grabs an open battlefield; keep 1 energy, a Fury rune and a spare card so he can save himself.', 'Doomed units do not block, so never spend the discount on your only defender. The discount is lost if you play a different unit first. Do not spend it on 2-cost units.', 'Blink variant: -2 Watchful Sentry -3 Lecturing Yordle +3 Temporal Breach +2 Chronobreak. A blinked doomed unit comes back as a new unit (no longer dies) and its play effect triggers again (Empyrean draws 2 more, Riptide Rex deals 6 again). Simulated 53.8% vs 61.7% for this list, but the AI rarely sets it up; a human can.', 'Simulated 61.7% against the weighted Vegas field (600 games).'],
+      ai: { key: { 'Clocktower Guardian': 2.5, 'The Empyrean': 2, 'Thousand-Tailed Watcher': 2, 'Ruined Rex': 1.5, 'Sky Splitter': 1.5 }, attack: 'normal', reserve: 1 } },
+    ivernplaza: { style: 'Hold midrange / alternate win', source: 'Designed build: the Ivern hold deck with The Grand Plaza (hold with 7+ units there to win) and Flurry of Feathers',
+      plan: "Plays exactly like the Ivern hold deck, plus an alternate win when The Grand Plaza is in play. The Grand Plaza: when you hold it with 7 or more of your units there, you win the game. Take it early and play every new unit straight onto it; Frisky Hunter, Ultrasoft Poro and Hunting Dog add extra bodies. Once you hold it with 3 or more units, keep 4 energy open and cast Flurry of Feathers (Reaction: four 1 Might Birds) there at the end of the opponent's turn, after their attacks. You then have 7+ units at your next hold and win.",
+      keys: ['The Grand Plaza', 'Flurry of Feathers', 'Ultrasoft Poro', 'Frisky Hunter', 'Hunting Blind', 'Raucous Anthem'],
+      tips: ['Mulligan like the hold deck: 2-cost animals plus Frisky Hunter or Ultrasoft Poro. Flurry is a fine keep but not a must.', 'Once you control The Grand Plaza, play units directly onto it and walk ready units from base in every turn.', 'Cast Flurry of Feathers at the END of the opponent\'s turn, never on your own turn: the Birds should not have to survive an attack.', 'Put Hunting Blind on the Plaza so your 1 Might tokens get Shield 2.', 'Never Brush The Grand Plaza with the legend.', 'Watch for big attacks that trade one unit into many Birds, and Charm effects that pull a unit off the Plaza.', 'When The Grand Plaza is not in play (2 games in 3), play it as the normal hold deck.', 'Simulated 60.2% vs 57.8% for the hold deck (600 games each, same seeds); won through the Plaza in 25% of games where it was in play.'],
+      ai: { key: { 'Raucous Anthem': 2.5, 'Hunting Blind': 2, 'Ivern - Nurturer': 2, 'Ultrasoft Poro': 1.5, 'Daisy!': 2, 'Flurry of Feathers': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
     ivernsvell: { style: 'Four-tag combo / all-in', source: "Designed build: the four-tag Reckoner deck with 3 Svellsongur, after the casual 'Bye Bye Daisy' list (Bountii, Oct 2026)",
       plan: "Get Bird, Cat, Dog and Poro on board (Friend to All can take the missing tag himself), then equip Svellsongur to Friend to All. Svellsongur copies his text, so each copy scores his bonus point again. Holding any battlefield with all four tags: 2 points with no Svellsongur, 3 with one, 4 with two. On Reckoner's Arena his conquer effect also triggers on hold: 3 points with none, 5 with one, 7 with two. That can win from 1 point in a single turn. Everything else in the deck covers tags or protects Friend to All.",
       keys: ['Ivern - Friend to All', 'Svellsongur', "Reckoner's Arena", 'Alpha Wildclaw', 'Not So Fast'],
@@ -6575,6 +6765,14 @@ var RT = (function () {
     if (A.reserve && !sera && !c.P.kw.reaction && unitsOf(G, pi).length >= 2 && bonus < 2.5 &&
         p.hand.some(function (x) { return x !== card && (x.c.P.counter || (x.c.type === 'Spell' && x.c.P.kw.reaction)); }) &&
         energyAvail(p) - cardCost(c, false, G, pi, 'hand').energy < A.reserve) return null;
+    // Reactions that make permanent tokens (Flurry of Feathers) wait for the end of the opponent's turn on our own turn:
+    // the tokens enter exhausted either way, and at end of turn they dodge the opponent's attack (see aiPlazaReact).
+    if (G.active === pi && G.showdownAt == null && plazaOf(G, null) != null && c.type === 'Spell' && c.P.kw.reaction && reactTokens(c)) return null;
+    // Holding The Grand Plaza with a token Reaction in hand: keep its energy open for the end of the opponent's turn.
+    if (G.active === pi && plazaOf(G, pi) != null && !(c.type === 'Spell' && c.P.kw.reaction)) {
+      var rcp = p.hand.filter(function (x) { return x !== card && x.c.type === 'Spell' && x.c.P.kw.reaction && reactTokens(x.c); })[0];
+      if (rcp && energyAvail(p) - cardCost(c, false, G, pi, 'hand').energy < (rcp.c.energy || 0)) return null;
+    }
     var hid = p.hidden.filter(function (h) { return h.card === card; })[0];
     // Azir: once an Equipment is down this turn, keep 1 energy for the legend's Sand Soldier (it equips for free).
     if (p.legend.c && p.legend.c.P.sandWeaponmaster && !p.legend.exhausted && p.equipTurn === G.turnNo && !sera &&
@@ -6589,10 +6787,14 @@ var RT = (function () {
       var ev = evalEffects(G, pi, playEffects(c), ctx);
       var v = (c.energy || 0) + (c.might || 0) + (c.power || 0) * 0.5 + (ev.good ? Math.max(0, ev.value) : 0) + bonus;
       var accel = !!c.P.kw.accelerate && canPlay(G, pi, card.iid, true).ok;
+      if (norm(c.name) === 'ekkoingenious') v += Math.min(0, OPS_VALUE.ekkoBounce(G, pi));   // the additional cost can hurt
       if (c.P.playOpen) {   // Sneaky Deckhand: grab an open battlefield we don't hold
         var open = G.bfs.map(function (b, i) { return i; }).filter(function (i) { return G.bfs[i].ctrl !== pi && !unitsAt(G, i).length && canPlay(G, pi, card.iid, false, { loc: i }).ok; })[0];
         if (open != null) return { value: v + 2, opts: { accel: accel, targets: ev.targets, loc: open } };
       }
+      // The Grand Plaza: units are played to your base or a battlefield you control, so new units go straight onto a held Plaza.
+      var pzU = plazaOf(G, pi);
+      if (pzU != null && !accel && G.active === pi && G.showdownAt == null && canPlay(G, pi, card.iid, false, { loc: pzU }).ok) return { value: v, opts: { accel: false, targets: ev.targets, loc: pzU } };
       return { value: v, opts: { accel: accel, targets: ev.targets } };
     }
     if (c.type === 'Spell') {
@@ -6781,6 +6983,7 @@ var RT = (function () {
     out.sort(function (a, b) { return b.value - a.value; });
     out = out.slice(0, 4);
     aiAbilityChoices(G, pi).filter(function (a) { return a.value >= 0.5; }).sort(function (a, b) { return b.value - a.value; }).slice(0, 2).forEach(function (a) { out.push(a); });
+    ekkoChoices(G, pi).slice(0, 2).forEach(function (x) { out.push(x); });
     legendActs(G, pi).forEach(function (a, idx) {
       if (!canUseLegend(G, pi, idx).ok) return;
       var le = actEffects(G, pi, a);
@@ -6794,6 +6997,7 @@ var RT = (function () {
   async function applyCandidate(G, pi, c) {
     if (c.kind === 'card') return playCard(G, pi, c.iid, c.opts);
     if (c.kind === 'legend') return useLegend(G, pi, c.idx, c.targets);
+    if (c.kind === 'ekko') return applyEkko(G, pi, c);
     if (c.kind === 'ability') return c.apply(G);
     return { ok: true };
   }
@@ -6817,6 +7021,7 @@ var RT = (function () {
       if (H.winner == null) await aiPlayLoop(H, pi, noop);
     }
     if (H.winner == null) await aiLegend(H, pi, noop, true);
+    if (H.winner == null) await aiPlaza(H, pi, noop);
     if (H.winner == null) await aiPosition(H, pi, noop);
     if (H.winner == null) await aiHide(H, pi, noop);
     if (H.winner == null) await endTurn(H);
@@ -6906,6 +7111,8 @@ var RT = (function () {
         var ch = aiCardChoice(G, pi, card);
         if (ch && (!best || ch.value > best.value)) best = { value: ch.value, card: card, opts: ch.opts };
       });
+      var ekc = ekkoChoices(G, pi)[0];
+      if (ekc && (!best || ekc.value > best.value + 0.5)) { var bek = G.log.length, rek = await applyEkko(G, pi, ekc); if ((rek && rek.ok === false) || G.log.length === bek) return; await wait(); continue; }
       if (aiLvl(G, pi) >= 1) {
         var ab = aiAbilityChoices(G, pi).sort(function (a, b) { return b.value - a.value; })[0];
         if (ab && ab.value >= (best ? Math.max(1, best.value) : 0.5)) {
@@ -7140,6 +7347,7 @@ var RT = (function () {
   async function aiLegend(G, pi, wait, late) {
     var acts = legendActs(G, pi);
     for (var i = 0; i < acts.length && G.winner == null; i++) {
+      if (acts[i].aiSkip) continue;
       if (!canUseLegend(G, pi, i).ok) continue;
       var effs = actEffects(G, pi, acts[i]);
       if (effs.some(function (e) { return e.op === 'assault' || e.op === 'tobase'; })) continue; // used during attacks only
@@ -7246,6 +7454,7 @@ var RT = (function () {
     if (G.winner == null) await (aiLvl(G, pi) >= 6 && !G.isClone ? aiAttackSearch(G, pi, wait) : aiAttack(G, pi, wait));
     if (G.winner == null) await aiPlayLoop(G, pi, wait);
     if (G.winner == null) await aiLegend(G, pi, wait, true);
+    if (G.winner == null) await aiPlaza(G, pi, wait);
     if (G.winner == null) await aiPosition(G, pi, wait);
     if (G.winner == null) await aiHide(G, pi, wait);
   }
@@ -7373,6 +7582,35 @@ var RT = (function () {
       var send = [];
       while (spare.length && def <= enemyThreat) { var u = spare.shift(); send.push(u); def += might(u, 'def'); }
       if (send.length) { await moveUnits(G, pi, send.map(function (x) { return x.uid; }), b2); await wait(); }
+    }
+  }
+  // The Grand Plaza: once we control it, every ready unit at base walks in (7+ units there at our hold wins the game).
+  async function aiPlaza(G, pi, wait) {
+    if (G.ask && G.human === pi) return;
+    var bi = plazaOf(G, pi); if (bi == null) return;
+    var go = unitsAt(G, 'base', pi).filter(function (u) { return canMove(G, u, bi) && !(u.c.P.kw && u.c.P.kw.temporary); });
+    if (!go.length) return;
+    await moveUnits(G, pi, go.map(function (u) { return u.uid; }), bi); await wait();
+  }
+  // At the end of the opponent's turn: a Reaction that makes permanent tokens (Flurry of Feathers) or a hidden token card
+  // (Guards!) puts them straight onto a Grand Plaza we control, ready to be counted when we hold it.
+  function reactTokens(c) { return (c.P.spell || []).reduce(function (s2, e) { return s2 + (e.op === 'token' && !(e.kw && e.kw.temporary) ? e.count : e.op === 'guards' ? 1 : 0); }, 0); }
+  async function aiPlazaReact(G, q) {
+    if (plazaOf(G, null) == null) return;
+    var p = G.players[q];
+    for (var guard = 0; guard < 4 && G.winner == null; guard++) {
+      var pick = null;
+      p.hand.concat(p.hidden.map(function (h) { return h.card; })).forEach(function (card) {
+        var c = card.c; if (c.type !== 'Spell') return;
+        var hid = p.hidden.some(function (h) { return h.card === card; });
+        if (!hid && !c.P.kw.reaction) return;
+        var n = reactTokens(c);
+        if (!n || !canPlay(G, q, card.iid, false, { reaction: true }).ok) return;
+        if (!pick || n > pick.n) pick = { n: n, card: card };
+      });
+      if (!pick) return;
+      var r = await playCard(G, q, pick.card.iid, { reaction: true });
+      if (r && r.ok === false) return;
     }
   }
   // Hide one reactive card per turn when there are runes to spare.

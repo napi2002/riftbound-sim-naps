@@ -434,6 +434,18 @@
    "area": "engine",
    "title": "Eager Apprentice and Fox-Fire simulated",
    "detail": "Eager Apprentice: while it is at a battlefield your spells cost 1 energy less (minimum 1). Fox-Fire (hidden action): kills the most valuable set of enemy units at one battlefield with total Might 4 or less. Both appear in current Radiance-era Ahri lists."
+  },
+  {
+   "date": "2026-12-17",
+   "area": "engine",
+   "title": "Grand Plaza AI and Ekko legend simulated",
+   "detail": "The Grand Plaza: tokens without a stated location go onto a Plaza you control; the AI plays units onto it, walks ready units in, keeps Reaction energy open and casts token Reactions (Flurry of Feathers) at the end of the opponent's turn. Ekko, Boy Who Shattered Time: empower and disempower abilities; the next unit costs 2 energy and 1 power less and dies at end of turn (banish-and-replay makes a new unit, which drops this). Ekko - Revolutionary, Ekko - Ingenious and Chronobreak are scripted, with AI support."
+  },
+  {
+   "date": "2026-12-17",
+   "area": "decks",
+   "title": "Combo decks: Ivern Plaza Birds and Ekko Deathknell",
+   "detail": "From a five-way combo search (Grand Plaza, Gutter Palace, blink/replay, Ekko, reanimator). Ivern Plaza Birds (ivernhold with The Grand Plaza and 2 Flurry of Feathers): 60.2% vs 57.8% for ivernhold over 600 games on the same seeds, winning through the Plaza in 25% of games where it was in play. Ekko Deathknell: 61.7% over 600 games. Gutter Palace + Time Warp (Nasus, 49.8%) and the Fizz/Temporal Breach loop (Mel, 51.7%) work but only tie their stock decks, so they were not added."
   }
  ]
 }
