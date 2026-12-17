@@ -428,6 +428,12 @@
    "area": "decks",
    "title": "Ivern hold: Friendship over Discipline",
    "detail": "Tested replacements for Discipline in the Ivern hold deck against the weighted Vegas field (common seeds). At 1,200 games every Friendship variant tied the consensus (55.5-58.0% vs 56.4%, ±2.8); the best, -2 Discipline -1 Emperor's Divide +3 Friendship (58.0%), is now the published list. Astral Heron variants were worse (50.8-55.7% vs 56.5%, 600 games)."
+  },
+  {
+   "date": "2026-12-17",
+   "area": "engine",
+   "title": "Eager Apprentice and Fox-Fire simulated",
+   "detail": "Eager Apprentice: while it is at a battlefield your spells cost 1 energy less (minimum 1). Fox-Fire (hidden action): kills the most valuable set of enemy units at one battlefield with total Might 4 or less. Both appear in current Radiance-era Ahri lists."
   }
  ]
 }

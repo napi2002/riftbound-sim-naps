@@ -859,6 +859,7 @@ var RT = (function () {
     if (G && c.P.jhinCheap && G.players[pi].bigSpellTurn === G.turnNo) { e = 0; pw = 1; }   // Jhin, Meticulous Killer: play me for 1 Mind power
     if (G && c.P.shockBlast && (G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.empowered; }) || G.players[pi].legend.empowered)) e = Math.max(0, e - 2);
     if (G && c.type === 'Spell' && G.units.some(function (u) { return u.ctrl === pi && !u.dead && u.empowered && u.c.P.researcherDiscount; })) { if (e > 1) e = Math.max(1, e - 1); if (pw > 0) pw--; }   // Applied Researchers
+    if (G && c.type === 'Spell' && e > 1) G.units.forEach(function (u) { if (u.ctrl === pi && !u.dead && u.loc !== 'base' && u.c.P.apprentice && e > 1) e--; });   // Eager Apprentice
     if (from === 'trash' && c.P.trashCost) { e = c.P.trashCost.energy; pw = c.P.trashCost.power; }
     if (from === 'hidden') { e = 0; pw = 0; }
     if (accel) { e += 1; pw += 1; }
@@ -2297,7 +2298,7 @@ var RT = (function () {
     if (sc.empoweredMight) c.P.empoweredMight = sc.empoweredMight;
     if (sc.combatEnd) c.P.combatEnd = sc.combatEnd;
     if (sc.play) (c.P.trig.play = c.P.trig.play || []).push({ effs: sc.play });
-    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal', 'powerMod', 'boarReady', 'dreamroot', 'lockUp', 'svell'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
+    ['onExhausted', 'grantKw', 'equipAltExhaust', 'needsGearHere', 'secondDrawBonus', 'shieldHere', 'onGearMove', 'gearPlayFx', 'gearConquerFx', 'onGearExhaust', 'drawOnTripleExhaust', 'entersReadyIf', 'playToBf', 'costMod', 'cheaperExtras', 'lethalDamage', 'endOfTurn', 'entersExhausted', 'addEnergy', 'gutterWin', 'levelKw', 'heronDiscount', 'attachFromHidden', 'grantAccelerate', 'empoweredDeathknell', 'readyOnGear', 'untargetable', 'auraOthers', 'doubleDeathknell', 'onSecondCard', 'onChosenOrReady', 'goldOnEnemyDeath', 'stunNewUnits', 'ambushAnywhere', 'hostSave', 'freshBonus', 'levelBonus', 'pairBonus', 'hostTrig', 'mightyKw', 'empKw', 'empoweredKw', 'beginFx', 'bonusMight', 'noCombatDamage', 'gankHere', 'readyMighty', 'extraChannel', 'noMoveToBase', 'onBecomeReady', 'friendExhaustMight', 'onLeave', 'readyOnGearPlay', 'hiddenPlayMight', 'gearDeathknell', 'spellMight', 'banishSelf', 'channelOnEnemyDeathHere', 'holdReturn', 'playOpen', 'baronPit', 'jhinCheap', 'researcherDiscount', 'shockBlast', 'animus', 'viktorLeader', 'standardBonus', 'unsungHero', 'katarina', 'excessDraw', 'maraiDeal', 'powerMod', 'boarReady', 'dreamroot', 'lockUp', 'svell', 'apprentice'].forEach(function (k) { if (sc[k]) c.P[k] = sc[k]; });
     if (sc.defendFx) (c.P.trig.defend = c.P.trig.defend || []).push({ effs: sc.defendFx });
     if (sc.bfhold) (c.P.trig.bfhold = c.P.trig.bfhold || []).push({ effs: sc.bfhold });
     if (sc.deathknell) c.P.trig.deathknell = [{ effs: sc.deathknell }];
@@ -4992,6 +4993,8 @@ var RT = (function () {
     theempyrean: { sim: 'all', play: [{ op: 'empyrean' }] },
     perfectexecution: { sim: [0], effs: [{ op: 'ready', t: T('any') }, { op: 'assault', n: 3, t: { sel: 'it' } }] },
     temporalbreach: { sim: 'all', effs: [{ op: 'blink', t: T('any') }] },
+    eagerapprentice: { sim: 'all', apprentice: true },
+    foxfire: { sim: 'all', effs: [{ op: 'foxFire' }] },
     frozenfortress: { sim: 'all' }
   });
   Object.assign(LEGEND_SCRIPTS, {
@@ -5155,6 +5158,27 @@ var RT = (function () {
     if (!(await confirm(G, pi, title, text, want))) return false;
     pay(G, pi, 0, 1, [dom]); return true;
   }
+  // Fox-Fire: kill any number of units at one battlefield with total Might 4 or less (AI: best-value set of enemy units)
+  function foxPick(G, pi) {
+    var best = null;
+    G.bfs.forEach(function (b, i) {
+      var en = unitsAt(G, i, opp(pi)).filter(function (u) { return !u.dead; }).slice(0, 10), n = en.length;
+      for (var m = 1; m < (1 << n); m++) {
+        var tot = 0, val = 0, set = [];
+        for (var j = 0; j < n; j++) if (m & (1 << j)) { tot += might(en[j]); val += unitValue(en[j]); set.push(en[j]); }
+        if (tot <= 4 && (!best || val > best.val)) best = { i: i, set: set, val: val };
+      }
+    });
+    return best;
+  }
+  Object.assign(OPS_VALUE, { foxFire: function (G, pi) { var b = foxPick(G, pi); return b ? b.val * 0.6 : 0; } });
+  Object.assign(OPS, {
+    foxFire: async function (G, pi, e, tg, ctx) {
+      var b = foxPick(G, pi); if (!b) { log(G, (ctx.srcName || 'Fox-Fire') + ': no enemy units to kill.', pi); return; }
+      log(G, (ctx.srcName || 'Fox-Fire') + ' kills ' + b.set.map(function (u) { return u.c.name; }).join(', ') + '.', pi);
+      for (var k = 0; k < b.set.length; k++) await killUnit(G, b.set[k], ctx.srcName || 'Fox-Fire');
+    },
+  });
   Object.assign(OPS, {
     ivernTag: async function (G, pi, e, tg, ctx) {
       var u = ctx.src; if (!u || u.dead) return;
