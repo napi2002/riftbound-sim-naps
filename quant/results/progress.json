@@ -422,6 +422,12 @@
    "area": "tierlist",
    "title": "Ivern added to the tier list",
    "detail": "Full rerun with 48 decks (45,120 games, 20 pairs per matchup). Ivern hold (Radiance consensus) simulates at 61.2%, Melbourne Ivern at 54.3%; with no post-ban real results for Ivern both are capped at the top of B (53.0% adjusted; the model alone would put the hold deck at 56.3%). Leave-one-out error 5.6 points."
+  },
+  {
+   "date": "2026-12-17",
+   "area": "decks",
+   "title": "Ivern hold: Friendship over Discipline",
+   "detail": "Tested replacements for Discipline in the Ivern hold deck against the weighted Vegas field (common seeds). At 1,200 games every Friendship variant tied the consensus (55.5-58.0% vs 56.4%, ±2.8); the best, -2 Discipline -1 Emperor's Divide +3 Friendship (58.0%), is now the published list. Astral Heron variants were worse (50.8-55.7% vs 56.5%, 600 games)."
   }
  ]
 }
