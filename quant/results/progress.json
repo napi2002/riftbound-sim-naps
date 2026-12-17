@@ -452,6 +452,12 @@
    "area": "decks",
    "title": "Ivern Plaza always plays The Grand Plaza; human Plaza tokens",
    "detail": "Decks can set bfPick to always use one battlefield; Ivern Plaza Birds uses The Grand Plaza (62.8% vs 62.5% for the hold deck, 600 games). A human who controls a Grand Plaza is now asked whether location-less tokens (Flurry of Feathers, Desert's Call, Guards!) go there; before, they always went to base."
+  },
+  {
+   "date": "2026-12-17",
+   "area": "decks",
+   "title": "Ivern Plaza: 2 Vilemaw replace Azir",
+   "detail": "Tested ten replacements for Azir - Sovereign in Ivern Plaza Birds (600 games each): every one scored at or above Azir, Vilemaw best. At 1,000 games on the same seeds, -Azir -1 Hidden Blade +2 Vilemaw scored 66.3% vs 62.1%; 1 or 3 Vilemaw and Vilemaw + Faithful Manufactor packages scored lower (63.6-65.2%)."
   }
  ]
 }
