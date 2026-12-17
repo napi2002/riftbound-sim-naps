@@ -638,7 +638,7 @@ var RT = (function () {
     { id: "ekko", name: "Ekko (Deathknell)", label: "Combo build: Ekko legend discount on units that want to die (Clocktower Guardian, Ruined Rex, Ferrous Forerunner)", legend: "Ekko - Boy Who Shattered Time", champion: "Ekko - Revolutionary", runes: { Fury: 7, Mind: 5 },
       bfs: ["Void Gate", "Rockfall Path", "Frozen Fortress"],
       list: L("3 Ekko - Revolutionary; 3 Plundering Poro; 3 Lecturing Yordle; 2 Watchful Sentry; 3 Ferrous Forerunner; 3 Ruined Rex; 3 Clocktower Guardian; 3 Thousand-Tailed Watcher; 3 The Empyrean; 3 Falling Star; 3 Hextech Ray; 3 Sky Splitter; 3 Stupefy; 2 Time Warp") },
-    { id: "ivernplaza", name: "Ivern (Plaza Birds)", label: "Combo build: Ivern hold with The Grand Plaza alternate win and Flurry of Feathers", legend: "Ivern - Green Father", champion: "Ivern - Nurturer", runes: { Calm: 7, Order: 5 },
+    { id: "ivernplaza", name: "Ivern (Plaza Birds)", label: "Combo build: Ivern hold with The Grand Plaza alternate win and Flurry of Feathers (always plays The Grand Plaza)", legend: "Ivern - Green Father", champion: "Ivern - Nurturer", runes: { Calm: 7, Order: 5 }, bfPick: "The Grand Plaza",
       bfs: ["The Grand Plaza", "Vilemaw's Lair", "Forbidding Waste"],
       list: L("1 Ivern - Nurturer; 3 Mutated Mouser; 3 Stalwart Poro; 3 Trusty Ramhound; 2 Iridescent Avian; 2 Frisky Hunter; 2 Hunting Dog; 3 Ultrasoft Poro; 1 Daisy!; 1 Azir - Sovereign; 3 Defy; 3 Hunker Down; 3 Friendship; 1 Discipline; 3 Raucous Anthem; 2 Hidden Blade; 2 Hunting Blind; 2 Flurry of Feathers") },
     { id: "ivernsvell", name: "Ivern (Svellsongur all-in)", label: "Designed build · Friend to All + Svellsongur + Reckoner's Arena", legend: "Ivern - Green Father", champion: "Ivern - Friend to All", runes: { Calm: 8, Order: 4 },
@@ -858,6 +858,7 @@ var RT = (function () {
     var d = { id: spec.id, name: spec.name || 'Custom deck', label: spec.label || 'Your deck', legend: spec.legend, champion: spec.champion,
       runes: Object.assign({}, spec.runes), bfs: (spec.bfs || []).slice(), list: (spec.list || []).map(function (e) { return [e[0], e[1]]; }), custom: true };
     if (spec.planId) d.planId = spec.planId;   // play with another deck's researched plan (tester decks)
+    if (spec.bfPick) d.bfPick = spec.bfPick;
     resolveDeck(d);
     return d;
   }
@@ -913,7 +914,7 @@ var RT = (function () {
   function specOf(d) {
     var cn = function (n) { var c = findCard(n).c; return c ? c.name : n; }, list = [];
     d.list.forEach(function (e) { var n = cn(e[1]), x = list.filter(function (y) { return y[1] === n; })[0]; if (x) x[0] += e[0]; else list.push([e[0], n]); });
-    return { id: d.id, name: d.name, legend: cn(d.legend), champion: cn(d.champion), runes: Object.assign({}, d.runes), bfs: d.bfs.map(cn), list: list };
+    return { id: d.id, name: d.name, legend: cn(d.legend), champion: cn(d.champion), runes: Object.assign({}, d.runes), bfs: d.bfs.map(cn), list: list, bfPick: d.bfPick ? cn(d.bfPick) : undefined };
   }
 
   var KNOWN_KW = ['Assault', 'Shield', 'Tank', 'Ganking', 'Accelerate', 'Deflect', 'Backline', 'Hunt', 'Temporary', 'Ambush', 'Hidden', 'Reaction', 'Action', 'Equip', 'Disarm', 'Quick-Draw', 'Deploy'];
@@ -1252,7 +1253,7 @@ var RT = (function () {
       };
       G.players.push(p);
     });
-    G.bfs = [deckA, deckB].map(function (d) { return { c: d.bfCards[Math.floor(rnd() * d.bfCards.length)], ctrl: null }; });
+    G.bfs = [deckA, deckB].map(function (d) { var k = Math.floor(rnd() * d.bfCards.length), pick = d.bfPick ? findCard(d.bfPick).c : null; return { c: pick || d.bfCards[k], ctrl: null }; });   // bfPick: the deck always uses that battlefield
     G.players.forEach(function (p) { for (var i = 0; i < 4; i++) drawOne(G, p.pi, true); });
     G.human = opts.human != null ? opts.human : -1;
     G.ask = opts.ask || null;
@@ -3276,12 +3277,12 @@ var RT = (function () {
   // A token whose text names no location ("Play a 2 Might Sand Soldier unit token.") may be played to your base or to a
   // battlefield you control (Recruit the Vanguard's reminder text); text that says "to/in/into/at your base" keeps it there.
   // The AI plays such tokens onto a Grand Plaza it controls.
-  function plazaTokenSpot(G, pi, ctx) {
+  async function plazaTokenSpot(G, pi, ctx) {
     var bi = plazaOf(G, pi); if (bi == null) return null;
-    if (G.ask && G.human === pi) return null;
     var fc = ctx && ctx.srcName ? findCard(ctx.srcName).c : null;
     if (!fc || /(to|in|into|at) your base/i.test(fc.plain || '')) return null;
     if (/temporary/i.test(fc.plain || '')) return null;
+    if (G.ask && G.human === pi && !(await confirm(G, pi, ctx.srcName, 'Play the token(s) to The Grand Plaza instead of your base?', true))) return null;
     return bi;
   }
   // Weaponmaster reduces the Equip cost by [A] only; a cost with no [A] is paid in full (821.1.c.3)
@@ -3463,7 +3464,7 @@ var RT = (function () {
     },
     guards: async function (G, pi, e, tg, ctx) {
       var p = G.players[pi], loc = ctx.loc != null ? ctx.loc : 'base';
-      if (loc === 'base') { var pzG = plazaTokenSpot(G, pi, ctx); if (pzG != null) loc = pzG; }
+      if (loc === 'base') { var pzG = await plazaTokenSpot(G, pi, ctx); if (pzG != null) loc = pzG; }
       if (noUnitsPlayedAt(G, loc)) { log(G, (ctx.srcName || 'Effect') + ": units can't be played to Rockfall Path.", pi); return; }
       var u = makeUnit(G, pi, tokenCard({ name: 'Sand Soldier', might: 2, kw: {} }), UID++, loc, false, true);
       log(G, (ctx.srcName || 'Effect') + ': a 2 Might Sand Soldier at ' + locName(G, loc) + '.', pi);
@@ -4488,7 +4489,7 @@ var RT = (function () {
       case 'xp': gainXp(G, pi, e.n, src); break;
       case 'token':
         var loc = e.here && ctx.loc != null ? ctx.loc : 'base';
-        if (!e.here && loc === 'base') { var pzT = plazaTokenSpot(G, pi, ctx); if (pzT != null) loc = pzT; }
+        if (!e.here && loc === 'base') { var pzT = await plazaTokenSpot(G, pi, ctx); if (pzT != null) loc = pzT; }
         if (noUnitsPlayedAt(G, loc)) { log(G, src + ": units can't be played to Rockfall Path.", pi); break; }
         var madeT = [];
         for (var k = 0; k < e.count; k++) madeT.push(makeUnit(G, pi, tokenCard(e), UID++, loc, e.ready, true));
@@ -6419,7 +6420,7 @@ var RT = (function () {
     ivernplaza: { style: 'Hold midrange / alternate win', source: 'Designed build: the Ivern hold deck with The Grand Plaza (hold with 7+ units there to win) and Flurry of Feathers',
       plan: "Plays exactly like the Ivern hold deck, plus an alternate win when The Grand Plaza is in play. The Grand Plaza: when you hold it with 7 or more of your units there, you win the game. Take it early and play every new unit straight onto it; Frisky Hunter, Ultrasoft Poro and Hunting Dog add extra bodies. Once you hold it with 3 or more units, keep 4 energy open and cast Flurry of Feathers (Reaction: four 1 Might Birds) there at the end of the opponent's turn, after their attacks. You then have 7+ units at your next hold and win.",
       keys: ['The Grand Plaza', 'Flurry of Feathers', 'Ultrasoft Poro', 'Frisky Hunter', 'Hunting Blind', 'Raucous Anthem'],
-      tips: ['Mulligan like the hold deck: 2-cost animals plus Frisky Hunter or Ultrasoft Poro. Flurry is a fine keep but not a must.', 'Once you control The Grand Plaza, play units directly onto it and walk ready units from base in every turn.', 'Cast Flurry of Feathers at the END of the opponent\'s turn, never on your own turn: the Birds should not have to survive an attack.', 'Put Hunting Blind on the Plaza so your 1 Might tokens get Shield 2.', 'Never Brush The Grand Plaza with the legend.', 'Watch for big attacks that trade one unit into many Birds, and Charm effects that pull a unit off the Plaza.', 'When The Grand Plaza is not in play (2 games in 3), play it as the normal hold deck.', 'Simulated 60.2% vs 57.8% for the hold deck (600 games each, same seeds); won through the Plaza in 25% of games where it was in play.'],
+      tips: ['Mulligan like the hold deck: 2-cost animals plus Frisky Hunter or Ultrasoft Poro. Flurry is a fine keep but not a must.', 'Once you control The Grand Plaza, play units directly onto it and walk ready units from base in every turn.', 'Cast Flurry of Feathers at the END of the opponent\'s turn, never on your own turn: the Birds should not have to survive an attack.', 'Put Hunting Blind on the Plaza so your 1 Might tokens get Shield 2.', 'Never Brush The Grand Plaza with the legend.', 'Watch for big attacks that trade one unit into many Birds, and Charm effects that pull a unit off the Plaza.', 'In the simulator this deck always uses The Grand Plaza as its battlefield. In a real event you choose your battlefield, so pick the Plaza; the other two are listed only to make the deck legal.', 'When you play Flurry of Feathers (or another token card) while you control the Plaza, you are asked whether to put the tokens there; say yes.', 'Simulated 62.8% vs 62.5% for the hold deck when always on the Plaza (600 games each, same seeds).'],
       ai: { key: { 'Raucous Anthem': 2.5, 'Hunting Blind': 2, 'Ivern - Nurturer': 2, 'Ultrasoft Poro': 1.5, 'Daisy!': 2, 'Flurry of Feathers': 2 }, attack: 'normal', reserve: 1, reinforce: true } },
     ivernsvell: { style: 'Four-tag combo / all-in', source: "Designed build: the four-tag Reckoner deck with 3 Svellsongur, after the casual 'Bye Bye Daisy' list (Bountii, Oct 2026)",
       plan: "Get Bird, Cat, Dog and Poro on board (Friend to All can take the missing tag himself), then equip Svellsongur to Friend to All. Svellsongur copies his text, so each copy scores his bonus point again. Holding any battlefield with all four tags: 2 points with no Svellsongur, 3 with one, 4 with two. On Reckoner's Arena his conquer effect also triggers on hold: 3 points with none, 5 with one, 7 with two. That can win from 1 point in a single turn. Everything else in the deck covers tags or protects Friend to All.",
