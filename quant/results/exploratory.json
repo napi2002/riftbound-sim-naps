@@ -1,12 +1,12 @@
 {
  "meta": {
   "mode": "exploratory",
-  "run_at": "2026-12-15T01:59Z",
+  "run_at": "2026-12-21T15:38Z",
   "engine": "e4157fd",
   "freeze_tag": "engine-freeze-v1",
   "freeze_date": "2026-10-27T11:59:47Z",
-  "snapshots_total": 8,
-  "snapshots_holdout": 3,
+  "snapshots_total": 9,
+  "snapshots_holdout": 4,
   "snapshots_used": [
    "2720",
    "3170",
@@ -15,7 +15,8 @@
    "4902",
    "5534",
    "6221",
-   "6958"
+   "6958",
+   "7736"
   ]
  },
  "results": {
@@ -99,15 +100,15 @@
   },
   "H3": {
    "status": "tested",
-   "steps": 7,
-   "beta": -0.07306229983684939,
-   "se_cluster": 0.26575080203907697,
-   "t": -0.2749278620280741,
-   "p": 0.6063063409736078,
+   "steps": 8,
+   "beta": -0.04161980375365033,
+   "se_cluster": 0.13634069252065933,
+   "t": -0.3052632562163625,
+   "p": 0.6176714673459641,
    "walk_forward": {
-    "weeks": 3,
-    "mae_gain_vs_random_walk": -0.008802288343418894,
-    "dm_p": 0.9999877077086289
+    "weeks": 4,
+    "mae_gain_vs_random_walk": -0.007819024257560425,
+    "dm_p": 0.9999948305637752
    },
    "threshold_met": false
   },
